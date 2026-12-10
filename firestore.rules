@@ -1,0 +1,38 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Cambia el correo por el tuyo (debe ser el mismo que pongas en "admins" en index.html)
+    function esAdmin() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email in ['TU-CORREO@gmail.com'];
+    }
+
+    match /opiniones/{uid} {
+      // Publico: solo opiniones aprobadas. Cada persona ve la suya. El admin ve todas.
+      allow read: if resource.data.ok == true
+                  || (request.auth != null && resource.data.uid == request.auth.uid)
+                  || esAdmin();
+
+      // Una opinión por persona (el id del documento es su uid), con correo verificado,
+      // sin aprobar, de 20 a 400 caracteres y calificación de 1 a 5.
+      allow create: if request.auth != null
+                    && request.auth.token.email_verified == true
+                    && uid == request.auth.uid
+                    && request.resource.data.keys().hasOnly(['uid','n','txt','r','t','ok'])
+                    && request.resource.data.uid == request.auth.uid
+                    && request.resource.data.ok == false
+                    && request.resource.data.n is string
+                    && request.resource.data.n.size() >= 2 && request.resource.data.n.size() <= 30
+                    && request.resource.data.txt is string
+                    && request.resource.data.txt.size() >= 20 && request.resource.data.txt.size() <= 400
+                    && request.resource.data.r is int
+                    && request.resource.data.r >= 1 && request.resource.data.r <= 5
+                    && request.resource.data.t == request.time;
+
+      allow update: if esAdmin();                                   // aprobar
+      allow delete: if esAdmin() || (request.auth != null && uid == request.auth.uid);
+    }
+  }
+}
