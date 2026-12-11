@@ -809,3 +809,24 @@ nav{gap:22px}nav .lk{font-size:1rem}
 .faq-home>.sh{grid-area:1 / 1 / 2 / 5}
 .faq-home>.faq-list{grid-area:1 / 5 / 2 / 13}
 }
+
+/* ===== Capa minimalista compartida LMC (2026) ===== */
+:root{--red:#E01E2B;--redd:#8E1019;--k2:#060606;--k3:#0d0d0e;--line:#1f1f21;--altbg:rgba(13,13,14,.7);--glowA:rgba(142,16,25,.18);--boxsh:none}
+#glow,.hero::before{display:none}
+.hero .sub span{background:none;color:var(--red);animation:none}
+.sh h2{font-weight:700}
+.sh h2::after{height:2px;background:var(--red)}
+.btn{clip-path:none;border-radius:10px;letter-spacing:.03em}
+.btn::after{display:none}
+.btn:hover{background:var(--redd);transform:none}
+.btn.ghost{box-shadow:inset 0 0 0 1px var(--line)}
+.btn.ghost:hover{background:transparent;box-shadow:inset 0 0 0 1px var(--red)}
+.brand img{height:34px;filter:none}
+.brand:hover img{transform:none}
+.badge{border-color:var(--line);font-size:.85rem}
+.badge i{animation:none}
+.logo-box::before,.logo-box::after{display:none}
+.logo-box img{animation:none;filter:none}
+.soc a{border-radius:10px}
+#fx{opacity:.35}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

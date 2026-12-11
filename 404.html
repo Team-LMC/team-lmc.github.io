@@ -39,7 +39,7 @@
 
 </head>
 <body id="top">
-<div id="intro" role="dialog" aria-label="Bienvenida a Team LMC"><div class="in-bg" id="inBg" aria-hidden="true"></div><div class="in-box"><div class="in-logo" id="inLogo"><video class="in-anim" src="assets/animacion.mp4" autoplay muted loop playsinline preload="auto" aria-label="Logo animado de Team LMC"></video><img class="in-still" src="assets/avatars/teamlmc.png" alt="Logo de Team LMC"></div><h1 class="vh">Team LMC</h1><p class="in-tag">Creado por creadores para creadores de contenido</p><p class="in-chips"><span>Semi esports</span><span>Creación de contenido</span><span>Comunidad</span></p><button type="button" class="in-btn" id="inGo">Click para conocernos<i class="fa-solid fa-arrow-right"></i></button></div></div>
+<div id="intro" role="dialog" aria-label="Bienvenida a Team LMC"><div class="in-bg" id="inBg" aria-hidden="true"></div><div class="in-box"><div class="in-logo" id="inLogo"><video class="in-anim" autoplay muted loop playsinline preload="auto" aria-label="Logo animado de Team LMC"><source src="assets/animacion.webm" type="video/webm"><source src="assets/animacion.mp4" type="video/mp4"></video><img class="in-still" src="assets/avatars/teamlmc.png" alt="Logo de Team LMC"></div><h1 class="vh">Team LMC</h1><p class="in-tag">Creado por creadores para creadores de contenido</p><p class="in-chips"><span>Semi esports</span><span>Creación de contenido</span><span>Comunidad</span></p><button type="button" class="in-btn" id="inGo">Click para conocernos<i class="fa-solid fa-arrow-right"></i></button></div></div>
 <script>(function(){var h=document.documentElement,i=document.getElementById('intro'),seen=null;try{seen=sessionStorage.getItem('lmc-intro')}catch(e){}if(seen){i.remove()}else{h.classList.add('lock')}
 if(!seen)i.addEventListener('click',function(){try{sessionStorage.setItem('lmc-intro','1')}catch(e){}i.classList.add('go');h.classList.remove('lock');dispatchEvent(new Event('introclick'));setTimeout(function(){i.remove();dispatchEvent(new Event('introdone'))},800)})})()</script>
 <script>(function(){var w=document.getElementById('inLogo');if(!w)return;var v=w.querySelector('video'),d=0;function ok(){if(!d){d=1;w.classList.add('ready')}}function fb(){if(!d){d=1;w.classList.add('fb','ready')}}v.addEventListener('playing',ok);v.addEventListener('error',fb);var p=v.play&&v.play();if(p&&p.catch)p.catch(function(){});setTimeout(fb,3500)})()</script>
@@ -66,7 +66,7 @@ var k=0,iv=setInterval(function(){if(!document.getElementById('intro')){clearInt
 <span class="badge rise"><i></i>Semi esports</span>
 <div class="logo-box rise" style="--d:.1s"><img src="assets/isotipo_negro_contorno_blanco_2048px.png" alt="Logo de Team LMC"></div>
 <p class="lead rise" style="--d:.2s">Un equipo de semi esports creado por creadores de contenido, para creadores de contenido.</p>
-<p class="motto rise" style="--d:.3s">Crecer juntos es una oportunidad para crecer.</p>
+<p class="motto rise" style="--d:.3s">Crecer juntos es la mejor forma de crecer.</p>
 <div class="cta rise" style="--d:.4s"><a class="btn" href="/unirse/">Cómo unirte</a><a class="btn ghost" href="/equipo/">Conocer al equipo</a></div>
 <div class="soc rise" style="--d:.5s">
 <a href="https://discord.gg/Ry5zk9WEhN" target="_blank" rel="noopener" aria-label="Discord"><i class="fab fa-discord"></i></a>
@@ -96,7 +96,7 @@ var k=0,iv=setInterval(function(){if(!document.getElementById('intro')){clearInt
 <div class="rv"><div class="sh"><h2>Quiénes somos</h2></div>
 <p><strong>Team LMC es un equipo de semi esports</strong> enfocado en crear contenido y construir comunidad.</p>
 <p>Nacimos de creadores de contenido para creadores de contenido: un espacio donde cada integrante aporta su estilo, su audiencia y su criterio para que todos avancemos más rápido.</p>
-<p>Para nosotros, crecer juntos es una oportunidad para crecer, con respeto, unión y compromiso.</p></div>
+<p>Para nosotros, crecer juntos es la mejor forma de crecer, con respeto, unión y compromiso.</p></div>
 <aside class="org rv" style="--d:.15s"><h3>Dirección</h3><ul>
 <li><strong>Zansumi</strong><span>Founder</span></li><li><strong>zFRIXZ</strong><span>Co-owner</span></li><li><strong>TheAndreusPR</strong><span>Co-owner</span></li></ul></aside>
 </div></section>

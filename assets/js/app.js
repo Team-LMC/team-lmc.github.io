@@ -30,7 +30,8 @@ const sg=$('#sgrid'),sids=vsort(['jEBvrShQpSI','nMFB6raGp88','9hJJOw5A2Jc','P48W
 sids.forEach(id=>{const d=document.createElement('div');d.className='vid short rv in';
 d.innerHTML='<iframe loading="lazy" title="Short de Team LMC" src="https://www.youtube-nocookie.com/embed/'+id+'" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>';sg.appendChild(d)});
 const ids=vsort(['pT9YYfUp8SQ','_JusN39_3Ys','FCIssvwC7Kk','FQqg_FZPP4Q','ehaIvwu6S5o','5RAgk4ogXac','dLiJ-WuzYCE','_pyVtVpSe_I','fnF8nFIpHXc','IYc0dABhKEM'],x=>x);
-let n=0;
+let n=1;
+{const d=document.createElement('div');d.className='vid rv in';d.innerHTML='<video src="assets/animacion.webm" controls muted loop playsinline preload="metadata" aria-label="Animación del logo de Team LMC" style="width:100%;height:100%;object-fit:contain;background:#000"></video>';vg.appendChild(d)}
 Promise.allSettled(ids.map(id=>fetch('https://www.youtube.com/oembed?format=json&url='+encodeURIComponent('https://www.youtube.com/watch?v='+id)).then(r=>{if(!r.ok)throw 0;n++;
 const d=document.createElement('div');d.className='vid rv in';
 d.innerHTML='<iframe loading="lazy" title="Video de Team LMC" src="https://www.youtube-nocookie.com/embed/'+id+'" allowfullscreen></iframe>';return d}))).then(rs=>{rs.forEach(x=>{if(x.status==='fulfilled'&&x.value)vg.appendChild(x.value)});if(!n)$('#vempty').hidden=false})}
@@ -41,11 +42,13 @@ const list=[
 {id:'jEBvrShQpSI',short:1,t:'Short de un miembro de Team LMC'},
 {id:'nMFB6raGp88',short:1,t:'Short de un miembro de Team LMC'},
 {id:'9hJJOw5A2Jc',short:1,t:'Short de un miembro de Team LMC'},{id:'P48WBJ_NKto',short:1,t:'Short de un miembro de Team LMC'},{id:'SjP2DJrgfmg',short:1,t:'Short de un miembro de Team LMC'},{id:'daWVRtmsmTc',short:1,t:'Short de un miembro de Team LMC'},{id:'kEF9swp9Dqw',short:1,t:'Short de un miembro de Team LMC'},{id:'k6MtEjmN5zo',short:1,t:'Short de un miembro de Team LMC'},{id:'gy-RBsES9Aw',short:1,t:'Short de un miembro de Team LMC'},{id:'RDp1EV1QDeQ',short:1,t:'Short de un miembro de Team LMC'},{id:'LMukwfKnHo4',short:1,t:'Short de un miembro de Team LMC'},{id:'MR9g-jdjFlo',short:1,t:'Short de un miembro de Team LMC'},{id:'x5poaSgVxro',short:1,t:'Short de un miembro de Team LMC'},{id:'rJLSwOzymhM',short:1,t:'Short de un miembro de Team LMC'},{id:'Qmz0Szrih2w',short:1,t:'Short de un miembro de Team LMC'},{id:'RV_5ZqF2KYo',short:1,t:'Short de un miembro de Team LMC'},
-{id:'pT9YYfUp8SQ'},{id:'_JusN39_3Ys'},{id:'FCIssvwC7Kk'},{id:'FQqg_FZPP4Q'},{id:'ehaIvwu6S5o'},
+{id:'team-lmc-animacion',local:'assets/animacion.webm',short:1,t:'Animación del logo de Team LMC'},{id:'pT9YYfUp8SQ'},{id:'_JusN39_3Ys'},{id:'FCIssvwC7Kk'},{id:'FQqg_FZPP4Q'},{id:'ehaIvwu6S5o'},
 {id:'5RAgk4ogXac'},{id:'dLiJ-WuzYCE'},{id:'_pyVtVpSe_I'},{id:'fnF8nFIpHXc'},{id:'IYc0dABhKEM'}];
 list.splice(0,list.length,...vsort(list,v=>v.id));
 const tabs=$('#vpTabs'),box=$('#vpBox'),bg=$('#vpBg'),cap=$('#vpCap'),stage=$('#vpStage');
 const th=id=>'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg';
+const LT='assets/isotipo_negro_contorno_blanco_2048px.png';
+const thumb=v=>v.local?'<video src="'+v.local+'#t=0.5" muted playsinline preload="metadata" aria-hidden="true" style="width:100%;height:100%;object-fit:contain;background:#000"></video>':'<img loading="lazy" src="'+th(v.id)+'" alt="">';
 const items=[];let cur=null,ready=false,pend=null;
 
 function pick(play){if(!items.length)return;const v=items[Math.floor(Math.random()*items.length)];show(v,play,true);pend=null;
@@ -53,21 +56,22 @@ if(v.b)tabs.scrollLeft=Math.max(0,v.b.offsetLeft-tabs.clientWidth/2+v.b.offsetWi
 addEventListener('introclick',()=>{setTimeout(()=>{if(ready)pick(true);else pend=true},700)});
 function show(v,play,mute){
 cur=v;stage.classList.toggle('wide',!v.short);
-bg.style.backgroundImage='url('+th(v.id)+')';
+bg.style.backgroundImage='url('+(v.local?LT:th(v.id))+')';
 cap.textContent=v.t||'Video de Team LMC';
 items.forEach(x=>x.b.setAttribute('aria-selected',x===v?'true':'false'));
-if(play){box.innerHTML='<iframe title="'+(v.t||'Video de Team LMC').replace(/"/g,'')+'" src="https://www.youtube-nocookie.com/embed/'+v.id+'?autoplay=1'+(mute?'&mute=1':'')+'&rel=0&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';box.style.cursor='default';box.onclick=null}
-else{box.innerHTML='<img src="'+th(v.id)+'" alt=""><span class="vp-play"><i class="fa-solid fa-play"></i></span>';box.style.cursor='pointer';box.onclick=()=>show(v,true)}}
+if(play&&v.local){box.innerHTML='<video src="'+v.local+'" autoplay muted loop playsinline controls style="width:100%;height:100%;object-fit:contain;background:#000" aria-label="'+v.t+'"></video>';box.style.cursor='default';box.onclick=null}
+else if(play){box.innerHTML='<iframe title="'+(v.t||'Video de Team LMC').replace(/"/g,'')+'" src="https://www.youtube-nocookie.com/embed/'+v.id+'?autoplay=1'+(mute?'&mute=1':'')+'&rel=0&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';box.style.cursor='default';box.onclick=null}
+else{box.innerHTML=(v.local?thumb(v):'<img src="'+th(v.id)+'" alt="">')+'<span class="vp-play"><i class="fa-solid fa-play"></i></span>';box.style.cursor='pointer';box.onclick=()=>show(v,true)}}
 function add(v){
 const b=document.createElement('button');b.type='button';b.className='vp-tab'+(v.short?'':' wide');b.setAttribute('role','tab');b.setAttribute('aria-selected','false');
 b.setAttribute('aria-label',v.t||'Video de Team LMC');
-b.innerHTML='<img loading="lazy" src="'+th(v.id)+'" alt="">'+(v.short?'<b>SHORT</b>':'');
+b.innerHTML=thumb(v)+(v.short&&!v.local?'<b>SHORT</b>':'');
 v.b=b;b.onclick=()=>show(v,false);tabs.appendChild(b);items.push(v);if(items.length===1)show(v,false)}
 
 Promise.all(list.map(v=>v.short?Promise.resolve(v):fetch('https://www.youtube.com/oembed?format=json&url='+encodeURIComponent('https://www.youtube.com/watch?v='+v.id)).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{v.t=d.title;return v}).catch(()=>null)))
 .then(r=>{r.filter(Boolean).forEach(add);if(!items.length){vp.hidden=true;return}ready=true;if(pend!==null)pick(pend);else if(!$('#intro'))pick(false)})
 
-list.filter(v=>v.short).forEach(v=>fetch('https://www.youtube.com/oembed?format=json&url='+encodeURIComponent('https://www.youtube.com/shorts/'+v.id)).then(r=>r.ok?r.json():0).then(d=>{if(d&&d.title){v.t=d.title;v.b&&v.b.setAttribute('aria-label',d.title);if(cur===v)cap.textContent=d.title}}).catch(()=>{}))
+list.filter(v=>v.short&&!v.local).forEach(v=>fetch('https://www.youtube.com/oembed?format=json&url='+encodeURIComponent('https://www.youtube.com/shorts/'+v.id)).then(r=>r.ok?r.json():0).then(d=>{if(d&&d.title){v.t=d.title;v.b&&v.b.setAttribute('aria-label',d.title);if(cur===v)cap.textContent=d.title}}).catch(()=>{}))
 })();
 
 const pad=$('#pad');
