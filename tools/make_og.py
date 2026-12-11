@@ -72,8 +72,6 @@ for slug, d0 in DD.items():
     dr.rectangle((DIV, 150, DIV + 1, H - 150), fill=(224, 30, 43))
     im.convert('RGB').save(out / f'{slug}.png', optimize=True)
     print('og:', slug, '->', name)
-
-# Banners para redes y fondo del hero (logo nuevo)
 soc = root / 'assets' / 'redes'; soc.mkdir(parents=True, exist_ok=True)
 for fn, (w, h, sw) in {'banner-x.png': (1500, 500, 900), 'banner-youtube.png': (2560, 1440, 1100),
                        'banner-discord.png': (960, 540, 640), 'banner-twitch.png': (1200, 480, 760)}.items():
