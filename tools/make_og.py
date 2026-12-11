@@ -33,7 +33,7 @@ def fit(d, text, maxw, start, minsize, tracking, weight=800, here=None):
         s -= 4
 
 root = pathlib.Path(__file__).resolve().parent.parent
-SITE = 'team-lmc-oficial.github.io'
+SITE = 'team-lmc.github.io'
 src = (root / 'index.html').read_text(encoding='utf-8') + (root / 'assets' / 'js' / 'app.js').read_text(encoding='utf-8')
 DD = json.JSONDecoder().raw_decode(src[src.index('const DD=') + 9:])[0]
 GREY = (176, 168, 170)

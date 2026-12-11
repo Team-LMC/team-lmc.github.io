@@ -6,14 +6,14 @@ app = (root / 'assets' / 'js' / 'app.js').read_text(encoding='utf-8')
 decode = json.JSONDecoder().raw_decode
 DD = decode(app[app.index('const DD=') + 9:])[0]
 MB = decode(app[app.index('const MB=') + 9:])[0]
-SITE = 'https://team-lmc-oficial.github.io'
+SITE = 'https://team-lmc.github.io'
 OG_OK = {'inicio', 'equipo', 'contenido', 'patrocinadores', 'unirse', 'lineamientos', 'firma', 'aviso-legal', 'privacidad', 'cookies'}
 e = lambda v: html.escape(v, quote=True)
 
 
 def render(title, desc, url, ogn, alt):
     h = src
-    og = SITE + '/assets/og/%s.png?v=4' % (ogn if ogn in OG_OK else 'inicio')
+    og = SITE + '/assets/og/%s.png?v=5' % (ogn if ogn in OG_OK else 'inicio')
     subs = [
         (r'(<meta property="og:image" content=").*?(">)', r'\g<1>%s\g<2>' % og),
         (r'(<meta property="og:image:secure_url" content=").*?(">)', r'\g<1>%s\g<2>' % og),

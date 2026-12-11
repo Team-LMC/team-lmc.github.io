@@ -4,7 +4,7 @@ La web ya trae todo el código. Solo falta conectar tu proyecto de **Firebase** 
 
 1. Crea un proyecto en https://console.firebase.google.com
 2. **Authentication → Método de acceso**: activa **Google** y **Correo electrónico/contraseña**.
-3. **Authentication → Configuración → Dominios autorizados**: agrega `team-lmc-oficial.github.io`.
+3. **Authentication → Configuración → Dominios autorizados**: agrega `team-lmc.github.io`.
 4. **Firestore Database → Crear base de datos** (modo producción).
 5. **Firestore → Reglas**: pega `firestore.rules`, cambia `TU-CORREO@gmail.com` por tu correo de moderador y publica.
 6. **Configuración del proyecto → Tus apps → Web (`</>`)**: copia `apiKey`, `authDomain`, `projectId` y `appId`.
