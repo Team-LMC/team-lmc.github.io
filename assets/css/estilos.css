@@ -830,3 +830,10 @@ nav{gap:22px}nav .lk{font-size:1rem}
 .soc a{border-radius:10px}
 #fx{opacity:.35}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Banner flotante de sponsors: sin recortes y lejos del botón de subir */
+.bn-ov{right:auto;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:clamp(240px,26vw,360px);border-radius:10px;border:1px solid var(--line)}
+.bn-ov video{object-fit:contain}
+.bn-ov:hover{transform:none;box-shadow:none;border-color:var(--red)}
+#bnX{top:6px;right:6px;width:24px;height:24px;opacity:1}
+@media(max-width:560px){.bn-ov{left:10px;right:auto;bottom:calc(12px + env(safe-area-inset-bottom,0px));width:min(210px,calc(100vw - 90px))}}
