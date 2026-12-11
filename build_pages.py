@@ -13,7 +13,7 @@ e = lambda v: html.escape(v, quote=True)
 
 def render(title, desc, url, ogn, alt):
     h = src
-    og = SITE + '/assets/og/%s.png?v=3' % (ogn if ogn in OG_OK else 'inicio')
+    og = SITE + '/assets/og/%s.png?v=4' % (ogn if ogn in OG_OK else 'inicio')
     subs = [
         (r'(<meta property="og:image" content=").*?(">)', r'\g<1>%s\g<2>' % og),
         (r'(<meta property="og:image:secure_url" content=").*?(">)', r'\g<1>%s\g<2>' % og),
