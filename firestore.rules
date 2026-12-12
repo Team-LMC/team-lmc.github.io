@@ -6,7 +6,7 @@ service cloud.firestore {
     function esAdmin() {
       return request.auth != null
         && request.auth.token.email_verified == true
-        && request.auth.token.email in ['TU-CORREO@gmail.com'];
+        && request.auth.token.email in ['zanjay444@gmail.com'];
     }
 
     match /opiniones/{uid} {
@@ -33,6 +33,52 @@ service cloud.firestore {
 
       allow update: if esAdmin();                                   // aprobar
       allow delete: if esAdmin() || (request.auth != null && uid == request.auth.uid);
+    }
+
+    function verificado() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+
+    // Team LMC: solicitudes de ingreso (una por persona; solo tú las lees en la consola/admin)
+    match /solicitudes/{uid} {
+      allow read: if esAdmin();
+      allow create, update: if verificado() && uid == request.auth.uid
+                    && request.resource.data.keys().hasOnly(['uid','email','alias','nom','con','why','sig','ver','t'])
+                    && request.resource.data.uid == request.auth.uid
+                    && request.resource.data.alias is string && request.resource.data.alias.size() >= 1 && request.resource.data.alias.size() <= 60
+                    && request.resource.data.nom is string && request.resource.data.nom.size() <= 90
+                    && request.resource.data.con is string && request.resource.data.con.size() >= 1 && request.resource.data.con.size() <= 120
+                    && request.resource.data.why is string && request.resource.data.why.size() >= 30 && request.resource.data.why.size() <= 600
+                    && request.resource.data.sig is string && request.resource.data.sig.size() < 200000
+                    && request.resource.data.t == request.time;
+      allow delete: if esAdmin();
+    }
+
+    // LMC Studios: opiniones (se publican al instante, con sesión iniciada)
+    match /lmc_opiniones/{uid} {
+      allow read: if true;
+      allow create, update: if verificado() && uid == request.auth.uid
+                    && request.resource.data.keys().hasOnly(['uid','n','txt','t'])
+                    && request.resource.data.uid == request.auth.uid
+                    && request.resource.data.n is string && request.resource.data.n.size() >= 2 && request.resource.data.n.size() <= 30
+                    && request.resource.data.txt is string && request.resource.data.txt.size() >= 20 && request.resource.data.txt.size() <= 400
+                    && request.resource.data.t == request.time;
+      allow delete: if esAdmin() || (verificado() && uid == request.auth.uid);
+    }
+
+    // LMC Studios: aplicaciones Builder Dev (imágenes comprimidas dentro del documento)
+    match /lmc_builders/{uid} {
+      allow read: if esAdmin();
+      allow create, update: if verificado() && uid == request.auth.uid
+                    && request.resource.data.keys().hasOnly(['uid','email','n','con','exp','link','imgs','ver','t'])
+                    && request.resource.data.uid == request.auth.uid
+                    && request.resource.data.n is string && request.resource.data.n.size() >= 2 && request.resource.data.n.size() <= 40
+                    && request.resource.data.con is string && request.resource.data.con.size() >= 3 && request.resource.data.con.size() <= 100
+                    && request.resource.data.exp is string && request.resource.data.exp.size() >= 40 && request.resource.data.exp.size() <= 800
+                    && request.resource.data.link is string && request.resource.data.link.size() <= 200
+                    && request.resource.data.imgs is list && request.resource.data.imgs.size() <= 3
+                    && request.resource.data.t == request.time;
+      allow delete: if esAdmin();
     }
   }
 }

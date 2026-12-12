@@ -102,45 +102,21 @@ $('#clr').onclick=clear;
 addEventListener('tabshow',e=>{if(e.detail==='firma'&&!dirty)fit()});
 const fecha=new Date();$('#fdate').value=fecha.toLocaleDateString('es-MX');
 $('#sign').onclick=async()=>{
-const alias=$('#alias').value.trim(),nom=$('#fname').value.trim(),err=$('#err');
+const alias=$('#alias').value.trim(),nom=$('#fname').value.trim(),err=$('#err'),con=$('#fcon').value.trim(),why=$('#fwhy').value.trim(),st=$('#rstat'),bt=$('#sign');
 if(!alias){err.textContent='Escribe tu nombre o alias.';return}
-const con=$('#fcon').value.trim(),why=$('#fwhy').value.trim();
 if(!con){err.textContent='Escribe tu Discord, @ de X, otra red social o correo para poder contactarte.';return}
 if(why.length<30){err.textContent='Cuéntanos por qué quieres entrar a Team LMC (mínimo 30 caracteres).';return}
-const wl=[];{let r=why;while(r.length&&wl.length<6){let c=r.slice(0,64);if(r.length>64){const i=c.lastIndexOf(' ');if(i>30)c=c.slice(0,i)}wl.push(c.trim());r=r.slice(c.length).trim()}}const DY=90+34*wl.length;
 if(!dirty){err.textContent='Dibuja tu firma en el recuadro.';return}
-if(!$('#ok').checked){err.textContent='Debes aceptar el acuerdo para aplicar.';return}
+if(!$('#ok').checked){err.textContent='Debes aceptar el contrato para aplicar.';return}
 if(!window.__tagOk){const dg=$('#tagdlg');if(dg&&dg.showModal){dg.showModal();return}}
-window.__tagOk=false;
-err.textContent='';
-const sig=pad.toDataURL('image/png');
-let hex;try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode([alias,nom,fecha.toISOString(),sig].join('|')));hex=[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){hex=(Date.now().toString(16)+Math.random().toString(16).slice(2)).padEnd(32,'0')}
-const code=hex.slice(0,16).toUpperCase().match(/.{4}/g).join('-');
-try{await document.fonts.load('700 40px "Baloo 2"')}catch(e){}
-const o=document.createElement('canvas');o.width=1200;o.height=820+DY;const x=o.getContext('2d');
-const F=(w,s)=>w+' '+s+'px "Baloo 2","Arial Narrow",Arial,sans-serif';
-x.fillStyle='#000';x.fillRect(0,0,1200,820+DY);x.fillStyle='#E01E2B';x.fillRect(0,0,1200,12);x.fillStyle='#8E1019';x.fillRect(0,808+DY,1200,12);
-x.fillStyle='#fff';x.font=F('800',70);x.fillText('TEAM LMC \u2122',60,120);
-x.font=F('700',34);x.fillStyle='#E01E2B';x.fillText('ACUERDO DE PARTICIPACI\u00D3N PARA INTEGRANTES OFICIALES',60,170);
-x.fillStyle='#fff';x.font='26px Arial,sans-serif';
-x.fillText('Solicitud de ingreso \u00B7 Versi\u00F3n del acuerdo: 20/10/2026',60,230);
-x.fillText('Alias: '+alias,60,280);
-x.fillText('Nombre completo: '+(nom||'No proporcionado'),60,325);
-x.fillText('Fecha de aceptaci\u00F3n: '+fecha.toLocaleString('es-MX'),60,370);
-x.fillText('Contacto: '+con,60,415);x.font=F('700',26);x.fillStyle='#E01E2B';x.fillText('\u00BFPor qu\u00E9 quiero entrar a Team LMC?',60,455);x.font='24px Arial,sans-serif';x.fillStyle='#fff';wl.forEach((l,i)=>x.fillText(l,60,492+i*34));
-x.font=F('700',30);x.fillStyle='#E01E2B';x.fillText('FIRMA DE ACEPTACI\u00D3N DEL INTEGRANTE',60,435+DY);
-const w=560,h=Math.min(200,w*pad.height/pad.width);
-x.strokeStyle='#8E1019';x.strokeRect(60,455+DY,w,h);x.drawImage(pad,60,455+DY,w,h);
-x.fillStyle='#fff';x.font='22px Arial,sans-serif';
-x.fillText('Destinatario: Juan Zanjay Acosta Utrera (Zansumi), Founder de Team LMC',60,455+DY+h+50);
-x.fillText('Contacto oficial: teamlmc.business.grup@gmail.com',60,455+DY+h+85);
-x.fillStyle='#E01E2B';x.font=F('700',30);x.fillText('C\u00D3DIGO DE DOCUMENTO: '+code,60,455+DY+h+135);
-$('#rimg').src=o.toDataURL('image/png');
-const dl=$('#rdl');dl.href=o.toDataURL('image/png');dl.download='Acuerdo-TeamLMC-'+alias.replace(/[^\w-]+/g,'_')+'.png';
-$('#rcode').textContent=code;
-$('#rstat').textContent='';$('#rsend').disabled=false;
-o.toBlob(b=>{window.__doc={blob:b,alias,nom,con,why,code,fecha,file:dl.download}},'image/png');
-$('#res').style.display='block';$('#res').scrollIntoView({behavior:'smooth'})}}
+window.__tagOk=false;err.textContent='';st.textContent='';bt.disabled=true;
+try{
+const o=await LMCFB.need(),u=o.auth.currentUser,fs=o.fs;st.textContent='Enviando...';
+const sg=document.createElement('canvas');sg.width=480;sg.height=Math.round(480*pad.height/pad.width);const x=sg.getContext('2d');x.fillStyle='#000';x.fillRect(0,0,sg.width,sg.height);x.drawImage(pad,0,0,sg.width,sg.height);
+await fs.setDoc(fs.doc(o.db,'solicitudes',u.uid),{uid:u.uid,email:u.email||'',alias,nom,con,why,sig:sg.toDataURL('image/jpeg',.8),ver:'20/10/2026',t:fs.serverTimestamp()});
+st.textContent='Solicitud enviada. El Founder la revisará y te contactará.'}
+catch(e){st.textContent=e&&e.code==='permission-denied'?'No se pudo enviar. Revisa que tu correo esté confirmado e inténtalo de nuevo.':'No se pudo enviar. Inicia sesión e inténtalo de nuevo.'}
+bt.disabled=false}}
 
 (()=>{const dg=$('#tagdlg');if(!dg)return;
 $('#tagx').onclick=$('#tagno').onclick=()=>dg.close();
@@ -156,10 +132,10 @@ $('#t-miembro').innerHTML='<section class="ph"><div class="wrap rv"><a class="cr
 +'<dl><dt>Canal principal</dt><dd>'+m.p+'</dd><dt>Equipo</dt><dd>Team LMC ™</dd></dl><a class="btn" href="'+m.u+'" target="_blank" rel="noopener">'+mIcon(m)+' Ver canal</a></aside>'
 +'<article class="pf-story rv" style="--d:.12s"><h2>Su historia</h2>'+m.h.map(p=>'<p>'+p+'</p>').join('')+(m.pub?'<h3 class="pub-h">Publicaciones destacadas</h3><ul class="pub">'+m.pub.map(x=>'<li>'+x+'</li>').join('')+'</ul>':'')+(m.z||[]).map(p=>'<p>'+p+'</p>').join('')+'</article></div></section>'
 +'<section class="pf-nav"><div class="wrap"><a class="next" href="/equipo/'+pk+'/"><small>Anterior</small><b>'+pv.n+'</b><i class="fa-solid fa-arrow-left"></i></a><a class="next" href="/equipo/'+nk+'/"><small>Siguiente</small><b>'+nx.n+'</b><i class="fa-solid fa-arrow-right"></i></a></div></section>'}
-const TT={inicio:'Team LMC \u2122 | Semi esports, contenido y comunidad',equipo:'Equipo',contenido:'Contenido',patrocinadores:'Patrocinadores',unirse:'C\u00F3mo unirte',lineamientos:'Acuerdos y lineamientos',firma:'Solicitud de ingreso','aviso-legal':'Aviso legal',privacidad:'Aviso de privacidad',cookies:'Pol\u00EDtica de cookies'};
-const LB={inicio:'Inicio',equipo:'Equipo',contenido:'Contenido',patrocinadores:'Patrocinadores',unirse:'C\u00F3mo unirte',lineamientos:'Lineamientos',firma:'Solicitud de ingreso','aviso-legal':'Aviso legal',privacidad:'Privacidad',cookies:'Cookies'};
+const TT={inicio:'Team LMC \u2122 | Semi esports, contenido y comunidad',equipo:'Equipo',contenido:'Contenido',patrocinadores:'Patrocinadores',unirse:'C\u00F3mo unirte',firma:'Solicitud de ingreso','aviso-legal':'Aviso legal',privacidad:'Aviso de privacidad',cookies:'Pol\u00EDtica de cookies'};
+const LB={inicio:'Inicio',equipo:'Equipo',contenido:'Contenido',patrocinadores:'Patrocinadores',unirse:'C\u00F3mo unirte',firma:'Solicitud de ingreso','aviso-legal':'Aviso legal',privacidad:'Privacidad',cookies:'Cookies'};
 const SITE="https://team-lmc.github.io";
-const DD={"inicio": {"t": "Team LMC ™ | Semi esports, contenido y comunidad", "d": "Equipo de semi esports enfocado en la creación de contenido y comunidad. Creada por creadores de contenido, para creadores de contenido.", "n": "SEMI ESPORTS"}, "equipo": {"t": "Equipo | Team LMC ™", "d": "Conoce a los integrantes oficiales de Team LMC: las personas que construyen contenido y comunidad cada día.", "n": "EQUIPO"}, "contenido": {"t": "Contenido y videos | Team LMC ™", "d": "Videos públicos de Team LMC y sus creadores. Mira lo último del equipo.", "n": "CONTENIDO"}, "patrocinadores": {"t": "Patrocinadores | Team LMC ™", "d": "Marcas y socios oficiales que respaldan a Team LMC: LMC Studios, Risinx Tweaks y G2A.", "n": "PATROCINADORES"}, "unirse": {"t": "Cómo unirte | Team LMC ™", "d": "Entrar a Team LMC no depende de qué tan bueno seas jugando, sino de ser activo y crear contenido con nosotros. Descubre cómo unirte.", "n": "CÓMO UNIRTE"}, "lineamientos": {"t": "Acuerdos y lineamientos | Team LMC ™", "d": "Acuerdo de participación para Integrantes Oficiales de Team LMC ™: lineamientos de organización y participación oficial.", "n": "LINEAMIENTOS"}, "firma": {"t": "Solicitud de ingreso | Team LMC ™", "d": "Aplica a Team LMC: llena tu solicitud de Integrante Oficial y acepta los lineamientos del equipo.", "n": "SOLICITUD DE INGRESO"}, "aviso-legal": {"t": "Aviso legal | Team LMC ™", "d": "Aviso legal del sitio oficial de Team LMC ™.", "n": "AVISO LEGAL"}, "privacidad": {"t": "Aviso de privacidad | Team LMC ™", "d": "Aviso de privacidad del sitio oficial de Team LMC ™.", "n": "PRIVACIDAD"}, "cookies": {"t": "Política de cookies | Team LMC ™", "d": "Política de cookies de Team LMC ™: el sitio solo usa almacenamiento local para recordar tus preferencias.", "n": "COOKIES"}};
+const DD={"inicio": {"t": "Team LMC ™ | Semi esports, contenido y comunidad", "d": "Equipo de semi esports enfocado en la creación de contenido y comunidad. Creada por creadores de contenido, para creadores de contenido.", "n": "SEMI ESPORTS"}, "equipo": {"t": "Equipo | Team LMC ™", "d": "Conoce a los integrantes oficiales de Team LMC: las personas que construyen contenido y comunidad cada día.", "n": "EQUIPO"}, "contenido": {"t": "Contenido y videos | Team LMC ™", "d": "Videos públicos de Team LMC y sus creadores. Mira lo último del equipo.", "n": "CONTENIDO"}, "patrocinadores": {"t": "Patrocinadores | Team LMC ™", "d": "Marcas y socios oficiales que respaldan a Team LMC: LMC Studios, Risinx Tweaks y G2A.", "n": "PATROCINADORES"}, "unirse": {"t": "Cómo unirte | Team LMC ™", "d": "Entrar a Team LMC no depende de qué tan bueno seas jugando, sino de ser activo y crear contenido con nosotros. Descubre cómo unirte.", "n": "CÓMO UNIRTE"}, "firma": {"t": "Solicitud de ingreso | Team LMC ™", "d": "Aplica a Team LMC: llena tu solicitud de Integrante Oficial y acepta el contrato del equipo.", "n": "SOLICITUD DE INGRESO"}, "aviso-legal": {"t": "Aviso legal | Team LMC ™", "d": "Aviso legal del sitio oficial de Team LMC ™.", "n": "AVISO LEGAL"}, "privacidad": {"t": "Aviso de privacidad | Team LMC ™", "d": "Aviso de privacidad del sitio oficial de Team LMC ™.", "n": "PRIVACIDAD"}, "cookies": {"t": "Política de cookies | Team LMC ™", "d": "Política de cookies de Team LMC ™: el sitio solo usa almacenamiento local para recordar tus preferencias.", "n": "COOKIES"}};
 const PATH=n=>n==='inicio'?'/':n==='miembro'?'/equipo/'+MS+'/':'/'+n+'/';
 function meta(n){const u=SITE+PATH(n),d=DD[n],q=(k,v,a)=>{const m=document.querySelector(k);if(m)m.setAttribute(a||'content',v)};
 q('meta[name=description]',d.d);q('link[rel=canonical]',u,'href');
@@ -167,7 +143,7 @@ q('meta[property="og:url"]',u);q('meta[property="og:title"]',d.t);q('meta[proper
 q('meta[name="twitter:title"]',d.t);q('meta[name="twitter:description"]',d.d)}
 let ANCH='';function want(){const p=decodeURIComponent(location.pathname).toLowerCase().replace(/index\.html$/,'').replace(/^\/+|\/+$/g,'');const mm=/^equipo\/([\w-]+)$/.exec(p);const ah=location.hash.slice(1);if(p==='opiniones'||p==='faq')ANCH=p;else if(!p&&(ah==='opiniones'||ah==='faq'))ANCH=ah;if(mm&&MB[mm[1]]){MS=mm[1];const m=MB[MS];LB.miembro=m.n;DD.miembro={t:m.n+' | Team LMC \u2122',d:m.s,n:'EQUIPO'};return 'miembro'}
 if(p in TT)return p;const h=location.hash.slice(1);if(!p&&h in TT)return h;return 'inicio'}
-const CH=[['inicio','equipo','contenido','patrocinadores','unirse','lineamientos','firma','inicio'],['aviso-legal','privacidad','cookies','inicio']];
+const CH=[['inicio','equipo','contenido','patrocinadores','unirse','firma','inicio'],['aviso-legal','privacidad','cookies','inicio']];
 CH.forEach(c=>c.slice(0,-1).forEach((n,k)=>{if(n==='inicio'&&c!==CH[0])return;const nx=c[k+1],back=nx==='inicio';
 $('#t-'+n).insertAdjacentHTML('beforeend','<section class="nextsec"><div class="wrap"><a class="next rv" href="'+PATH(nx)+'"><small>'+(back?'Volver al':'Siguiente')+'</small><b>'+LB[nx]+'</b><i class="fa-solid '+(back?'fa-rotate-left':'fa-arrow-right')+'"></i></a></div></section>')}));
 const bg=$('.burger');
@@ -282,30 +258,6 @@ if(getComputedStyle(t).position==='static')t.style.position='relative';t.appendC
 for(let i=0;i<8;i++){const k=document.createElement('i'),a=Math.PI*2*i/8+Math.random()*.5,L=26+Math.random()*22;k.className='spk';
 k.style.cssText='left:'+e.clientX+'px;top:'+e.clientY+'px;--x:'+Math.cos(a)*L+'px;--y:'+Math.sin(a)*L+'px';document.body.appendChild(k);setTimeout(()=>k.remove(),650)}},true)})();
 
-const rs=$('#rsend');
-if(rs)rs.onclick=async()=>{const d=window.__doc,st=$('#rstat'),fr=$('#fsframe'),EM='teamlmc.business.grup@gmail.com';
-const say=(c,m)=>{st.style.color=c;st.textContent=m};
-if(!d||!d.blob){say('var(--redt)','Genera primero tu solicitud.');return}
-rs.disabled=true;say('var(--mut)','Enviando solicitud...');
-const fields={_subject:'Solicitud de ingreso Team LMC - '+d.alias,_captcha:'false',_template:'table',Alias:d.alias,'Nombre completo':d.nom||'No proporcionado','Fecha de aceptacion':d.fecha.toLocaleString('es-MX'),Contacto:d.con,'Por que quiere entrar':d.why,'Codigo de documento':d.code,'Version del acuerdo':'20/10/2026'};
-const file=new File([d.blob],d.file,{type:'image/png'});
-const fd=new FormData();Object.keys(fields).forEach(k=>fd.append(k,fields[k]));fd.append('attachment',file,d.file);
-let res=null;
 
-const okMsg=()=>{say('var(--w)','Solicitud enviada al correo del equipo con la imagen adjunta. C\u00F3digo de documento: '+d.code+'.')};
-const mail=()=>{const a=document.createElement('a');a.href='mailto:'+EM+'?subject='+encodeURIComponent(fields._subject)+'&body='+encodeURIComponent('Alias: '+d.alias+'\nC\u00F3digo de documento: '+d.code+'\n\n(Adjunta aqu\u00ED la imagen del documento que descargaste.)');a.textContent='Abrir mi correo';a.style.cssText='display:block;margin-top:8px;text-decoration:underline;color:var(--w)';st.appendChild(a)};
-const fail=(m)=>{rs.disabled=false;say('var(--redt)',m);mail()};
-if(res&&(res.success===true||res.success==='true')){okMsg();return}
-if(res){/activ/i.test(String(res.message||''))?fail('El servicio de env\u00EDo a\u00FAn no est\u00E1 activado para este correo. Avisa al Founder; mientras tanto, descarga el documento y m\u00E1ndalo por correo.'):fail('No se pudo enviar autom\u00E1ticamente. Descarga el documento y m\u00E1ndalo por correo a '+EM+'.');return}
-
-const f=document.createElement('form');f.method='POST';f.enctype='multipart/form-data';f.target='fsframe';f.hidden=true;f.action='https://formsubmit.co/'+EM;
-Object.keys(fields).forEach(k=>{const i=document.createElement('input');i.type='hidden';i.name=k;i.value=fields[k];f.appendChild(i)});
-const fi=document.createElement('input');fi.type='file';fi.name='attachment';
-try{const dt=new DataTransfer();dt.items.add(file);fi.files=dt.files}catch(e){fail('No se pudo enviar autom\u00E1ticamente. Descarga el documento y m\u00E1ndalo por correo a '+EM+'.');return}
-f.appendChild(fi);document.body.appendChild(f);
-let done=false;
-fr.onload=()=>{if(done)return;done=true;say('var(--w)','Solicitud enviada. Si el equipo no la recibe, descarga el documento y m\u00E1ndalo por correo.');mail();f.remove()};
-setTimeout(()=>{if(!done){done=true;f.remove();fail('No se pudo enviar autom\u00E1ticamente. Descarga el documento y m\u00E1ndalo por correo a '+EM+'.')}},20000);
-f.submit()};
 
 document.addEventListener('error',e=>{const i=e.target;if(i.tagName!=='IMG')return;const a=i.closest('.av');if(a&&!a.classList.contains('fb')){a.classList.add('fb');a.textContent=(i.alt||'?').charAt(0).toUpperCase()}},true);

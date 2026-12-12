@@ -7,7 +7,7 @@ decode = json.JSONDecoder().raw_decode
 DD = decode(app[app.index('const DD=') + 9:])[0]
 MB = decode(app[app.index('const MB=') + 9:])[0]
 SITE = 'https://team-lmc.github.io'
-OG_OK = {'inicio', 'equipo', 'contenido', 'patrocinadores', 'unirse', 'lineamientos', 'firma', 'aviso-legal', 'privacidad', 'cookies'}
+OG_OK = {'inicio', 'equipo', 'contenido', 'patrocinadores', 'unirse', 'firma', 'aviso-legal', 'privacidad', 'cookies'}
 e = lambda v: html.escape(v, quote=True)
 
 
