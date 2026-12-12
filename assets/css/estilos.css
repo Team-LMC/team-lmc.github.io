@@ -927,3 +927,21 @@ input,textarea,select{font-size:16px!important}
 .pad{height:170px}
 .fbd{padding:22px 18px}
 }
+
+/* ===== Cuenta en la barra (Iniciar sesión / Registrarse) ===== */
+@media(max-width:1339px){header .lmc-acc-b.i,header .lmc-acc-b.u{display:none}header .lmc-acc-b.e{display:inline-flex}}
+@media(max-width:1240px){
+.burger{display:flex}
+header nav{position:absolute;left:0;right:0;top:calc(68px + env(safe-area-inset-top,0px));flex-direction:column;align-items:stretch;gap:0;overflow:visible;background:var(--navm);border-bottom:1px solid var(--redd);padding:6px 24px 20px;opacity:0;visibility:hidden;transform:translateY(-12px);transition:opacity .3s,transform .3s,visibility .3s;margin-left:0}
+header.open nav{opacity:1;visibility:visible;transform:none}
+header nav .lk{padding:15px 0;border-bottom:1px solid var(--line);font-size:1.1rem}
+nav .lk.on{box-shadow:none;color:var(--red)}
+header nav .btn{margin-top:16px;justify-content:center}
+header .lmc-acc{margin-left:auto}
+header .lmc-acc+.theme-btn{margin-left:0}
+.lang-btn{margin-left:0!important}
+}
+@media(max-width:480px){
+header .wrap{gap:6px}
+.lang-btn{font-size:0!important;gap:0!important;padding:0 9px!important}
+}
