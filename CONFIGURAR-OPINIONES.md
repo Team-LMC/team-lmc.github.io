@@ -22,3 +22,11 @@ La web ya trae todo el código. Solo falta conectar tu proyecto de **Firebase** 
 - `assets/css/estilos.css`: todos los estilos.
 - `assets/js/`: `app.js` (navegación, datos y secciones), `idioma.js`, `tema.js`, `opiniones.js`, `config.js`, `luces.js`.
 - `build_pages.py`: genera una copia de `index.html` por sección. Ejecútalo con `python3 build_pages.py` después de editar los textos de `DD` o `MB` en `assets/js/app.js`.
+
+## Solicitud de ingreso (Team LMC)
+- El formulario de `/firma/` ya **no usa FormSubmit**. Para enviar hay que iniciar sesión (Google o correo verificado).
+- La solicitud se guarda en Firestore: colección `solicitudes`, documento = uid de la persona (una por persona; si reenvía, se actualiza).
+- Campos: `uid`, `email`, `alias`, `nom`, `con` (contacto), `why` (motivo), `sig` (firma en PNG base64), `ver` (versión del contrato) y `t` (fecha del servidor).
+- Solo tu correo de admin puede leerlas (Firebase Console → Firestore → `solicitudes`). Para ver la firma, copia el valor de `sig` y pégalo en la barra de direcciones del navegador.
+- Necesitas **publicar `firestore.rules`** (ya incluye la regla de `solicitudes`) y tener activados Google y Correo/contraseña en Authentication.
+- El código está en `assets/js/solicitud.js`. Detecta solo la configuración de `assets/js/config.js`; si no la encuentra, pega los datos en `FIREBASE_CONFIG_MANUAL` al inicio de ese archivo.
