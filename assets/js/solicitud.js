@@ -9,10 +9,10 @@
 // Opcional: si este archivo no detecta solo la configuración de assets/js/config.js,
 // pega aquí los datos de Firebase (Configuración del proyecto → Tus apps → Web).
 const FIREBASE_CONFIG_MANUAL = {
-  apiKey: '',
-  authDomain: '',
-  projectId: '',
-  appId: ''
+  apiKey: 'AIzaSyD0dU5N5CcXB4yTwj97-lxQpESfF6hLmW4',
+  authDomain: 'teamlmc.firebaseapp.com',
+  projectId: 'teamlmc',
+  appId: '1:512536436439:web:4e37273b6f78c2bf2e9a92'
 };
 
 const SDK = 'https://www.gstatic.com/firebasejs/10.12.2/';
@@ -96,7 +96,8 @@ function inyectarUI() {
 #lmcLogin .lg-m{min-height:1.2em;font-size:.88rem;color:#ff8a8a}
 #lmcLogin .lg-m.ok{color:#8ee6a5}
 #lmcLogin[hidden-panel] .lg-main{display:none}
-.fb-who .lg-out{background:none;border:0;color:inherit;text-decoration:underline;cursor:pointer;font:inherit;padding:0;margin-left:6px}
+.fb-who{font-size:.82rem;opacity:.7;margin:12px 0 0}.fb-who[hidden]{display:none}
+.fb-who .lg-out{background:none;border:0;color:inherit;text-decoration:underline;cursor:pointer;font:inherit;padding:0}
 `;
   document.head.appendChild(st);
 
@@ -357,7 +358,8 @@ function actualizarQuien() {
   if (!p || !fb) return;
   const u = fb.auth.currentUser;
   if (u && u.emailVerified) {
-    p.textContent = 'Sesión iniciada como ' + (u.email || 'tu cuenta') + '.';
+    p.hidden = false;
+    p.textContent = 'Sesión: ' + (u.email || 'tu cuenta') + ' · ';
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'lg-out';
@@ -365,7 +367,8 @@ function actualizarQuien() {
     b.addEventListener('click', () => fb.authM.signOut(fb.auth));
     p.appendChild(b);
   } else {
-    p.textContent = 'Se te pedirá iniciar sesión al enviar.';
+    p.hidden = true;
+    p.textContent = '';
   }
 }
 
@@ -462,7 +465,7 @@ document.addEventListener('click', (e) => {
 function prepararBoton() {
   const b = $('sign');
   if (!b || !$('fcon')) return;
-  if (!/Enviar solicitud/i.test(b.textContent)) b.innerHTML = '<i class="fa-solid fa-paper-plane"></i>Enviar solicitud';
+  if (!/Enviar formulario/i.test(b.textContent)) b.innerHTML = '<i class="fa-solid fa-paper-plane"></i>Enviar formulario';
   // Páginas con el flujo viejo (generar documento + enviar por correo): se oculta su panel y se libera el id #rstat duplicado.
   const r = $('rsend');
   if (r) {
@@ -479,6 +482,7 @@ function prepararBoton() {
 }
 
 function listo() {
+  inyectarUI();
   prepararBoton();
   vigilarFirma();
   const f = $('fdate');

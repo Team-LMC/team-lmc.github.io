@@ -1,0 +1,10 @@
+/* Navegación minimalista (Team LMC): contenida, alineada a la izquierda y con enlaces discretos. Solo escritorio. */
+@media (min-width:1000px){
+  header>.wrap{max-width:1180px;margin-inline:auto;justify-content:flex-start;gap:8px}
+  header .brand{margin-right:14px}
+  header nav{flex:1;justify-content:flex-start;gap:2px}
+  header nav .lk{font-size:.9rem;font-weight:600;padding:.45rem .7rem;border:0;background:none;box-shadow:none;border-radius:8px;opacity:.72;transition:opacity .15s,background .15s}
+  header nav .lk:hover,header nav .lk.on,header nav .lk.active,header nav .lk[aria-current]{opacity:1;background:rgba(255,255,255,.07)}
+  [data-theme="light"] header nav .lk:hover,[data-theme="light"] header nav .lk.on,[data-theme="light"] header nav .lk.active,[data-theme="light"] header nav .lk[aria-current]{background:rgba(0,0,0,.06)}
+  header nav .btn.sm{margin-left:auto;padding:.4rem .95rem;font-size:.85rem;box-shadow:none}
+}
