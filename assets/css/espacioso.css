@@ -1,0 +1,55 @@
+/* ============ Team LMC · diseño espacioso + rendimiento móvil ============ */
+.wrap{max-width:min(1760px,94vw)!important;padding-inline:clamp(16px,2.4vw,40px)!important}
+.hero-banner{max-width:min(1760px,94vw)!important;padding-inline:clamp(16px,2.4vw,40px)!important}
+
+@media(min-width:1100px){
+  .hero .wrap{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)!important;gap:clamp(40px,6vw,120px)!important;min-height:78vh}
+  .hero .wrap>div:first-child{max-width:820px}
+  .sh{max-width:none!important;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);column-gap:clamp(32px,6vw,120px);align-items:end}
+  .sh p{margin-top:0!important;max-width:62ch}
+  .about{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)!important;gap:clamp(48px,7vw,140px)!important}
+  .join{gap:clamp(48px,7vw,140px)!important}
+  .about p,.join p{max-width:70ch}
+  .roster{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))!important}
+  .faq-list{max-width:none!important;margin:0!important;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 28px;align-items:start}
+  .grid.videos{grid-template-columns:repeat(auto-fill,minmax(360px,1fr))}
+  .grid.sponsors{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+  .eq-layout{grid-template-columns:minmax(0,1fr) 440px!important;gap:clamp(32px,4vw,64px)!important}
+  .pf{gap:clamp(40px,5vw,80px)!important}
+  footer .wrap{grid-template-columns:1.2fr 1.6fr auto!important;gap:24px clamp(40px,6vw,120px)!important}
+}
+@media(min-width:1600px){
+  .roster{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+}
+@media(max-width:700px){
+  .wrap{padding-inline:16px!important}
+  .hero .wrap{grid-template-columns:minmax(0,1fr)!important;min-height:auto!important}
+  .about,.join,.eq-layout,.pf{grid-template-columns:minmax(0,1fr)!important;gap:28px!important}
+  .roster,.grid.videos,.grid.sponsors{grid-template-columns:minmax(0,1fr)!important}
+  .btn{min-height:48px}
+}
+
+/* --- Rendimiento en celular --- */
+@media(max-width:900px),(hover:none){
+  header,.hm,.motm-card,.hero-banner>img{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  header{background:var(--k)!important}
+  .hero::before,.hero-bg{display:none!important}
+  .hero .sub span{animation:none!important}
+  .hero-bg::before{animation:none!important;filter:none!important}
+  #intro .in-bg{display:none!important}
+  *{box-shadow:none!important}
+}
+section{content-visibility:auto;contain-intrinsic-size:auto 600px}
+.hero,.hm,.ph,.band,header,footer{content-visibility:visible}
+img{height:auto}
+
+/* --- Regalos escondidos --- */
+.gift{all:unset;box-sizing:border-box;cursor:pointer;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:8px;opacity:.55;transition:opacity .2s,transform .25s;vertical-align:middle;-webkit-tap-highlight-color:transparent}
+.gift:hover,.gift:focus-visible{opacity:1;transform:rotate(-8deg) scale(1.12)}
+.gift:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.gift svg{width:22px;height:22px;display:block}
+.gift.found{opacity:.9}
+.gift-slot{position:absolute;right:clamp(12px,2vw,28px);bottom:clamp(10px,1.6vw,20px)}
+.gift-inline{margin-left:10px}
+footer{position:relative}
+@media print{.gift{display:none!important}}

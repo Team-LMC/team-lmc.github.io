@@ -20,7 +20,7 @@ La web ya trae todo el código. Solo falta conectar tu proyecto de **Firebase** 
 ## Estructura
 - `index.html`: contenido de la página.
 - `assets/css/estilos.css`: todos los estilos.
-- `assets/js/`: `app.js` (navegación, datos y secciones), `idioma.js`, `tema.js`, `opiniones.js`, `config.js`, `luces.js`.
+- `assets/js/`: `app.js` (navegación, datos y secciones), `idioma.js`, `tema.js`, `opiniones.js`, `config.js`.
 - `build_pages.py`: genera una copia de `index.html` por sección. Ejecútalo con `python3 build_pages.py` después de editar los textos de `DD` o `MB` en `assets/js/app.js`.
 
 ## Solicitud de ingreso (Team LMC)
