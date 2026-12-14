@@ -48,7 +48,7 @@ list.splice(0,list.length,...vsort(list,v=>v.id));
 const tabs=$('#vpTabs'),box=$('#vpBox'),bg=$('#vpBg'),cap=$('#vpCap'),stage=$('#vpStage'),cnt=$('#vpCount'),sl=$('#vpSl'),sr=$('#vpSr');
 let flt='all',playing=false;
 const th=id=>'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg';
-const LT='assets/isotipo_negro_contorno_blanco_2048px.png';
+const LT='assets/icono-team-lmc.png';
 const thumb=v=>v.local?'<video src="'+v.local+'#t=0.5" muted playsinline preload="metadata" aria-hidden="true" style="width:100%;height:100%;object-fit:contain;background:#000"></video>':'<img loading="lazy" src="'+th(v.id)+'" alt="">';
 const items=[];let cur=null,ready=false,pend=null;
 
