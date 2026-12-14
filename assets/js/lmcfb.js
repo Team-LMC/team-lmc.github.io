@@ -6,7 +6,7 @@ function load(){
 if(P)return P;
 if(!C.apiKey||!C.projectId)return P=Promise.reject(new Error('sin-config'));
 P=Promise.all([import(G+'firebase-app.js'),import(G+'firebase-auth.js'),import(G+'firebase-firestore.js')]).then(function(m){
-var app=m[0].getApps().length?m[0].getApp():m[0].initializeApp(C),o={au:m[1],fs:m[2],auth:m[1].getAuth(app),db:m[2].getFirestore(app)};
+var K=window.LMCAuthKit,app=m[0].getApps().length?m[0].getApp():m[0].initializeApp(K?K.config(C):C),o={au:m[1],fs:m[2],auth:K?K.initAuth(m[1],app):m[1].getAuth(app),db:m[2].getFirestore(app)};
 return new Promise(function(ok){var first=true;
 m[1].onAuthStateChanged(o.auth,function(u){
 document.dispatchEvent(new CustomEvent('lmcauth',{detail:u}));
@@ -29,23 +29,24 @@ dlg.addEventListener('close',function(){if(wait){var w=wait;wait=null;w.rej(new 
 dlg.addEventListener('click',function(e){if(e.target===dlg){dlg.close();return}
 var t=e.target.closest('[data-a]');if(!t)return;var a=t.dataset.a,au=o.au,u=o.auth.currentUser;
 if(a==='x')dlg.close();
-else if(a==='g')au.signInWithPopup(o.auth,new au.GoogleAuthProvider()).catch(function(x){if(x.code!=='auth/popup-closed-by-user'&&x.code!=='auth/cancelled-popup-request')msg(err(x))});
+else if(a==='g'){var K=window.LMCAuthKit;(K?K.google(au,o.auth):au.signInWithPopup(o.auth,new au.GoogleAuthProvider())).catch(function(x){var g=K?K.googleMsg(x):null;if(g===null)g=err(x);if(g)msg(g)})}
 else if(a==='sw'){mode=mode==='in'?'up':'in';draw(o)}
 else if(a==='rs'){var em=(dlg.querySelector('[name=e]')||{}).value;if(!em){msg('Escribe tu correo arriba y pulsa de nuevo.');return}au.sendPasswordResetEmail(o.auth,em).then(function(){msg('Te enviamos un correo para restablecer tu contraseña.',1)}).catch(function(x){msg(err(x))})}
 else if(a==='out')au.signOut(o.auth).then(function(){draw(o)});
-else if(a==='re')au.sendEmailVerification(u).then(function(){msg('Correo reenviado. Revisa también el spam.',1)}).catch(function(x){msg(err(x))});
+else if(a==='re')(window.LMCAuthKit?window.LMCAuthKit.verify(au,u):au.sendEmailVerification(u)).then(function(){msg('Correo reenviado. Revisa también el spam.',1)}).catch(function(x){msg(err(x))});
 else if(a==='ver')u.reload().then(function(){return u.getIdToken(true)}).then(function(){if(u.emailVerified){if(wait){var w=wait;wait=null;dlg.close();w.res(o)}else dlg.close()}else msg('Todavía no aparece confirmado. Abre el enlace del correo y vuelve a intentarlo.')}).catch(function(x){msg(err(x))})});
 dlg.addEventListener('submit',function(e){if(!e.target.matches('[data-f]'))return;e.preventDefault();
 var f=e.target,au=o.au,em=f.e.value.trim(),pw=f.p.value,nm=f.n?f.n.value.trim():'';
 if(!em||!pw){msg('Escribe tu correo y tu contraseña.');return}
 if(mode==='up'){if(nm.length<2){msg('Escribe un nombre o alias (mínimo 2 caracteres).');return}
-au.createUserWithEmailAndPassword(o.auth,em,pw).then(function(c){return au.updateProfile(c.user,{displayName:nm}).then(function(){document.dispatchEvent(new CustomEvent('lmcauth',{detail:c.user}));return au.sendEmailVerification(c.user)}).then(function(){draw(o)})}).catch(function(x){msg(err(x))})}
+au.createUserWithEmailAndPassword(o.auth,em,pw).then(function(c){return au.updateProfile(c.user,{displayName:nm}).then(function(){document.dispatchEvent(new CustomEvent('lmcauth',{detail:c.user}));return window.LMCAuthKit?window.LMCAuthKit.verify(au,c.user):au.sendEmailVerification(c.user)}).then(function(){draw(o)})}).catch(function(x){msg(err(x))})}
 else au.signInWithEmailAndPassword(o.auth,em,pw).then(function(){draw(o)}).catch(function(x){msg(err(x))})})}
 function need(){return load().then(function(o){var u=o.auth.currentUser;if(u&&u.emailVerified)return o;
-return new Promise(function(res,rej){build(o);wait={res:res,rej:rej};draw(o);dlg.showModal()})})}
+return new Promise(function(res,rej){build(o);wait={res:res,rej:rej};draw(o);warn();dlg.showModal()})})}
 document.addEventListener('lmcauth',function(e){var u=e.detail;document.querySelectorAll('[data-fbwho]').forEach(function(el){el.innerHTML=u?'Sesión: <b>'+esc(u.displayName||u.email||'')+'</b> · <button type="button" class="fbd-l" data-fbout>Salir</button>':'Se te pedirá iniciar sesión al enviar.'})});
 document.addEventListener('click',function(e){if(e.target.closest('[data-fbout]'))load().then(function(o){o.au.signOut(o.auth)})});
-function open(m){return load().then(function(o){mode=m==='up'?'up':'in';build(o);draw(o);if(!dlg.open)dlg.showModal();return o})}
+function warn(){var K=window.LMCAuthKit;if(K&&dlg&&dlg.querySelector('[name=e]')){var w=K.warning();if(w)msg(w)}}
+function open(m){return load().then(function(o){mode=m==='up'?'up':'in';build(o);draw(o);warn();if(!dlg.open)dlg.showModal();return o})}
 
 /* ===== Botones de cuenta en la barra superior ===== */
 (function(){

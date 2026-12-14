@@ -6,7 +6,7 @@ function msg(id,m,ok){var e=document.getElementById(id||'opMsg');if(e){e.textCon
 if(!C.apiKey||!C.projectId){A.innerHTML='<h2>Opiniones</h2><p>El inicio de sesión para opinar todavía no está activado. Vuelve pronto.</p>';L.innerHTML='';return}
 var U='https://www.gstatic.com/firebasejs/10.14.1/';
 Promise.all([import(U+'firebase-app.js'),import(U+'firebase-auth.js'),import(U+'firebase-firestore.js')]).then(function(m){
-var ap=m[0],au=m[1],fs=m[2],app=ap.initializeApp(C),auth=au.getAuth(app),db=fs.getFirestore(app),col=fs.collection(db,'opiniones');
+var ap=m[0],au=m[1],fs=m[2],K=window.LMCAuthKit,app=ap.initializeApp(K?K.config(C):C),auth=K?K.initAuth(au,app):au.getAuth(app),db=fs.getFirestore(app),col=fs.collection(db,'opiniones');
 var admins=(C.admins||[]).map(function(x){return String(x).toLowerCase()}),user=null,mode='in',mine=null,subs=[];
 function isAdmin(){return !!(user&&user.emailVerified&&admins.indexOf((user.email||'').toLowerCase())>-1)}
 function err(e){var c=e&&e.code||'';return({'auth/invalid-credential':'Correo o contraseña incorrectos.','auth/wrong-password':'Correo o contraseña incorrectos.','auth/user-not-found':'Correo o contraseña incorrectos.','auth/email-already-in-use':'Ese correo ya tiene una cuenta. Inicia sesión.','auth/weak-password':'La contraseña debe tener al menos 6 caracteres.','auth/invalid-email':'Escribe un correo válido.','auth/popup-blocked':'Tu navegador bloqueó la ventana. Permite ventanas emergentes e inténtalo de nuevo.','auth/too-many-requests':'Demasiados intentos. Espera un momento.','auth/network-request-failed':'Sin conexión. Revisa tu internet.','permission-denied':'No tienes permiso para hacer eso (¿ya enviaste una opinión?).'})[c]||'Ocurrió un error. Inténtalo de nuevo.'}
@@ -34,17 +34,17 @@ mine=null;
 if(user&&user.emailVerified)subs.push(fs.onSnapshot(fs.query(col,fs.where('uid','==',user.uid)),function(sn){mine=sn.empty?null:sn.docs[0].data();drawForm()},function(){}))}
 au.onAuthStateChanged(auth,function(u){user=u;listen();drawAuth()});
 A.addEventListener('click',function(e){var t=e.target.closest('button');if(!t)return;
-if(t.id==='opG')au.signInWithPopup(auth,new au.GoogleAuthProvider()).catch(function(x){if(x.code!=='auth/popup-closed-by-user'&&x.code!=='auth/cancelled-popup-request')msg('opMsg',err(x))});
+if(t.id==='opG'){(K?K.google(au,auth):au.signInWithPopup(auth,new au.GoogleAuthProvider())).catch(function(x){var g=K?K.googleMsg(x):null;if(g===null)g=err(x);if(g)msg('opMsg',g)})}
 else if(t.id==='opSw'){mode=mode==='in'?'up':'in';drawAuth()}
 else if(t.id==='opRs'){var em=(document.getElementById('opM')||{}).value;if(!em){msg('opMsg','Escribe tu correo arriba y pulsa de nuevo.');return}au.sendPasswordResetEmail(auth,em).then(function(){msg('opMsg','Te enviamos un correo para restablecer tu contraseña.',1)}).catch(function(x){msg('opMsg',err(x))})}
 else if(t.id==='opOut')au.signOut(auth);
-else if(t.id==='opRe')au.sendEmailVerification(user).then(function(){msg('opMsg','Correo reenviado. Revisa también tu carpeta de spam.',1)}).catch(function(x){msg('opMsg',err(x))});
+else if(t.id==='opRe')(K?K.verify(au,user):au.sendEmailVerification(user)).then(function(){msg('opMsg','Correo reenviado. Revisa también tu carpeta de spam.',1)}).catch(function(x){msg('opMsg',err(x))});
 else if(t.id==='opVer')user.reload().then(function(){return user.getIdToken(true)}).then(function(){if(user.emailVerified){listen();drawAuth()}else msg('opMsg','Todavía no aparece confirmado. Abre el enlace del correo y vuelve a intentarlo.')}).catch(function(x){msg('opMsg',err(x))})});
 A.addEventListener('submit',function(e){if(e.target.id!=='opE')return;e.preventDefault();
 var em=document.getElementById('opM').value.trim(),pw=document.getElementById('opP').value,nmEl=document.getElementById('opN'),nm=nmEl?nmEl.value.trim():'';
 if(!em||!pw){msg('opMsg','Escribe tu correo y tu contraseña.');return}
 if(mode==='up'){if(nm.length<2){msg('opMsg','Escribe un nombre o alias (mínimo 2 caracteres).');return}
-au.createUserWithEmailAndPassword(auth,em,pw).then(function(c){return au.updateProfile(c.user,{displayName:nm}).then(function(){return au.sendEmailVerification(c.user)}).then(function(){user=c.user;drawAuth();msg('opMsg','Cuenta creada. Te enviamos un correo para confirmar tu dirección.',1)})}).catch(function(x){msg('opMsg',err(x))})}
+au.createUserWithEmailAndPassword(auth,em,pw).then(function(c){return au.updateProfile(c.user,{displayName:nm}).then(function(){return K?K.verify(au,c.user):au.sendEmailVerification(c.user)}).then(function(){user=c.user;drawAuth();msg('opMsg','Cuenta creada. Te enviamos un correo para confirmar tu dirección.',1)})}).catch(function(x){msg('opMsg',err(x))})}
 else au.signInWithEmailAndPassword(auth,em,pw).catch(function(x){msg('opMsg',err(x))})});
 F.addEventListener('input',function(e){if(e.target.id==='opT')document.getElementById('opC').textContent=e.target.value.length+'/400'});
 F.addEventListener('click',function(e){var t=e.target.closest('#opDel');if(!t||!user)return;if(!confirm('¿Borrar tu opinión?'))return;fs.deleteDoc(fs.doc(db,'opiniones',user.uid)).catch(function(x){msg('opMsg2',err(x))})});

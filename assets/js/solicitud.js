@@ -64,8 +64,9 @@ async function iniciarFirebase() {
     import(SDK + 'firebase-auth.js'),
     import(SDK + 'firebase-firestore.js')
   ]);
-  const app = appM.getApps().length ? appM.getApp() : appM.initializeApp(conf);
-  const auth = authM.getAuth(app);
+  const K = window.LMCAuthKit;
+  const app = appM.getApps().length ? appM.getApp() : appM.initializeApp(K ? K.config(conf) : conf);
+  const auth = K ? K.initAuth(authM, app) : authM.getAuth(app);
   const db = fsM.getFirestore(app);
   fb = { app, auth, db, authM, fsM };
   return fb;
@@ -188,7 +189,7 @@ function cablearLogin() {
 
   const tras = async (user) => {
     if (user.emailVerified) { cerrarLogin(true, user); return; }
-    try { await fb.authM.sendEmailVerification(user); } catch (e) { /* puede estar limitado */ }
+    try { await (window.LMCAuthKit ? window.LMCAuthKit.verify(fb.authM, user) : fb.authM.sendEmailVerification(user)); } catch (e) { /* puede estar limitado */ }
     mostrarVerificacion(user);
     msgLogin('Correo de verificación enviado.', true);
   };
@@ -197,10 +198,15 @@ function cablearLogin() {
     msgLogin('');
     bloquear(true);
     try {
-      const prov = new fb.authM.GoogleAuthProvider();
-      const r = await fb.authM.signInWithPopup(fb.auth, prov);
+      const K = window.LMCAuthKit;
+      const r = K ? await K.google(fb.authM, fb.auth) : await fb.authM.signInWithPopup(fb.auth, new fb.authM.GoogleAuthProvider());
       await tras(r.user);
-    } catch (e) { msgLogin(errAuth(e)); }
+    } catch (e) {
+      const K = window.LMCAuthKit;
+      let g = K ? K.googleMsg(e) : null;
+      if (g === null) g = errAuth(e);
+      if (g) msgLogin(g);
+    }
     bloquear(false);
   });
 
@@ -258,7 +264,7 @@ function cablearLogin() {
     msgLogin('');
     const u = fb.auth.currentUser;
     if (!u) return;
-    try { await fb.authM.sendEmailVerification(u); msgLogin('Correo reenviado.', true); }
+    try { await (window.LMCAuthKit ? window.LMCAuthKit.verify(fb.authM, u) : fb.authM.sendEmailVerification(u)); msgLogin('Correo reenviado.', true); }
     catch (e) { msgLogin(errAuth(e)); }
   });
 
@@ -281,7 +287,7 @@ function asegurarSesion() {
   return new Promise((resolve, reject) => {
     esperando = { resolve, reject };
     const d = $('lmcLogin');
-    msgLogin('');
+    msgLogin((!u && window.LMCAuthKit) ? window.LMCAuthKit.warning() : '');
     if (u && !u.emailVerified) mostrarVerificacion(u); else mostrarForm();
     if (!d.open) d.showModal();
   });
