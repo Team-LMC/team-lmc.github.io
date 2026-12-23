@@ -100,6 +100,9 @@ dialog{max-height:92vh;overflow:auto}
 dialog input{width:100%;padding:10px 12px;margin-bottom:12px;background:#12040a;border:1px solid var(--line);color:#fff;font:inherit}
 [hidden]{display:none!important}
 </style>
+<link rel="stylesheet" href="../assets/css/anim.css?v=1">
+<link rel="stylesheet" href="../assets/css/coleccion.css?v=1">
+<link rel="stylesheet" href="../assets/css/perfil.css?v=1">
 </head>
 <body>
 <div class="wrap">
@@ -134,7 +137,7 @@ dialog input{width:100%;padding:10px 12px;margin-bottom:12px;background:#12040a;
 <ul>
 <li>Si usas una cuenta, el inicio de sesión y tu colección se guardan con Firebase, un servicio de Google. Tu cuenta incluye tu correo, que no se muestra en la clasificación.</li>
 <li>Tu nombre, tu foto y tus puntuaciones son públicos en la clasificación. No uses datos ni fotos que no quieras mostrar.</li>
-<li>Si juegas sin cuenta, tu nombre y tus cartas se guardan solo en este navegador.</li>
+<li>Si juegas sin cuenta, tus cartas se guardan en este navegador. Tu nombre, foto, perfil y puntuación se publican en la tabla como invitado (con Firebase).</li>
 <li>Para acceder, corregir o borrar tus datos, o para oponerte a su uso, escribe a <a href="mailto:teamlmc.business.grup@gmail.com">teamlmc.business.grup@gmail.com</a>.</li>
 </ul>
 <h2>Avisos legales</h2>
@@ -147,7 +150,8 @@ dialog input{width:100%;padding:10px 12px;margin-bottom:12px;background:#12040a;
 <dialog id="dlg"></dialog>
 <script src="../assets/js/lmc-auth-kit.js?v=1"></script>
 <script src="../assets/js/config.js?v=2"></script>
-<script src="../assets/js/lmcfb.js?v=5"></script>
+<script src="../assets/js/lmcfb.js?v=6"></script>
+<script src="../assets/js/perfil.js?v=1"></script>
 <script>
 const M=[
 ["zansumi","Zansumi","Fundador","zansumi","Creador mexicano y fundador de Team LMC. Minecraft, VALORANT y Fortnite.","https://www.youtube.com/@Zansumii","YouTube"],
@@ -217,10 +221,13 @@ $("prof").onclick=()=>LMCFB.profile();
 document.addEventListener("lmcprofile",e=>{if(e.detail.uid!==uid)return;photo=e.detail.photo;(Object.keys(own).length?publish():top10(db)).catch(fail)});
 $("open").onclick=()=>{if(!$("stage").querySelector(".pack"))pack();start()};
 $("snd").onclick=()=>{sound=!sound;$("snd").textContent="Sonido: "+(sound?"sí":"no")};
-$("gplay").onclick=()=>{const v=$("gname").value.trim();if(busy||uid)return;if(v.length<2){say("Escribe tu nombre (mínimo 2 letras).");return}useLocal(v);try{localStorage.setItem("lmc-off",JSON.stringify({name:off,c:own,day,n:used}))}catch(e){}say("Modo sin cuenta: se guarda solo en este navegador y no aparece en el top.");draw();status()};
+$("gplay").onclick=()=>{const v=$("gname").value.trim();if(busy||uid)return;if(v.length<2){say("Escribe tu nombre (mínimo 2 letras).");return}useLocal(v);try{localStorage.setItem("lmc-off",JSON.stringify({name:off,c:own,day,n:used}))}catch(e){}say("Modo sin cuenta: tus cartas se guardan en este navegador y apareces en la tabla como invitado.");draw();status()};
 useLocal();$("gname").value=off||"";pack();draw();status();
-LMCFB.load().then(top10).catch(fail);
+LMCFB.load().then(o=>top10(o)).catch(fail);
 </script>
 
+<script src="../assets/js/coleccion.js?v=1"></script>
+<script src="../assets/js/invitados.js?v=1"></script>
+<script src="../assets/js/anim.js?v=1"></script>
 </body>
 </html>
