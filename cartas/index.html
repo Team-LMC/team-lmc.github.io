@@ -79,7 +79,6 @@ footer{border-top:1px solid var(--line);padding:24px 0;text-align:center;color:v
 #msg{min-height:1.6em;color:var(--redt);margin-bottom:8px}
 .tw{overflow-x:auto;margin-top:24px}
 table{width:100%;border-collapse:collapse;text-align:center}
-#nick{margin-top:20px;padding:10px 14px;background:#12040a;border:1px solid var(--line);border-radius:8px;color:#fff;font:inherit;max-width:100%}
 th,td{padding:12px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
 th{color:var(--mut);font-weight:400;font-size:.85rem}
 tr:first-child td{color:#ffc233}
@@ -105,7 +104,6 @@ tr:first-child td{color:#ffc233}
 </section>
 <section>
 <h2>Tabla de clasificación</h2>
-<input id="nick" maxlength="30" placeholder="Tu nombre en la tabla" aria-label="Tu nombre en la tabla">
 <div class="tw"><table><thead><tr><th>#</th><th>Jugador</th><th>Holográficas</th><th>Legendarias</th><th>Niveles distintos</th><th>Puntos</th></tr></thead><tbody id="top"></tbody></table></div>
 <p id="tmsg" class="sub">Cargando la tabla…</p>
 </section>
@@ -129,7 +127,7 @@ const say=t=>$("msg").textContent=t;
 const ref=()=>db.fs.doc(db.db,"lmc_album",uid);
 function save(){if(!uid)return;db.fs.setDoc(ref(),{uid,c:own,t:db.fs.serverTimestamp()}).then(()=>{say("");publish().catch(fail)},()=>say("No se pudo guardar tu colección. Revisa tu conexión."))}
 function score(){let h=0,l=0,d=0,p=0;Object.values(own).forEach(o=>Object.entries(o).forEach(([r,c])=>{d++;p+=[1,3,8,20,50][r];if(r==4)h+=c;if(r==3)l+=c}));return{h,l,d,p}}
-function publish(){const u=db.auth.currentUser;return db.fs.setDoc(db.fs.doc(db.db,"lmc_top",uid),{uid,n:($("nick").value.trim()||u.displayName||"Jugador").slice(0,30),...score(),t:db.fs.serverTimestamp()}).then(()=>top10(db))}
+function publish(){const u=db.auth.currentUser;return db.fs.setDoc(db.fs.doc(db.db,"lmc_top",uid),{uid,n:(u.displayName||"Jugador").slice(0,30),...score(),t:db.fs.serverTimestamp()}).then(()=>top10(db))}
 function top10(o){const f=o.fs;return f.getDocs(f.query(f.collection(o.db,"lmc_top"),f.orderBy("h","desc"),f.limit(100))).then(s=>{$("top").textContent="";s.docs.map(x=>x.data()).sort((a,b)=>b.h-a.h||b.l-a.l||b.p-a.p).forEach((d,i)=>{const tr=$("top").insertRow();[i+1,d.n,d.h,d.l,d.d,d.p].forEach(v=>tr.insertCell().textContent=v)});$("tmsg").textContent=s.empty?"Aún no hay jugadores. Abre un sobre y sé el primero.":""})}
 const fail=()=>$("tmsg").textContent="No se pudo actualizar la tabla.";
 function sync(o){const u=o.auth.currentUser;if(u.uid===uid)return Promise.resolve();return loading=loading||o.fs.getDoc(o.fs.doc(o.db,"lmc_album",u.uid)).then(s=>{own=s.exists()?s.data().c:{};uid=u.uid;db=o;draw();if(Object.keys(own).length)publish().catch(fail)}).finally(()=>loading=null)}
@@ -153,8 +151,6 @@ $("open").onclick=()=>{if($("open").textContent!=="Abrir sobre"){pack();$("open"
 $("snd").onclick=()=>{sound=!sound;$("snd").textContent="Sonido: "+(sound?"sí":"no")};
 let armed;$("reset").onclick=()=>{if(busy||!uid)return;if(!armed){armed=1;$("reset").textContent="Confirmar reinicio";setTimeout(()=>{armed=0;$("reset").textContent="Reiniciar álbum"},3000);return}own={};save();draw();armed=0;$("reset").textContent="Reiniciar álbum"};
 pack();draw();
-try{$("nick").value=localStorage.getItem("lmc-nick")||""}catch(e){}
-$("nick").onchange=()=>{try{localStorage.setItem("lmc-nick",$("nick").value.trim())}catch(e){}if(uid&&Object.keys(own).length)publish().catch(fail)};
 LMCFB.load().then(top10).catch(fail);
 </script>
 </body>
