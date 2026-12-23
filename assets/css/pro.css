@@ -1,0 +1,16 @@
+:root{--line:#241216;--cut:10px}
+body{line-height:1.7}
+section{padding:80px 0}
+h1,h2,h3,.cond{text-transform:none;letter-spacing:-.01em;line-height:1.1}
+.sh{margin-bottom:40px;max-width:640px}
+.sh h2{font-size:clamp(2rem,3.6vw,2.7rem)}
+.sh h2::after{height:2px;margin-top:14px}
+.sh p{max-width:62ch}
+.alt{background:var(--altbg);border-block:1px solid var(--line)}
+.btn{font-size:.98rem;padding:12px 24px;letter-spacing:.02em;text-transform:none;border-radius:8px;clip-path:none}
+.pillars{gap:20px}
+.pil,.mc,.sp,.motm-card,.box,.req{border:1px solid var(--line);border-radius:12px;clip-path:none;box-shadow:none}
+.pil::before,.mc::before,.sp::before{display:none}
+.pil:hover,.mc:hover,.sp:hover{border-color:var(--red)}
+#glow,#fx{opacity:.35}
+@media(max-width:700px){section{padding:56px 0}.sh{margin-bottom:28px}}

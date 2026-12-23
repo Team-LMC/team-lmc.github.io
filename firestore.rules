@@ -80,5 +80,14 @@ service cloud.firestore {
                     && request.resource.data.t == request.time;
       allow delete: if esAdmin();
     }
+
+    match /lmc_album/{uid} {
+      allow read: if verificado() && uid == request.auth.uid;
+      allow create, update: if verificado() && uid == request.auth.uid
+                    && request.resource.data.keys().hasOnly(['uid','c','t'])
+                    && request.resource.data.uid == request.auth.uid
+                    && request.resource.data.c is map && request.resource.data.c.size() <= 20
+                    && request.resource.data.t == request.time;
+    }
   }
 }
