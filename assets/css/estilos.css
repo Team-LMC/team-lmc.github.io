@@ -494,7 +494,7 @@ body{font-size:1.04rem}
 @media(max-width:560px){#vol{display:none}#mpPrev,.mp-sp{display:none}.mp-list{bottom:58px}}
 .hero{isolation:isolate}
 .hero-bg{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 45%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 45%,transparent 100%)}
-.hero-bg::before{content:"";position:absolute;inset:-30px;background:url(assets/avatars/banernew.png) center top/cover no-repeat;filter:blur(9px) saturate(1.1);opacity:.7;animation:bgdrift 18s ease-in-out infinite alternate}
+.hero-bg::before{content:"";position:absolute;inset:-30px;background:url(../avatars/banernew.png) center top/cover no-repeat;filter:blur(9px) saturate(1.1);opacity:.7;animation:bgdrift 18s ease-in-out infinite alternate}
 .hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05),var(--k) 98%);opacity:.75}
 [data-theme=light] .hero-bg::before{opacity:.45}
 [data-theme=light] .hero-bg::after{opacity:.85}

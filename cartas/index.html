@@ -57,7 +57,13 @@ h2{font-size:2rem}
 dialog{margin:auto;max-width:420px;width:92%;background:#0c0206;color:#fff;border:1px solid var(--red);padding:28px}
 dialog::backdrop{background:#000c}
 dialog p{color:var(--mut);margin:10px 0 20px}
-dialog>div:last-child{display:flex;gap:10px;flex-wrap:wrap}
+dialog:not(.fbd)>div:last-child{display:flex;gap:10px;flex-wrap:wrap}
+#info{text-align:left;max-width:680px;padding-top:24px}
+#info h2{font-size:1.4rem;margin:32px 0 10px}
+#info p,#info li{color:var(--mut);margin-bottom:10px}
+#info ul{padding-left:20px}
+#info a,footer a{color:#fff}
+footer a{margin:0 8px}
 footer{border-top:1px solid var(--line);padding:24px 0;text-align:center;color:var(--mut);font-size:.85rem}
 @media(max-width:520px){#album{grid-template-columns:1fr 1fr;gap:14px}#album .card{width:100%}#album .info p{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
@@ -86,17 +92,26 @@ dialog{max-height:92vh;overflow:auto}
 .info small{display:block;font-size:.7rem;color:var(--redt)}
 #guest{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:12px}
 #gname{padding:10px 14px;background:#12040a;border:1px solid var(--line);color:#fff;font:inherit}
+.secret{display:grid;place-items:center;font:800 6rem 'Baloo 2',sans-serif;text-align:center}
+#pic,.av{border-radius:50%;object-fit:cover}
+.av{width:28px;height:28px;vertical-align:middle;margin-right:8px}
+#pic{width:96px;height:96px;display:block;margin:14px auto;background:#1c0710}
+.sh{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sh button:last-child{grid-column:1/-1}
+dialog input{width:100%;padding:10px 12px;margin-bottom:12px;background:#12040a;border:1px solid var(--line);color:#fff;font:inherit}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header><a href="../"><img src="../assets/TeamLMC_logo_nombre_transparente_rojo.png" alt="Team LMC"></a><div style="display:flex;gap:10px;align-items:center"><button id="snd">Sonido: sí</button><div class="nav-end"></div></div></header>
+<p style="margin-top:16px"><a class="btn" href="../">Volver a la página principal</a></p>
 <section>
 <h1>Álbum de creadores</h1>
 <p class="sub">Abre sobres, descubre a los integrantes de Team LMC y completa la colección.</p>
 <div id="stage"></div>
 <p id="msg" role="status"></p>
 <p id="left" class="sub"></p>
+<p><button id="prof" hidden>Editar perfil</button></p>
 <div id="guest"><input id="gname" maxlength="30" placeholder="Tu nombre" aria-label="Tu nombre"><button id="gplay">Jugar sin cuenta</button></div>
 <button class="main" id="open">Abrir sobre</button>
 <div class="odds" id="odds"></div>
@@ -112,12 +127,27 @@ dialog{max-height:92vh;overflow:auto}
 <div class="tw"><table><thead><tr><th>#</th><th>Jugador</th><th>Holográficas</th><th>Legendarias</th><th>Niveles distintos</th><th>Puntos</th></tr></thead><tbody id="top"></tbody></table></div>
 <p id="tmsg" class="sub">Cargando la tabla…</p>
 </section>
-<footer>Team LMC · Equipo de creadores de contenido</footer>
+<section id="info">
+<h2>Sobre esta sección</h2>
+<p>La sección de cartas se inspiró en lo que han hecho otros teams, y Team LMC no se iba a quedar atrás. Aun así, por cualquier cosa: me basé en <a href="https://albumcorporacion.intaqres.workers.dev/" target="_blank" rel="noopener">el álbum de Corporación</a> y en <a href="https://x.com/sindicadou" target="_blank" rel="noopener">Sindicado</a>. Todo bien, y aquí estamos unu</p>
+<h2>Privacidad del álbum</h2>
+<ul>
+<li>Si usas una cuenta, el inicio de sesión y tu colección se guardan con Firebase, un servicio de Google. Tu cuenta incluye tu correo, que no se muestra en la clasificación.</li>
+<li>Tu nombre, tu foto y tus puntuaciones son públicos en la clasificación. No uses datos ni fotos que no quieras mostrar.</li>
+<li>Si juegas sin cuenta, tu nombre y tus cartas se guardan solo en este navegador.</li>
+<li>Para acceder, corregir o borrar tus datos, o para oponerte a su uso, escribe a <a href="mailto:teamlmc.business.grup@gmail.com">teamlmc.business.grup@gmail.com</a>.</li>
+</ul>
+<h2>Avisos legales</h2>
+<p>El álbum es un entretenimiento gratuito: las cartas no se compran, no se venden y no tienen valor económico.</p>
+<p>Los nombres, imágenes y marcas pertenecen a sus respectivos dueños. Si apareces en una carta y quieres que se cambie o se retire, escríbenos al correo de arriba.</p>
+<p>Consulta también el <a href="../aviso-legal/">aviso legal</a>, el <a href="../privacidad/">aviso de privacidad</a> y la <a href="../cookies/">política de cookies</a> del sitio.</p>
+</section>
+<footer><p><a href="../">Volver a la página principal</a></p><p><a href="../aviso-legal/">Aviso legal</a><a href="../privacidad/">Privacidad</a><a href="../cookies/">Cookies</a></p><p>Team LMC · Equipo de creadores de contenido</p></footer>
 </div>
 <dialog id="dlg"></dialog>
 <script src="../assets/js/lmc-auth-kit.js?v=1"></script>
 <script src="../assets/js/config.js?v=2"></script>
-<script src="../assets/js/lmcfb.js?v=3"></script>
+<script src="../assets/js/lmcfb.js?v=5"></script>
 <script>
 const M=[
 ["zansumi","Zansumi","Fundador","zansumi","Creador mexicano y fundador de Team LMC. Minecraft, VALORANT y Fortnite.","https://www.youtube.com/@Zansumii","YouTube"],
@@ -128,19 +158,19 @@ const M=[
 ["osha","Oshawott","Apoyo creativo","osha","Aficionado a Pokémon que aporta ideas y convivencia al equipo.","https://www.youtube.com/@OshaX64","YouTube"]];
 const G=[["elmarco", "ElMarcoPlays", "Miembro no oficial", "guests/elmarco", "Creador de contenido y futuro ingeniero en sistemas. La cabrita del Minecraft.", "https://www.twitch.tv/elmarcoplays", "Twitch", "Sindicado", "https://x.com/sindicadou"], ["julio", "JulioKingdom21", "Miembro no oficial", "guests/julio", "Streamer en Twitch. En sus palabras: «alo, no sé qué poner xd».", "https://www.twitch.tv/juliokingdom21", "Twitch"], ["bandejita", "BandejitaPaisaa", "Miembro no oficial", "guests/bandejita", "Un intento de creador de contenido, según sus propias palabras.", "https://www.twitch.tv/bandejitaapaisaa", "Twitch"], ["raul", "Raul_casual7", "Miembro no oficial", "guests/raul", "Tu creador casual de confianza. Afiliado en Twitch.", "https://www.twitch.tv/raul_casual7", "Twitch", "Pacto a Muerte", "https://x.com/PACTOaMuerte"], ["emcant", "Emcant", "Miembro no oficial", "guests/emcant", "VTuber, empleado explotado y autor del «¿Ey, qué tal?» más famoso.", "https://www.twitch.tv/emcant", "Twitch"], ["relam", "RelamLoL", "Miembro no oficial", "guests/relam", "Comisiones de skins y renders de Minecraft. Discord: relamlol.", "https://zansumi.github.io/RelamLOL/", "Portafolio"], ["senario", "Senario", "Miembro no oficial", "guests/senario", "YouTuber pequeño de Minecraft.", "https://www.youtube.com/@thesenarioyt", "YouTube", "Pacto a Muerte", "https://x.com/PACTOaMuerte"], ["tonyjeje", "TonyJEJE", "Miembro no oficial", "guests/tonyjeje", "Hola, soy Tony, jeje. Discord: t0nyjeje.", "", ""]];
 const R=["Común","Rara","Épica","Legendaria","Holográfica"],W=[55,27,12,5,1],COL=["#8a8a8a","#3b9cff","#b45cff","#ffc233","#5cffb0"],LIMIT=5,GUEST=.15,LOGO="../assets/TeamLMC_principal_contorno_blanco_solo_transparente.png",$=id=>document.getElementById(id);
-let own={},day=0,used=0,sound=true,busy=false,ctx,uid=null,db=null,loading=null,off=null;
+let own={},day=0,used=0,sound=true,busy=false,ctx,uid=null,db=null,loading=null,off=null,photo="";
 const today=()=>Math.floor((Date.now()-216e5)/864e5),left=()=>LIMIT-(day===today()?used:0);
 const say=t=>$("msg").textContent=t,why=e=>e&&e.code==="permission-denied"?"Faltan publicar las reglas de Firebase.":"Revisa tu conexión.";
 const fail=e=>$("tmsg").textContent="No se pudo cargar la tabla. "+why(e);
 function beep(f){if(!sound)return;ctx=ctx||new(window.AudioContext||window.webkitAudioContext)();const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=f;g.gain.setValueAtTime(.08,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.3);o.connect(g).connect(ctx.destination);o.start();o.stop(ctx.currentTime+.3)}
 const face=(m,r,extra)=>`<div class="face"><img src="../assets/avatars/${m[3]}.png" alt=""><div class="info">${m[7]?`<small>${m[7]}</small>`:""}<h3>${m[1]}</h3><p>${m[2]}</p>${extra??`<b>${R[r]}</b>`}</div></div>`;
 function roll(min){let n=Math.random()*100,r=0;while(r<4&&n>=W[r])n-=W[r++];const l=G.length&&Math.random()<GUEST?G:M;return[l[Math.random()*l.length|0],Math.max(r,min)]}
-function status(){const n=uid||off?left():LIMIT;$("guest").hidden=!!uid;$("guest").style.display=uid?"none":"";$("open").disabled=busy||n<=0;$("open").textContent=n>0?"Abrir sobre":"Vuelve mañana";$("left").textContent=uid||off?`${off&&!uid?off+" (sin cuenta) · ":""}Te quedan ${n} de ${LIMIT} sobres hoy`:`${LIMIT} sobres gratis cada día`}
+function status(){const n=uid||off?left():LIMIT;$("prof").hidden=!uid;$("guest").hidden=!!uid;$("guest").style.display=uid?"none":"";$("open").disabled=busy||n<=0;$("open").textContent=n>0?"Abrir sobre":"Vuelve mañana";$("left").textContent=uid||off?`${off&&!uid?off+" (sin cuenta) · ":""}Te quedan ${n} de ${LIMIT} sobres hoy`:`${LIMIT} sobres gratis cada día`}
 function pack(){$("stage").innerHTML=`<button class="pack" aria-label="Abrir sobre"><img src="${LOGO}" alt=""><h3>Sobre LMC</h3><span>3 cartas</span></button>`;$("stage").firstChild.onclick=start}
 function score(){let h=0,l=0,d=0,p=0;Object.values(own).forEach(o=>Object.entries(o).forEach(([r,c])=>{d++;p+=[1,3,8,20,50][r];if(r==4)h+=c;if(r==3)l+=c}));return{h,l,d,p}}
-function publish(){const u=db.auth.currentUser;return db.fs.setDoc(db.fs.doc(db.db,"lmc_top",uid),{uid,n:(u.displayName||"Jugador").slice(0,30),...score(),t:db.fs.serverTimestamp()}).then(()=>top10(db))}
-function top10(o){const f=o.fs;return f.getDocs(f.query(f.collection(o.db,"lmc_top"),f.orderBy("h","desc"),f.limit(100))).then(s=>{$("top").textContent="";s.docs.map(x=>x.data()).sort((a,b)=>b.h-a.h||b.l-a.l||b.p-a.p).forEach((d,i)=>{const tr=$("top").insertRow();[i+1,d.n,d.h,d.l,d.d,d.p].forEach(v=>tr.insertCell().textContent=v)});$("tmsg").textContent=s.empty?"Aún no hay jugadores. Abre un sobre y sé el primero.":""})}
-function sync(o){const u=o.auth.currentUser;if(u.uid===uid)return Promise.resolve();return loading=loading||o.fs.getDoc(o.fs.doc(o.db,"lmc_album",u.uid)).then(s=>{const d=s.exists()?s.data():{};own=d.c||{};day=d.day||0;used=d.n||0;uid=u.uid;db=o;draw();status();if(Object.keys(own).length)publish().catch(fail)}).finally(()=>loading=null)}
+function publish(){const u=db.auth.currentUser;return db.fs.setDoc(db.fs.doc(db.db,"lmc_top",uid),{uid,n:(u.displayName||"Jugador").slice(0,30),...score(),...(photo?{f:photo}:{}),t:db.fs.serverTimestamp()},{merge:true}).then(()=>top10(db))}
+function top10(o){const f=o.fs;return f.getDocs(f.query(f.collection(o.db,"lmc_top"),f.orderBy("h","desc"),f.limit(100))).then(s=>{$("top").textContent="";s.docs.map(x=>x.data()).filter(d=>d.d>0).sort((a,b)=>b.h-a.h||b.l-a.l||b.p-a.p).forEach((d,i)=>{const tr=$("top").insertRow();[i+1,d.n,d.h,d.l,d.d,d.p].forEach(v=>tr.insertCell().textContent=v);if(d.f?.startsWith("data:image/jpeg;base64,")){const im=new Image();im.src=d.f;im.alt="";im.className="av";tr.cells[1].prepend(im)}});$("tmsg").textContent=!$("top").rows.length?"Aún no hay jugadores. Abre un sobre y sé el primero.":""})}
+function sync(o){const u=o.auth.currentUser;if(u.uid===uid)return Promise.resolve();return loading=loading||o.fs.getDoc(o.fs.doc(o.db,"lmc_album",u.uid)).then(s=>{const d=s.exists()?s.data():{};own=d.c||{};day=d.day||0;used=d.n||0;uid=u.uid;db=o;photo="";draw();status();o.fs.getDoc(o.fs.doc(o.db,"lmc_top",uid)).then(t=>{photo=t.exists()&&t.data().f||""}).catch(()=>{}).then(()=>{if(Object.keys(own).length)publish().catch(fail)})}).finally(()=>loading=null)}
 function useLocal(name){let s={};try{s=JSON.parse(localStorage.getItem("lmc-off"))||{}}catch(e){}off=name||s.name||null;own=off?s.c||{}:{};day=off?s.day||0:0;used=off?s.n||0:0}
 function start(){if(busy)return;say("");if(!uid&&off)return openPack();LMCFB.need().then(o=>sync(o).then(openPack)).catch(e=>{if(e.message!=="cancel")say("No se pudo cargar tu colección. "+why(e))})}
 async function openPack(){if(busy)return;if(left()<=0){say("Ya abriste tus sobres de hoy. Vuelve mañana.");return}busy=true;status();
@@ -152,22 +182,39 @@ if(!$("stage").querySelector(".pack"))pack();$("stage").firstChild.classList.add
 setTimeout(()=>{let hidden=3;$("stage").innerHTML="";cards.forEach(([m,r],i)=>{const b=document.createElement("button");b.className="card back";b.setAttribute("aria-label","Voltear carta");b.innerHTML=`<img src="${LOGO}" alt="">`;
 b.onclick=()=>{b.className=`card flip r${r}`;b.setAttribute("aria-label",`${m[1]}, ${R[r]}`);b.innerHTML=face(m,r,`<b>${R[r]}${fresh[i]?" · Nueva":""}</b>`);beep(330+r*140);b.onclick=()=>show(m,r);if(!--hidden){busy=false;draw();status()}};$("stage").append(b)})},500)}
 function draw(){let n=0;$("album").innerHTML="";const all=M.concat(G);all.forEach(m=>{const o=own[m[0]]||{},have=Object.keys(o).map(Number),best=have.length?Math.max(...have):-1,total=Object.values(o).reduce((a,b)=>a+b,0);if(M.includes(m))n+=have.length;
-const d=document.createElement("div");d.innerHTML=`<button class="card ${best<0?"empty":"r"+best}">${face(m,best,best<0?"<b>Sin descubrir</b>":`<b>${R[best]} · ×${total}</b>`)}</button><div class="dots">${R.map((x,i)=>`<span class="${o[i]?"on":""}" title="${x}" style="--c:${COL[i]}"></span>`).join("")}</div>`;
+const d=document.createElement("div");d.innerHTML=`<button class="card ${best<0?"empty":"r"+best}">${best<0&&G.includes(m)?'<div class="face secret"><span>?</span></div>':face(m,best,best<0?"<b>Sin descubrir</b>":`<b>${R[best]} · ×${total}</b>`)}</button><div class="dots">${R.map((x,i)=>`<span class="${o[i]?"on":""}" title="${x}" style="--c:${COL[i]}"></span>`).join("")}</div>`;
 d.firstChild.onclick=()=>show(m,best);$("album").append(d)});
 const t=M.length*R.length;$("count").textContent=`${n} de ${t} cartas del equipo descubiertas`;$("fill").style.width=n/t*100+"%"}
-function show(m,r){const dl=$("dlg");if(r<0){dl.innerHTML='<h2>Carta bloqueada</h2><p>Abre más sobres para descubrir a este integrante.</p><button data-x>Cerrar</button>'}else{const o=own[m[0]]||{};
-dl.innerHTML=`<div class="card r${r}" style="margin:0 auto 16px;width:240px">${face(m,r)}</div>${G.includes(m)?"<p>Miembro no oficial · Gente cercana al team</p>":""}<p>${m[4]}</p><p>${R.map((x,i)=>o[i]?`${x} ×${o[i]}`:"").filter(Boolean).join(" · ")}</p><div><button class="main" data-s="img">Compartir carta</button><button data-s="wa">WhatsApp</button><button data-s="x">X</button><button data-s="fb">Facebook</button>${m[5]?`<a class="btn" href="${m[5]}" target="_blank" rel="noopener">${m[6]}</a>`:""}${m[8]?`<a class="btn" href="${m[8]}" target="_blank" rel="noopener">${m[7]}</a>`:""}<button data-x>Cerrar</button></div>`;
-const text=`Conseguí la carta ${R[r]} de ${m[1]} en el álbum de Team LMC`;dl.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>share(b.dataset.s,text,m,r))}
+function show(m,r){const dl=$("dlg");if(r<0){dl.innerHTML='<h2>Carta bloqueada</h2><p>Abre más sobres para descubrirla.</p><button data-x>Cerrar</button>'}else{const o=own[m[0]]||{};
+dl.innerHTML=`<div class="card r${r}" style="margin:0 auto 16px;width:240px">${face(m,r)}</div>${G.includes(m)?"<p>Miembro no oficial · Gente cercana al team</p>":""}<p>${m[4]}</p><p>${R.map((x,i)=>o[i]?`${x} ×${o[i]}`:"").filter(Boolean).join(" · ")}</p><div><button class="main" data-open>Compartir</button>${m[5]?`<a class="btn" href="${m[5]}" target="_blank" rel="noopener">${m[6]}</a>`:""}${m[8]?`<a class="btn" href="${m[8]}" target="_blank" rel="noopener">${m[7]}</a>`:""}<button data-x>Cerrar</button></div>`;
+dl.querySelector("[data-open]").onclick=()=>shareSheet(m,r)}
 dl.querySelector("[data-x]").onclick=()=>dl.close();if(!dl.open)dl.showModal()}
-function share(to,text,m,r){const url=location.origin+location.pathname,e=encodeURIComponent;
-if(to==="wa")return window.open(`https://wa.me/?text=${e(text+" "+url)}`,"_blank","noopener");
-if(to==="x")return window.open(`https://twitter.com/intent/tweet?text=${e(text)}&url=${e(url)}`,"_blank","noopener");
-if(to==="fb")return window.open(`https://www.facebook.com/sharer/sharer.php?u=${e(url)}`,"_blank","noopener");
-const img=new Image();img.onload=()=>{const c=document.createElement("canvas");c.width=600;c.height=840;const g=c.getContext("2d");g.fillStyle=COL[r];g.fillRect(0,0,600,840);g.fillStyle="#12040a";g.fillRect(10,10,580,820);
-const s=Math.min(img.width,img.height);g.drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,10,10,580,580);g.textAlign="center";g.fillStyle="#fff";g.font="800 58px 'Baloo 2',sans-serif";g.fillText(m[1],300,675,540);g.fillStyle=COL[r];g.font="700 36px Nunito,sans-serif";g.fillText(R[r],300,735);g.fillStyle="#ffffffa8";g.font="28px Nunito,sans-serif";g.fillText(G.includes(m)?(m[7]||"Miembro no oficial"):"Team LMC",300,795);
-c.toBlob(async b=>{const f=new File([b],`carta-${m[0]}.png`,{type:"image/png"});if(navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f],text:text+" "+url})}catch(x){}}else{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=f.name;a.click()}})};img.src=`../assets/avatars/${m[3]}.png`}
+function cardImage(m,r){return new Promise((ok,no)=>{const img=new Image();img.onerror=no;img.onload=()=>{const c=document.createElement("canvas");c.width=1080;c.height=1350;const g=c.getContext("2d");
+g.fillStyle="#08030a";g.fillRect(0,0,1080,1350);g.fillStyle=COL[r];g.fillRect(140,90,800,1120);g.fillStyle="#12040a";g.fillRect(156,106,768,1088);
+const s=Math.min(img.width,img.height);g.drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,156,106,768,768);g.textAlign="center";g.fillStyle="#fff";g.font="800 88px 'Baloo 2',sans-serif";g.fillText(m[1],540,990,720);
+g.fillStyle=COL[r];g.font="700 52px Nunito,sans-serif";g.fillText(R[r],540,1070);g.fillStyle="#ffffffa8";g.font="36px Nunito,sans-serif";g.fillText(G.includes(m)?(m[7]||"Miembro no oficial"):"Team LMC",540,1145);
+g.fillText("Álbum de creadores de Team LMC",540,1290);c.toBlob(b=>b?ok(new File([b],`carta-${m[0]}.png`,{type:"image/png"})):no(),"image/png")};img.src=`../assets/avatars/${m[3]}.png`})}
+function shareSheet(m,r){const dl=$("dlg"),url=location.origin+location.pathname,text=`Conseguí la carta ${R[r]} de ${m[1]} en el álbum de Team LMC`,e=encodeURIComponent;let file=null;
+dl.innerHTML=`<h2>Compartir carta</h2><p>${m[1]} · ${R[r]}</p><div class="sh"><button data-s="wa">WhatsApp</button><button data-s="ig">Instagram</button><button data-s="tt">TikTok</button><button data-s="x">X</button><button data-s="fb">Facebook</button><button data-s="dl">Guardar imagen</button><button data-s="cp">Copiar enlace</button></div><p id="shm" role="status">Preparando la imagen…</p><div><button data-back>Volver a la carta</button><button data-x>Cerrar</button></div>`;
+const note=t=>{const n=dl.querySelector("#shm");if(n)n.textContent=t},need=dl.querySelectorAll('[data-s="ig"],[data-s="tt"],[data-s="dl"]');need.forEach(b=>b.disabled=true);
+cardImage(m,r).then(f=>{file=f;need.forEach(b=>b.disabled=false);note("")}).catch(()=>note("No se pudo crear la imagen. Puedes compartir el enlace."));
+const save=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(file);a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
+const copy=t=>navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject();
+const open=u=>window.open(u,"_blank","noopener");
+dl.querySelectorAll("[data-s]").forEach(b=>b.onclick=async()=>{const to=b.dataset.s;
+if(to==="wa")return open(`https://wa.me/?text=${e(text+" "+url)}`);
+if(to==="x")return open(`https://twitter.com/intent/tweet?text=${e(text)}&url=${e(url)}`);
+if(to==="fb")return open(`https://www.facebook.com/sharer/sharer.php?u=${e(url)}`);
+if(to==="cp")return copy(url).then(()=>note("Enlace copiado.")).catch(()=>note(url));
+if(to==="dl"){save();return note("Imagen guardada.")}
+const app=to==="ig"?"Instagram":"TikTok";
+if(navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file],text:text+" "+url});return}catch(x){if(x.name==="AbortError")return}}
+save();copy(text+" "+url).catch(()=>{});note(`Imagen guardada. Ábrela desde ${app} para publicarla.`)});
+dl.querySelector("[data-back]").onclick=()=>show(m,r);dl.querySelector("[data-x]").onclick=()=>dl.close()}
 document.addEventListener("lmcauth",e=>{const u=e.detail;if(u&&u.emailVerified)LMCFB.load().then(sync).catch(x=>say("No se pudo cargar tu colección. "+why(x)));else{uid=null;useLocal();say(off?"":"Inicia sesión para entrar al top, o juega sin cuenta.");draw();status();if(!busy)pack()}});
 $("odds").innerHTML=R.map((x,i)=>`<span><i style="--c:${COL[i]}"></i>${x} ${W[i]}%</span>`).join("");
+$("prof").onclick=()=>LMCFB.profile();
+document.addEventListener("lmcprofile",e=>{if(e.detail.uid!==uid)return;photo=e.detail.photo;(Object.keys(own).length?publish():top10(db)).catch(fail)});
 $("open").onclick=()=>{if(!$("stage").querySelector(".pack"))pack();start()};
 $("snd").onclick=()=>{sound=!sound;$("snd").textContent="Sonido: "+(sound?"sí":"no")};
 $("gplay").onclick=()=>{const v=$("gname").value.trim();if(busy||uid)return;if(v.length<2){say("Escribe tu nombre (mínimo 2 letras).");return}useLocal(v);try{localStorage.setItem("lmc-off",JSON.stringify({name:off,c:own,day,n:used}))}catch(e){}say("Modo sin cuenta: se guarda solo en este navegador y no aparece en el top.");draw();status()};
