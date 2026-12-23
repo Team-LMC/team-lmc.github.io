@@ -17,6 +17,7 @@ async function edit(guest){let o,u,p=local(),name,pic="";
 if(guest){name=guest.name;pic=okPic(p.pic)}else{try{o=await F.need()}catch(e){return}u=o.auth.currentUser;name=u.displayName||"";pic=await F.pic(o,u.uid).catch(()=>"");p=await read(o,"lmc_perfil",u.uid).catch(()=>null)||{}}
 let s=clean(p);const en=document.documentElement.lang?.startsWith("en"),t=en?["Edit profile","Name","Photo","Bio","Decoration","Banner","Name color","Social links (username only)","Save"]:["Editar perfil","Nombre","Foto","Sobre mí","Decoración","Portada","Color del nombre","Redes (solo tu usuario)","Guardar cambios"];
 const d=modal(),prev=el("div"),f=el("form","fbd-f"),msg=el("p","fbd-m");msg.setAttribute("role","status");d.append(el("h3",null,t[0]),prev,f,msg);
+if(guest){const w=el("p",null,"⚠️ Si pierdes tu nombre o se borran los datos de tu navegador, pierdes tu progreso. Es más seguro iniciar sesión con Google.");w.style.color="#ffc233";f.before(w)}
 const show=()=>prev.replaceChildren(card(name||"Tu nombre",pic,s,!!guest));
 const field=(label,input)=>{const l=el("label",null,label);l.append(input);f.append(l);return input};
 const inp=(v,max,type="text")=>{const i=el("input");i.type=type;i.maxLength=max;i.value=v;return i};
@@ -33,6 +34,6 @@ try{if(guest){keep({...s,pic});guest.done(name,pic,s)}else{await F.save(o,u,name
 catch(x){go.disabled=false;msg.textContent=x.code==="permission-denied"?"Faltan publicar las reglas nuevas de Firebase.":"No se pudo guardar. Inténtalo de nuevo."}};
 d.showModal()}
 function deco(){const a=document.querySelector(".lmc-acc-av");if(a){a.classList.add("pfd");a.dataset.deco=clean(local()).deco}}
-document.addEventListener("lmcauth",e=>{const u=e.detail;if(u?.emailVerified)F.load().then(o=>read(o,"lmc_perfil",u.uid)).then(p=>{if(p){keep({...clean(p),uid:u.uid});deco()}}).catch(()=>{})});
+document.addEventListener("lmcauth",e=>{const u=e.detail;if(u?.emailVerified)F.load().then(o=>read(o,"lmc_perfil",u.uid)).then(p=>{if(p){keep({...clean(p),uid:u.uid});deco()}else{const k="lmc-perfil-visto-"+u.uid;try{if(localStorage.getItem(k))return;localStorage.setItem(k,"1")}catch(e){return}document.querySelectorAll("dialog.fbd[open]").forEach(d=>d.close());edit()}}).catch(()=>{})});
 new MutationObserver(()=>{const a=document.querySelector(".lmc-acc-av:not(.pfd)");if(a&&local().uid)deco()}).observe(document.body,{childList:true,subtree:true});
 F.profile=()=>edit();window.LMCPerfil={edit,card,avatar,modal,read,clean,local,okPic}})();
