@@ -1,12 +1,6 @@
-/* Mis cartas: galería, versiones por rareza, inclinación y chispas */
-(()=>{const all=M.concat(G),calm=matchMedia("(prefers-reduced-motion:reduce)").matches;let filter=-1;
-$("album").insertAdjacentHTML("afterend",'<div class="filt" id="filt"></div><div id="mine"></div>');
-function gallery(){const list=[];all.forEach(m=>Object.keys(own[m[0]]||{}).forEach(r=>list.push([m,+r,own[m[0]][r]])));list.sort((a,b)=>b[1]-a[1]);
-$("filt").innerHTML=[-1,4,3,2,1,0].map(r=>`<button data-r="${r}" aria-pressed="${r===filter}" style="--c:${r<0?"#e3283d":COL[r]}">${r<0?"Mis cartas":R[r]} (${list.filter(x=>r<0||x[1]===r).length})</button>`).join("");
-$("filt").querySelectorAll("button").forEach(b=>b.onclick=()=>{filter=+b.dataset.r;gallery()});
-const v=list.filter(x=>filter<0||x[1]===filter),box=$("mine");box.innerHTML=v.length?"":"<p>Aún no tienes cartas aquí. Abre un sobre.</p>";
-v.forEach(([m,r,n],i)=>{const b=document.createElement("button");b.className=`card r${r}`;b.style.setProperty("--i",Math.min(i,12));b.setAttribute("aria-label",`Ver ${m[1]}, ${R[r]}`);b.innerHTML=face(m,r,`<b>${R[r]} · ×${n}</b>`);b.onclick=()=>show(m,r);box.append(b)})}
-const baseDraw=draw;draw=function(){baseDraw();gallery();$("album").querySelectorAll(".dots").forEach((d,i)=>[...d.children].forEach((s,r)=>{if(own[all[i][0]]?.[r])s.onclick=()=>show(all[i],r)}))};
+/* Cartas: versiones por rareza, inclinación y chispas */
+(()=>{const all=M.concat(G),calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const baseDraw=draw;draw=function(){baseDraw();$("album").querySelectorAll(".dots").forEach((d,i)=>[...d.children].forEach((s,r)=>{if(own[all[i][0]]?.[r])s.onclick=()=>show(all[i],r)}))};
 const baseShow=show;show=function(m,r){baseShow(m,r);if(r<0)return;const dl=$("dlg"),card=dl.querySelector(".card"),have=Object.keys(own[m[0]]||{}).map(Number);
 if(have.length>1){const v=document.createElement("div");v.className="vers";have.forEach(x=>{const b=document.createElement("button");b.textContent=R[x];b.style.setProperty("--c",COL[x]);b.setAttribute("aria-pressed",x===r);b.onclick=()=>show(m,x);v.append(b)});dl.prepend(v)}
 tilt(card)};
@@ -16,7 +10,6 @@ c.onpointerleave=c.onpointerup=()=>{c.style.setProperty("--rx","0deg");c.style.s
 new MutationObserver(ms=>ms.forEach(({target:t})=>{const r=+(t.className.match(/\br([234])\b/)||[])[1];if(calm||!r||!t.classList.contains("flip"))return;
 const b=t.getBoundingClientRect();for(let i=0;i<r*9;i++){const p=document.createElement("i"),a=Math.random()*6.28,d=90+Math.random()*120;p.className="chispa";p.style.cssText=`left:${b.x+b.width/2}px;top:${b.y+b.height/2}px;background:${r===4?`hsl(${i*37},100%,65%)`:COL[r]}`;document.body.append(p);
 p.animate([{translate:"0 0",opacity:1},{translate:`${Math.cos(a)*d}px ${Math.sin(a)*d}px`,opacity:0,rotate:"220deg"}],{duration:900,easing:"ease-out"}).onfinish=()=>p.remove()}})).observe($("stage"),{subtree:true,attributeFilter:["class"]});
-$("count").onclick=()=>$("filt").scrollIntoView({behavior:"smooth"});
 /* Imagen para compartir con diseño según rareza */
 cardImage=(m,r)=>new Promise((ok,no)=>{const img=new Image();img.onerror=no;img.onload=()=>{const c=document.createElement("canvas");c.width=1080;c.height=1350;const g=c.getContext("2d");
 const grad=cols=>{const l=g.createLinearGradient(140,90,940,1210);cols.forEach((k,i)=>l.addColorStop(i/(cols.length-1),k));return l};

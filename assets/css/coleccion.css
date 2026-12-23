@@ -11,13 +11,7 @@
 .vers{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:14px}
 .vers button,.filt button{border:1px solid var(--c,#e3283d);background:none;color:#fff;padding:7px 14px;cursor:pointer;font:inherit;font-size:.85rem}
 .vers [aria-pressed=true],.filt [aria-pressed=true]{background:var(--c,#e3283d);color:#000;font-weight:700}
-.filt{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:34px 0 20px}
-#mine{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:18px;justify-items:center;scroll-margin-top:20px}
-#mine .card{width:100%;cursor:pointer;animation:deal .5s backwards;animation-delay:calc(var(--i)*60ms)}
-#mine p{grid-column:1/-1;color:var(--mut)}
-#mine .info p{display:none}
 .dots span{cursor:pointer}
-#count{cursor:pointer;text-decoration:underline;text-underline-offset:4px}
 #album .card{transition:translate .25s,filter .25s}#album .card:hover{translate:0 -8px}
 #stage .back{animation:deal .55s cubic-bezier(.2,.8,.2,1.3) backwards}
 #stage .back:nth-child(2){animation-delay:.14s}#stage .back:nth-child(3){animation-delay:.28s}
@@ -27,3 +21,18 @@ dialog[open]{animation:dlg .3s ease-out}
 @keyframes deal{from{translate:0 40px;scale:.7;rotate:-8deg;opacity:0}}
 @keyframes levit{50%{translate:0 -10px}}
 @keyframes dlg{from{opacity:0;scale:.92}}
+
+.wrap{max-width:min(1440px,95vw)}
+.bnr{display:block;width:100%;height:clamp(90px,11vw,150px);object-fit:contain;background:linear-gradient(90deg,#000 40%,#26050a);margin-top:14px;border:1px solid var(--line);border-radius:16px}
+.juego aside section{padding:40px 0}
+@media(min-width:1100px){.juego{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:40px;align-items:start}
+.juego aside{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;margin-top:32px;border:1px solid var(--line);border-radius:16px;background:#0c0206;padding:0 14px}
+.juego aside section{padding:22px 0}.juego aside h2{font-size:1.5rem}.juego aside th:nth-child(5),.juego aside td:nth-child(5){display:none}
+.juego aside th,.juego aside td{padding:9px 4px;font-size:.8rem}.juego aside .pfn{gap:8px;max-width:150px;overflow:hidden;font-size:.85rem}.juego aside .pfn small{display:none}}
+#info{max-width:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;text-align:left;padding:48px 0;align-items:start}
+#info article{border:1px solid var(--line);border-top:3px solid var(--red);border-radius:14px;padding:22px;background:linear-gradient(#12040a,#050102);height:100%}
+#info article h2{font-size:1.35rem;margin:0 0 12px;background:none}
+#info article p,#info article li{font-size:.92rem}
+.pie{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;text-align:left}
+.pie img{height:64px}.pie nav{display:flex;flex-wrap:wrap;gap:10px}.pie nav a{margin:0;border:1px solid var(--line);border-radius:99px;padding:8px 16px;text-decoration:none}.pie nav a:hover{border-color:var(--red)}
+.pie p{width:100%;border-top:1px solid var(--line);padding-top:14px}
