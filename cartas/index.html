@@ -101,40 +101,37 @@ dialog input{width:100%;padding:10px 12px;margin-bottom:12px;background:#12040a;
 [hidden]{display:none!important}
 </style>
 <link rel="stylesheet" href="../assets/css/anim.css?v=1">
-<link rel="stylesheet" href="../assets/css/coleccion.css?v=2">
+<link rel="stylesheet" href="../assets/css/coleccion.css?v=4">
 <link rel="stylesheet" href="../assets/css/perfil.css?v=1">
 </head>
 <body>
 <div class="wrap">
 <header><a href="../"><img src="../assets/TeamLMC_logo_nombre_transparente_rojo.png" alt="Team LMC"></a><div style="display:flex;gap:10px;align-items:center"><button id="snd">Sonido: sí</button><div class="nav-end"></div></div></header>
 <p style="margin-top:16px"><a class="btn" href="../">Volver a la página principal</a></p>
-<img class="bnr" src="../assets/redes/banner-x.png" alt="">
-<div class="juego"><div>
-<section>
+<img class="marca-top" src="../assets/isotipo_rojo_2048px.png" alt="Team LMC Creator Team">
 <h1>Álbum de creadores</h1>
 <p class="sub">Abre sobres, descubre a los integrantes de Team LMC y completa la colección.</p>
+<nav class="tabs" role="tablist"><button role="tab" aria-selected="true" data-t="p-sobre">Abrir sobres</button><button role="tab" aria-selected="false" data-t="p-col">Mi colección</button><button role="tab" aria-selected="false" data-t="p-top">Clasificación</button></nav>
+<section id="p-sobre">
 <div id="stage"></div>
 <p id="msg" role="status"></p>
 <p id="left" class="sub"></p>
-<p><button id="prof" hidden>Editar perfil</button></p>
 <div id="guest"><input id="gname" maxlength="30" placeholder="Tu nombre" aria-label="Tu nombre"><button id="gplay">Jugar sin cuenta</button></div>
-<button class="main" id="open">Abrir sobre</button>
+<div class="acc"><button class="main" id="open">Abrir sobre</button><button id="prof" hidden>Editar perfil</button></div>
 <div class="odds" id="odds"></div>
 </section>
-<section>
+<section id="p-col" hidden>
 <h2>Tu colección</h2>
 <p id="count" class="sub" style="margin-bottom:0"></p>
 <div class="bar"><div id="fill"></div></div>
 <div id="album"></div>
 </section>
-</div>
-<aside>
-<section>
+<section id="p-top" hidden>
 <h2>Tabla de clasificación</h2>
 <div class="tw"><table><thead><tr><th>#</th><th>Jugador</th><th>Holográficas</th><th>Legendarias</th><th>Niveles distintos</th><th>Puntos</th></tr></thead><tbody id="top"></tbody></table></div>
 <p id="tmsg" class="sub">Cargando la tabla…</p>
 </section>
-</aside></div>
+<details class="mas"><summary>Más información</summary>
 <section id="info">
 <article><h2>Sobre esta sección</h2>
 <p>La sección de cartas se inspiró en lo que han hecho otros teams, y Team LMC no se iba a quedar atrás. Aun así, por cualquier cosa: me basé en <a href="https://albumcorporacion.intaqres.workers.dev/" target="_blank" rel="noopener">el álbum de Corporación</a> y en <a href="https://x.com/sindicadou" target="_blank" rel="noopener">Sindicado</a>. Todo bien, y aquí estamos unu</p></article>
@@ -150,6 +147,7 @@ dialog input{width:100%;padding:10px 12px;margin-bottom:12px;background:#12040a;
 <p>Los nombres, imágenes y marcas pertenecen a sus respectivos dueños. Si apareces en una carta y quieres que se cambie o se retire, escríbenos al correo de arriba.</p>
 <p>Consulta también el <a href="../aviso-legal/">aviso legal</a>, el <a href="../privacidad/">aviso de privacidad</a> y la <a href="../cookies/">política de cookies</a> del sitio.</p></article>
 </section>
+</details>
 <footer><div class="pie"><img src="../assets/TeamLMC_horizontal_transparente_blanco.png" alt="Team LMC"><nav><a href="../">Página principal</a><a href="../aviso-legal/">Aviso legal</a><a href="../privacidad/">Privacidad</a><a href="../cookies/">Cookies</a></nav><p>Team LMC · Equipo de creadores de contenido</p></div></footer>
 </div>
 <dialog id="dlg"></dialog>
@@ -171,7 +169,8 @@ let own={},day=0,used=0,sound=true,busy=false,ctx,uid=null,db=null,loading=null,
 const today=()=>Math.floor((Date.now()-216e5)/864e5),left=()=>uid&&db&&LMCFB.isAdmin(db)?Infinity:LIMIT-(day===today()?used:0);
 const say=t=>$("msg").textContent=t,why=e=>e&&e.code==="permission-denied"?"Faltan publicar las reglas de Firebase.":"Revisa tu conexión.";
 const fail=e=>$("tmsg").textContent="No se pudo cargar la tabla. "+why(e);
-function beep(f){if(!sound)return;ctx=ctx||new(window.AudioContext||window.webkitAudioContext)();const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=f;g.gain.setValueAtTime(.08,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.3);o.connect(g).connect(ctx.destination);o.start();o.stop(ctx.currentTime+.3)}
+const POP=new Audio("../assets/pop.mp3");POP.preload="auto";
+function beep(){if(!sound)return;const a=POP.cloneNode();a.volume=.25;a.play().catch(()=>{})}
 const face=(m,r,extra)=>`<div class="face"><img src="../assets/avatars/${m[3]}.png" alt=""><div class="info">${m[7]?`<small>${m[7]}</small>`:""}<h3>${m[1]}</h3><p>${m[2]}</p>${extra??`<b>${R[r]}</b>`}</div></div>`;
 function roll(min){let n=Math.random()*100,r=0;while(r<4&&n>=W[r])n-=W[r++];const l=G.length&&Math.random()<GUEST?G:M;return[l[Math.random()*l.length|0],Math.max(r,min)]}
 function status(){const n=uid||off?left():LIMIT;$("prof").hidden=!uid;$("guest").hidden=!!uid;$("guest").style.display=uid?"none":"";$("open").disabled=busy||n<=0;$("open").textContent=n>0?"Abrir sobre":"Vuelve mañana";$("left").textContent=uid||off?n===Infinity?"Sobres ilimitados (administrador)":`${off&&!uid?off+" (sin cuenta) · ":""}Te quedan ${n} de ${LIMIT} sobres hoy`:`${LIMIT} sobres gratis cada día`}
@@ -231,8 +230,9 @@ useLocal();$("gname").value=off||"";pack();draw();status();
 LMCFB.load().then(o=>top10(o)).catch(fail);
 </script>
 
-<script src="../assets/js/coleccion.js?v=2"></script>
+<script src="../assets/js/coleccion.js?v=3"></script>
 <script src="../assets/js/invitados.js?v=1"></script>
-<script src="../assets/js/anim.js?v=1"></script>
+<script>document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>document.querySelectorAll(".tabs button").forEach(x=>{x.setAttribute("aria-selected",x===b);document.getElementById(x.dataset.t).hidden=x!==b}));</script>
+<script src="../assets/js/anim.js?v=2"></script>
 </body>
 </html>

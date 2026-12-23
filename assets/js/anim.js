@@ -11,3 +11,5 @@ if(el.tagName!=="H2"&&fine&&!el.matches(".faq")){el.classList.add("lmc-fx");el.i
 scan();let t;new MutationObserver(()=>{clearTimeout(t);t=setTimeout(scan,200)}).observe(document.body,{childList:true,subtree:true});
 document.querySelectorAll(HERO).forEach((el,i)=>el.animate([{translate:"0 24px",opacity:0},{translate:"0 0",opacity:1}],{duration:700,delay:i*110,easing:ease,fill:"backwards"}));
 if(fine)addEventListener("pointermove",e=>{const c=e.target.closest?.(".lmc-fx");if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty("--x",e.clientX-r.left+"px");c.style.setProperty("--y",e.clientY-r.top+"px")},{passive:true})})();
+/* Sonido de introducción, a volumen bajo */
+(()=>{const a=new Audio(new URL("../intro.mp3",document.currentScript.src));a.preload="auto";addEventListener("introclick",()=>{try{if(localStorage.getItem("lmc-muted")==="1")return}catch(e){}a.volume=.2;a.play().catch(()=>{})},{once:true})})();

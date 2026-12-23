@@ -1,9 +1,14 @@
 /* Cartas: versiones por rareza, inclinación y chispas */
 (()=>{const all=M.concat(G),calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
-const baseDraw=draw;draw=function(){baseDraw();$("album").querySelectorAll(".dots").forEach((d,i)=>[...d.children].forEach((s,r)=>{if(own[all[i][0]]?.[r])s.onclick=()=>show(all[i],r)}))};
+const baseDraw=draw;draw=function(){baseDraw();$("album").querySelectorAll(".dots").forEach((d,i)=>[...d.children].forEach((s,r)=>{const n=own[all[i][0]]?.[r];s.textContent=n||"";if(n)s.onclick=()=>show(all[i],r)}))};
 const baseShow=show;show=function(m,r){baseShow(m,r);if(r<0)return;const dl=$("dlg"),card=dl.querySelector(".card"),have=Object.keys(own[m[0]]||{}).map(Number);
 if(have.length>1){const v=document.createElement("div");v.className="vers";have.forEach(x=>{const b=document.createElement("button");b.textContent=R[x];b.style.setProperty("--c",COL[x]);b.setAttribute("aria-pressed",x===r);b.onclick=()=>show(m,x);v.append(b)});dl.prepend(v)}
-tilt(card)};
+ficha(dl,m,r,card);tilt(card)};
+function ficha(dl,m,r,card){const o=own[m[0]]||{},ps=[...dl.querySelectorAll(":scope>p")],el=(t,c,x)=>{const n=document.createElement(t);n.className=c;n.textContent=x;return n};
+dl.classList.add("ficha");dl.style.setProperty("--c",COL[r]);
+const info=el("div","fi","");info.append(el("span","fi-r",R[r]),el("h2","fi-n",m[1]),el("p","fi-rol",G.includes(m)?(m[7]||"Miembro no oficial, gente cercana al team"):m[2]),el("p","fi-bio",m[4]));
+const cont=el("div","fi-c","");R.forEach((x,i)=>{const b=el("button","fi-k"+(o[i]?"":" no"),"");b.type="button";b.disabled=!o[i];b.style.setProperty("--c",COL[i]);b.setAttribute("aria-pressed",i===r);b.setAttribute("aria-label",`${x}: ${o[i]||0}`);b.append(el("strong","",o[i]||0),el("small","",x));b.onclick=()=>show(m,i);cont.append(b)});
+ps.forEach(x=>x.remove());dl.querySelector(":scope>.vers")?.remove();card.after(info,cont)}
 function tilt(c){if(calm||!c)return;c.classList.add("tilt");c.onpointermove=e=>{const b=c.getBoundingClientRect(),x=(e.clientX-b.left)/b.width,y=(e.clientY-b.top)/b.height;
 c.style.setProperty("--ry",(x-.5)*24+"deg");c.style.setProperty("--rx",(.5-y)*24+"deg");c.style.setProperty("--mx",x*100+"%");c.style.setProperty("--my",y*100+"%")};
 c.onpointerleave=c.onpointerup=()=>{c.style.setProperty("--rx","0deg");c.style.setProperty("--ry","0deg")}}
