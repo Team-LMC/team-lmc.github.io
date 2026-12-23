@@ -5,6 +5,20 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <title>Álbum de creadores | Team LMC</title>
+<meta name="description" content="Abre sobres, colecciona a los integrantes de Team LMC y sube en el top.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Team LMC">
+<meta property="og:title" content="Álbum de creadores | Team LMC">
+<meta property="og:description" content="Abre sobres, colecciona a los integrantes de Team LMC y sube en el top.">
+<meta property="og:url" content="https://team-lmc.github.io/cartas/">
+<meta property="og:image" content="https://team-lmc.github.io/assets/og/cartas.jpg?v=1">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Álbum de creadores | Team LMC">
+<meta name="twitter:description" content="Abre sobres, colecciona a los integrantes de Team LMC y sube en el top.">
+<meta name="twitter:image" content="https://team-lmc.github.io/assets/og/cartas.jpg?v=1">
+<meta name="theme-color" content="#e01e2b">
 <link rel="icon" href="../assets/favicon-32.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700&display=swap">
 <style>
@@ -101,36 +115,41 @@ dialog input{width:100%;padding:10px 12px;margin-bottom:12px;background:#12040a;
 [hidden]{display:none!important}
 </style>
 <link rel="stylesheet" href="../assets/css/anim.css?v=1">
-<link rel="stylesheet" href="../assets/css/coleccion.css?v=4">
+<link rel="stylesheet" href="../assets/css/coleccion.css?v=6">
 <link rel="stylesheet" href="../assets/css/perfil.css?v=1">
 </head>
 <body>
 <div class="wrap">
-<header><a href="../"><img src="../assets/TeamLMC_logo_nombre_transparente_rojo.png" alt="Team LMC"></a><div style="display:flex;gap:10px;align-items:center"><button id="snd">Sonido: sí</button><div class="nav-end"></div></div></header>
+<header><a href="../"><img src="../assets/cartas-logo.webp" alt="Team LMC Creator Team"></a><div style="display:flex;gap:10px;align-items:center"><button id="snd">Sonido: sí</button><div class="nav-end"></div></div></header>
 <p style="margin-top:16px"><a class="btn" href="../">Volver a la página principal</a></p>
-<img class="marca-top" src="../assets/isotipo_rojo_2048px.png" alt="Team LMC Creator Team">
-<h1>Álbum de creadores</h1>
+<div class="hero-c"><div><h1>Álbum de creadores</h1>
 <p class="sub">Abre sobres, descubre a los integrantes de Team LMC y completa la colección.</p>
-<nav class="tabs" role="tablist"><button role="tab" aria-selected="true" data-t="p-sobre">Abrir sobres</button><button role="tab" aria-selected="false" data-t="p-col">Mi colección</button><button role="tab" aria-selected="false" data-t="p-top">Clasificación</button></nav>
+</div><div class="abanico" aria-hidden="true"><img src="../assets/avatars/tronx.png" alt=""><img src="../assets/avatars/andreus.png" alt=""><img src="../assets/avatars/zansumi.png" alt=""><img src="../assets/avatars/zfrixz.png" alt=""><img src="../assets/avatars/spritii.png" alt=""></div></div>
+<div class="mesa">
+<aside class="lado panel"><h2>Tu progreso</h2><p id="count" class="sub" style="margin-bottom:0"></p>
+<div class="bar"><div id="fill"></div></div>
+<h3>Probabilidad por carta</h3><div class="odds" id="odds"></div>
+</aside>
+<div class="centro panel"><nav class="tabs" role="tablist"><button role="tab" aria-selected="true" data-t="p-sobre">Abrir sobres</button><button role="tab" aria-selected="false" data-t="p-col">Mi colección</button></nav>
 <section id="p-sobre">
 <div id="stage"></div>
 <p id="msg" role="status"></p>
 <p id="left" class="sub"></p>
 <div id="guest"><input id="gname" maxlength="30" placeholder="Tu nombre" aria-label="Tu nombre"><button id="gplay">Jugar sin cuenta</button></div>
 <div class="acc"><button class="main" id="open">Abrir sobre</button><button id="prof" hidden>Editar perfil</button></div>
-<div class="odds" id="odds"></div>
 </section>
 <section id="p-col" hidden>
 <h2>Tu colección</h2>
-<p id="count" class="sub" style="margin-bottom:0"></p>
-<div class="bar"><div id="fill"></div></div>
 <div id="album"></div>
 </section>
-<section id="p-top" hidden>
+</div>
+<aside class="podio panel"><section id="p-top">
 <h2>Tabla de clasificación</h2>
 <div class="tw"><table><thead><tr><th>#</th><th>Jugador</th><th>Holográficas</th><th>Legendarias</th><th>Niveles distintos</th><th>Puntos</th></tr></thead><tbody id="top"></tbody></table></div>
 <p id="tmsg" class="sub">Cargando la tabla…</p>
 </section>
+</aside>
+</div>
 <details class="mas"><summary>Más información</summary>
 <section id="info">
 <article><h2>Sobre esta sección</h2>
@@ -233,6 +252,7 @@ LMCFB.load().then(o=>top10(o)).catch(fail);
 <script src="../assets/js/coleccion.js?v=3"></script>
 <script src="../assets/js/invitados.js?v=1"></script>
 <script>document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>document.querySelectorAll(".tabs button").forEach(x=>{x.setAttribute("aria-selected",x===b);document.getElementById(x.dataset.t).hidden=x!==b}));</script>
+<script src="../assets/js/efectos.js?v=1"></script>
 <script src="../assets/js/anim.js?v=2"></script>
 </body>
 </html>

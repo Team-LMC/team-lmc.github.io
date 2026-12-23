@@ -195,7 +195,7 @@ addEventListener('pointerdown',e=>{if(!e.target.closest('.hm-i'))clear()},{passi
 
 const au=$('#bgm'),pb=$('#mpPlay'),mb=$('#mute'),vl=$('#vol'),mp=$('#mp');
 const V0=.15;let muted=false,vol=V0,fin=0;try{muted=localStorage.getItem('lmc-muted')==='1'}catch(e){}
-function fadeIn(){if(RM||muted)return;const t=vol*vol,t0=performance.now();au.volume=0;(function f(n){if(fin===2)return;const k=Math.min((n-t0)/3000,1);au.volume=t*k;if(k<1)requestAnimationFrame(f)})(t0)}
+function fadeIn(){if(RM||muted)return;const t=vol*vol,t0=performance.now();au.volume=0;(function f(n){if(fin===2)return;const k=Math.max(0,Math.min((n-t0)/3000,1));au.volume=t*k;if(k<1)requestAnimationFrame(f)})(t0)}
 function ico(){const pl=!au.paused,off=muted||vol===0;
 pb.innerHTML='<i class="fa-solid '+(pl?'fa-pause':'fa-play')+'"></i>';pb.setAttribute('aria-label',pl?'Pausar m\u00FAsica':'Reproducir m\u00FAsica');
 mb.innerHTML='<i class="fa-solid '+(off?'fa-volume-xmark':vol<.5?'fa-volume-low':'fa-volume-high')+'"></i>';mb.setAttribute('aria-label',off?'Activar sonido':'Silenciar');
