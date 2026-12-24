@@ -29,3 +29,22 @@
 .card{aspect-ratio:5/8}
 #album .card.empty{filter:grayscale(1) brightness(.5)}
 #album .gr{grid-column:1/-1;justify-self:stretch;margin-top:14px;padding-bottom:8px;border-bottom:2px solid var(--red);font-size:1.25rem;text-align:left}
+/* Menús de carta, compartir e intercambio */
+dialog.menu,dialog.ficha{max-width:none;width:min(94vw,780px);border-radius:20px;padding:24px;text-align:center}
+dialog.menu{background:radial-gradient(circle at 50% 0,#3a0812,#0c0206 60%)}.menu h2{margin-bottom:12px}.menu h3{margin:16px 0 8px}
+.centrado{display:flex;justify-content:center;margin:10px 0}.centrado .card{width:min(260px,66vw)!important}
+.trato{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:10px}.trato figcaption{font-weight:700;margin-bottom:6px}.trato .card{width:min(190px,34vw)!important}.trato>b{font-size:2rem;color:var(--red)}
+.redes{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.redes button{flex:1 1 130px;max-width:200px;border:0;border-radius:12px;padding:13px;color:#fff}.redes .wa{background:#1f8f4e}.redes .x{background:#000;border:1px solid #fff5}.redes .dc{background:#5865f2}.nota:empty{display:none}
+#busca{border-radius:10px}#lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;max-height:260px;overflow:auto;margin-bottom:16px;padding:3px}
+#lista button{padding:6px;border-radius:12px;font-size:.72rem;display:grid;gap:4px;justify-items:center;overflow-wrap:anywhere}#lista button[hidden]{display:none}#lista img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px}#lista i{color:#ffc233;font-style:normal}#lista [aria-pressed=true]{border-color:var(--red);background:#4a0a16;box-shadow:0 0 0 2px var(--red)}
+@media(min-width:720px){dialog.ficha[open]{display:grid;grid-template-columns:280px minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:26px;align-content:start}
+.ficha>.card{grid-area:1/1/3/2;width:280px!important;margin:0!important}.ficha>button{grid-area:3/1;align-self:start;margin-top:12px;border-radius:10px}.ficha>.fi{grid-area:1/2}.ficha>.fi-c{grid-area:2/2}.ficha>div:last-child{grid-area:3/2;align-content:flex-start}}
+.menu>div:last-child{justify-content:center;margin-top:14px}
+/* Sobre: tira que se arrastra */
+#stage .pack.tirar{clip-path:none;border:0;background:linear-gradient(150deg,var(--red),var(--dark) 45%,#12040a) bottom/100% 79% no-repeat;padding-top:56px}
+.tira{--p:0%;position:absolute;left:0;top:0;width:100%;height:21%;padding:0;border:0;background:none;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;scale:1!important}.tira:active{cursor:grabbing}
+.tira span{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(105deg,#8d8d95,#f4f4f7 22%,#a9a9b2 40%,#fff 58%,#9b9ba4 76%,#e6e6ea);color:#1a1020;font:800 1rem 'Baloo 2',sans-serif;clip-path:polygon(0 14%,6% 0,12% 14%,19% 0,25% 14%,31% 0,38% 14%,44% 0,50% 14%,56% 0,62% 14%,69% 0,75% 14%,81% 0,88% 14%,94% 0,100% 14%,100% 100%,0 100%)}
+.tira .resto{clip-path:inset(0 0 0 var(--p));border-bottom:3px dashed var(--dark)}
+.tira .quitado{right:auto;width:var(--p);transform-origin:100% 100%;rotate:8deg;translate:0 -10px;filter:drop-shadow(0 6px 4px #000a)}
+#stage .pack.tirar:has(.tira:hover,.tira:active,.tira:focus-visible){animation-play-state:paused}
+.tira span{clip-path:none;-webkit-mask:conic-gradient(from 135deg at 50% 0,#000 90deg,#0000 0) top/16px 8px repeat-x,linear-gradient(#000 0 0) bottom/100% calc(100% - 7px) no-repeat;mask:conic-gradient(from 135deg at 50% 0,#000 90deg,#0000 0) top/16px 8px repeat-x,linear-gradient(#000 0 0) bottom/100% calc(100% - 7px) no-repeat}.tira .resto{clip-path:inset(0 0 0 var(--p))}

@@ -1,0 +1,32 @@
+/* Sobre LMC */
+.lmc-sobre{--w:240px;position:relative;isolation:isolate;width:var(--w);aspect-ratio:12/17;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px;padding:0 0 9%;text-align:center;color:#fff6df}
+/* cuerpo metalizado con borde sellado abajo */
+.lmc-sobre::before{content:"";position:absolute;inset:21% 0 0;z-index:-2;
+background:radial-gradient(circle at 50% 38%,#ff5a66aa,transparent 52%),linear-gradient(90deg,#0006,#0000 9%,#fff3 16%,#0000 26%,#0000 74%,#fff2 84%,#0000 91%,#0007),repeating-conic-gradient(from 0deg at 50% 38%,#ffffff12 0 9deg,#0000 9deg 20deg),linear-gradient(165deg,#e8263a,#a50f26 55%,#560814);
+-webkit-mask:conic-gradient(from -45deg at 50% 100%,#000 90deg,#0000 0) bottom/16px 8px repeat-x,linear-gradient(#000 0 0) top/100% calc(100% - 7px) no-repeat;
+mask:conic-gradient(from -45deg at 50% 100%,#000 90deg,#0000 0) bottom/16px 8px repeat-x,linear-gradient(#000 0 0) top/100% calc(100% - 7px) no-repeat}
+.sb-brillo{position:absolute;inset:21% 0 8px;z-index:-1;pointer-events:none;background:linear-gradient(115deg,transparent 38%,#fff7 48%,#ffc23344 53%,transparent 62%) 100% 0/300% 100% no-repeat;animation:sb-brillo 3.6s ease-in-out infinite}
+.lmc-sobre .sb-medalla{display:grid;place-items:center;width:58%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 28%,#fff,#fff0d6 70%,#f3d8b0);box-shadow:0 0 0 4px #ffc233,0 0 0 8px #7a0a1c,0 8px 16px #0007;animation:sb-salto 2.8s ease-in-out infinite}
+.lmc-sobre .sb-medalla img{width:76%;height:auto;margin-top:3%}
+.lmc-sobre .sb-nombre{font:800 2.7rem/.9 'Baloo 2',sans-serif;letter-spacing:.04em;color:#fff6df;text-shadow:0 3px 0 #5a0512,0 6px 12px #0008;margin-top:6px}
+.sb-nombre em{display:block;font-style:normal;font-size:1rem;letter-spacing:.42em;margin-right:-.42em;color:#ffd66b}
+.sb-chispas i{position:absolute;font-style:normal;color:#ffe08a;pointer-events:none;animation:sb-titila 1.9s ease-in-out infinite}
+.sb-chispas i:nth-child(1){left:9%;top:29%;font-size:1.3rem}
+.sb-chispas i:nth-child(2){right:11%;top:26%;font-size:.9rem;animation-delay:.4s}
+.sb-chispas i:nth-child(3){right:8%;top:55%;font-size:1.1rem;animation-delay:.8s}
+.sb-chispas i:nth-child(4){left:11%;top:62%;font-size:.8rem;animation-delay:1.2s}
+.sb-chispas i:nth-child(5){left:14%;bottom:17%;font-size:.9rem;color:#ff9db8;animation-delay:1.5s}
+.sb-pill{padding:2px 14px;border-radius:99px;background:#fff6df;color:#8e0e22;font:800 .85rem 'Baloo 2',sans-serif;box-shadow:0 3px 0 #5a0512}
+.lmc-sobre .sb-guia{font:700 .75rem Nunito,sans-serif;color:#ffd66b}
+/* sobre interactivo del álbum */
+#stage .pack.tirar.lmc-sobre{width:240px;height:auto;justify-content:flex-end;gap:8px;padding:0 0 18px;background:none;border:0;transform:perspective(700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .15s ease-out;filter:drop-shadow(0 18px 18px #000b)}
+#stage .lmc-sobre .tira span{font-size:1.05rem;letter-spacing:.06em;background:linear-gradient(105deg,#d9b877,#fff6df 24%,#e8c98c 42%,#fffaf0 60%,#d6b06a 78%,#fbe9c0);color:#7a0a1c}
+#stage .lmc-sobre .tira .resto{border-bottom-color:#8e0e22}
+#stage::before{content:"";position:absolute;left:50%;top:50%;width:min(440px,100%);aspect-ratio:1;translate:-50% -50%;border-radius:50%;pointer-events:none;background:repeating-conic-gradient(#e01e2b2e 0 8deg,transparent 8deg 24deg);-webkit-mask:radial-gradient(closest-side,#000 35%,#0000);mask:radial-gradient(closest-side,#000 35%,#0000);animation:giro 24s linear infinite}
+#stage>*{position:relative}#stage>.pack[data-roto]~.pack{position:absolute}
+.back img{filter:none}.card.back img{width:62%;padding:8px;border-radius:50%;background:#fff6df}
+.fiesta{position:fixed;z-index:1000;pointer-events:none;font-style:normal;line-height:1}
+@keyframes sb-brillo{55%,100%{background-position:-50% 0}}
+@keyframes sb-salto{0%,70%,100%{translate:0 0;scale:1;rotate:0deg}76%{scale:1.08 .92}83%{translate:0 -9px;scale:.95 1.05;rotate:-5deg}90%{translate:0 0;scale:1.04 .96;rotate:4deg}}
+@keyframes sb-titila{50%{opacity:.2;scale:.5;rotate:45deg}}
+@media(prefers-reduced-motion:reduce){.sb-brillo,.sb-medalla,.sb-chispas i,#stage::before{animation:none!important}}
