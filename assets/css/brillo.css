@@ -1,0 +1,31 @@
+/* Cromos: marco y foil por rareza */
+.r5{--c:#7df9ff}.r6{--c:#ffd65c}
+.card{clip-path:none;border-radius:14px;box-shadow:0 0 0 1px #0009,0 10px 22px #0009}.card .face{border-radius:9px;box-shadow:inset 0 0 0 2px #fff9,inset 0 0 0 5px #0007}
+.card.r3,.card.r4,.card.r5,.card.r6{padding:7px;box-shadow:0 0 22px -4px var(--c),0 10px 22px #0009}
+.card.r4{background:conic-gradient(from var(--g),#ff4a56,#ffc233,#5cffb0,#3b9cff,#b45cff,#ff4a56)}
+.card.r5{background:conic-gradient(from var(--g),#fff,#4ad8ff,#e9e0ff,#2a7fd6,#fff,#7df9ff,#b9a8ff,#fff)}
+.card.r6{background:conic-gradient(from var(--g),#ffd65c,#140d02 18%,#fff6c4 30%,#8a5c00 45%,#ffd65c 55%,#140d02 70%,#fff6c4 85%,#ffd65c)}
+@property --g{syntax:"<angle>";inherits:false;initial-value:0deg}
+.card.r4,.card.r5,.card.r6{animation:aro 5s linear infinite}@keyframes aro{to{--g:360deg}}
+.card .face::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;mix-blend-mode:color-dodge;display:block!important}
+.card:is(.r1,.r2,.r3) .face::after{background:linear-gradient(115deg,transparent 42%,#fff6 50%,transparent 58%) 100% 0/300% 100% no-repeat;animation:barrido 4.5s ease-in-out infinite}
+.card.r4 .face::after{background:repeating-linear-gradient(110deg,#ff4a5633 0 8%,#ffc23333 12%,#5cffb033 16%,#3b9cff33 20%,#b45cff33 24%,transparent 30%) var(--mx,0) 0/220% 100%;animation:foil 4s linear infinite}
+.card.r5 .face::after{background:repeating-conic-gradient(from 15deg at 30% 30%,#7df9ff55 0 8deg,transparent 8deg 26deg,#fff4 26deg 30deg,transparent 30deg 45deg),linear-gradient(115deg,transparent 40%,#fff9 50%,transparent 60%) 0 0/300% 100%;animation:foil 3s linear infinite}
+.card.r6 .face::after{background:radial-gradient(#fff6c4 1px,transparent 2px) 0 0/19px 23px,repeating-conic-gradient(from 0deg at 50% 42%,#ffd65c44 0 6deg,transparent 6deg 18deg),linear-gradient(115deg,transparent 40%,#fff0b0aa 50%,transparent 60%) 0 0/300% 100%;animation:foil 3.4s linear infinite}
+@keyframes barrido{55%,100%{background-position:-50% 0}}@keyframes foil{from{background-position:0 0,0 0,100% 0}to{background-position:19px 23px,220% 0,-50% 0}}
+.card:is(.r3,.r4,.r5,.r6)::before{content:"★";position:absolute;z-index:3;left:-5px;top:-7px;padding:1px 7px;border-radius:99px;background:#0c0206;border:2px solid var(--c);color:var(--c);font:800 .7rem system-ui}
+.card.r4::before{content:"★★"}.card.r5::before{content:"◆"}.card.r6::before{content:"★★★"}
+.dots{gap:3px}.dots span{width:19px;height:19px;font-size:.65rem}.fi-c{grid-template-columns:repeat(4,1fr)}
+@media(prefers-reduced-motion:reduce){.card,.card .face::after{animation:none!important}}
+#album>div{width:100%;min-width:0}
+@media(max-width:520px){#album{grid-template-columns:1fr 1fr;gap:14px 10px}.dots{gap:2px}.dots span{width:17px;height:17px}}
+/* Forma del logo: puntas de la M y curva de la J */
+.card,.card .face,.card.back::before{clip-path:none;border-radius:0;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 160' preserveAspectRatio='none'%3E%3Cpath d='M0 12C0 6 6 3 11 5L46 13Q50 15 54 12L88 1C94-1 100 3 100 9V124C100 145 82 160 58 160H8C3 160 0 157 0 152Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 160' preserveAspectRatio='none'%3E%3Cpath d='M0 12C0 6 6 3 11 5L46 13Q50 15 54 12L88 1C94-1 100 3 100 9V124C100 145 82 160 58 160H8C3 160 0 157 0 152Z'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.card .face,.card.r3 .face::before{box-shadow:none;border:0}
+.card .info{padding:8px 26% 16px 12px;white-space:nowrap}.card .info :is(h3,p,small){overflow:hidden;text-overflow:ellipsis}.card .info h3{margin-right:-22%}
+.card:is(.r3,.r4,.r5,.r6)::before{left:8px;top:14%}
+.card .face .clan{top:10%}
+.card .face.vip{outline:none}.card .info p{white-space:normal;line-height:1.3}
+.card{aspect-ratio:5/8}
+#album .card.empty{filter:grayscale(1) brightness(.5)}
+#album .gr{grid-column:1/-1;justify-self:stretch;margin-top:14px;padding-bottom:8px;border-bottom:2px solid var(--red);font-size:1.25rem;text-align:left}

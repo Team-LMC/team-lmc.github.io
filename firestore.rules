@@ -158,6 +158,12 @@ service cloud.firestore {
           && request.resource.data.t == request.time;
       }
       allow read: if verificado() && uid == request.auth.uid;
+      // Intercambios: solo dentro de la misma transacción que mueve la oferta
+      allow update: if verificado() && uid == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['c','t','cambio'])
+        && request.resource.data.c.diff(resource.data.c).affectedKeys().size() <= 2
+        && getAfter(/databases/$(database)/documents/lmc_cambio/$(request.resource.data.cambio)).data.mov == uid
+        && getAfter(/databases/$(database)/documents/lmc_cambio/$(request.resource.data.cambio)).data.t == request.time;
       allow create: if valido() && (request.resource.data.n == 1 || esAdmin());
       allow update: if valido()
           && (esAdmin() || (resource.data.get('day', 0) == request.resource.data.day
@@ -199,6 +205,19 @@ service cloud.firestore {
       allow create: if request.resource.data.keys().hasOnly(['uid','c','t','day','n'])
         && request.resource.data.uid == uid && request.resource.data.n == 0
         && request.resource.data.day == (request.time.toMillis() - 21600000) / 86400000 && canje();
+    }
+
+    match /lmc_cambio/{id} {
+      function n() { return request.resource.data; }
+      function yo() { return request.auth != null && request.auth.token.email_verified == true && n().mov == request.auth.uid && n().t == request.time; }
+      function paso(a, b) { return resource.data.st == a && n().st == b; }
+      allow read: if true;
+      allow create: if yo() && n().keys().hasOnly(['de','dn','da','pide','st','para','mov','t'])
+        && n().de == request.auth.uid && n().st == 'abierto' && n().para == ''
+        && n().da is string && n().pide is string && n().dn is string && n().dn.size() <= 30;
+      allow update: if yo() && n().diff(resource.data).affectedKeys().hasOnly(['st','para','mov','t']) && (
+           (paso('abierto','aceptado') && resource.data.de != request.auth.uid && n().para == request.auth.uid)
+        || (resource.data.de == request.auth.uid && (paso('abierto','cancelado') || paso('aceptado','cerrado'))));
     }
 
     // Team LMC: tabla de clasificación de las cartas (pública)
