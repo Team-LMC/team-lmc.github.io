@@ -4,9 +4,9 @@
 .hero-c h1{text-shadow:0 4px 0 #8e0e22}
 .tabs button::before{content:"🦊 "}.tabs [data-t="p-trivia"]::before{content:"❓ "}
 .consola{max-width:460px;margin:0 auto 18px;padding:12px;border-radius:26px;background:linear-gradient(160deg,#e8263a,#8e0e22 60%,#560814);box-shadow:0 7px 0 #3a0410,0 18px 34px #000b,inset 0 2px 0 #fff5}
-.marcador{display:flex;justify-content:space-between;gap:8px;padding:0 4px 10px;font:800 1.05rem 'Baloo 2',sans-serif;color:#fff6df}
-.marcador span{padding:0 14px;border-radius:99px;background:#3a0410}.marcador b{display:inline-block;color:#ffd66b}
-.consola #c{width:100%;max-width:none;margin:0;border:5px solid #fff6df;border-radius:16px;box-shadow:inset 0 0 0 2px #0008}
+.marcador{display:flex;justify-content:space-between;gap:8px;padding:0 4px 10px;font:800 1.05rem 'Baloo 2',sans-serif;color:#fff}
+.marcador span{padding:0 14px;border-radius:99px;background:#3a0410}.marcador b{display:inline-block;color:#ff9aa4}
+.consola #c{width:100%;max-width:none;margin:0;border:5px solid #fff;border-radius:16px;box-shadow:inset 0 0 0 2px #0008}
 .pad button{border-radius:14px;background:#8e0e22;border:0;box-shadow:0 5px 0 #3a0410}.pad button:active{translate:0 4px;box-shadow:0 1px 0 #3a0410}
 .centro .main{border-radius:99px;box-shadow:0 6px 0 #7a0a1c;transition:translate .15s,box-shadow .15s}
 .centro .main:not(:disabled):hover{translate:0 -2px;box-shadow:0 8px 0 #7a0a1c}.centro .main:not(:disabled):active{translate:0 5px;box-shadow:0 1px 0 #7a0a1c}
@@ -14,30 +14,30 @@
 #q{position:relative}
 .tv-pasos{display:flex;gap:6px;justify-content:center;margin-bottom:10px}
 .tv-pasos i{width:22px;height:10px;border-radius:99px;background:#3a101a;transition:background .3s,scale .3s}
-.tv-pasos .bien{background:#5cffb0}.tv-pasos .mal{background:#ff4a56}.tv-pasos .ahora{background:#ffc233;scale:1.25}
+.tv-pasos .bien{background:#5cffb0}.tv-pasos .mal{background:#ff4a56}.tv-pasos .ahora{background:#fff;scale:1.25}
 .tv-zorro{display:block;width:96px;margin:0 auto -18px;position:relative;z-index:1;filter:drop-shadow(0 6px 8px #0009);animation:tv-flota 2.6s ease-in-out infinite}
 .tv-zorro.feliz{animation:tv-feliz .7s ease-out}.tv-zorro.triste{animation:tv-no .6s ease-in-out;filter:grayscale(.6) drop-shadow(0 6px 8px #0009)}
 #q h3{border-radius:22px;box-shadow:0 6px 0 var(--red),0 14px 24px #0008;padding:30px 18px 24px}
 #q h3 small{color:#8e0e22;letter-spacing:.04em}
 #q button{display:flex;align-items:center;gap:12px;border:2px solid #5a1622;border-radius:99px;padding:9px 18px 9px 9px;background:#1c0710;transition:translate .2s,border-color .2s,background-color .2s}
 #q button:not(:disabled):hover{translate:6px 0;border-color:#ff4a56}
-#q button b{display:grid;place-items:center;width:32px;height:32px;flex:none;border-radius:50%;background:#fff6df;color:#8e0e22}
+#q button b{display:grid;place-items:center;width:32px;height:32px;flex:none;border-radius:50%;background:#fff;color:#8e0e22}
 #q button.si{background:#0f5a3a;border-color:#5cffb0}#q button.no{background:var(--dark);border-color:#ff4a56}
-.tv-estrellas{font-size:3rem;color:#ffc233;letter-spacing:.1em}.tv-estrellas i{display:inline-block;font-style:normal;animation:tv-estrella .6s cubic-bezier(.2,1.8,.4,1) backwards}.tv-estrellas i.off{color:#4a2730}
+.tv-estrellas{font-size:3rem;color:#e01e2b;letter-spacing:.1em}.tv-estrellas i{display:inline-block;font-style:normal;animation:tv-estrella .6s cubic-bezier(.2,1.8,.4,1) backwards}.tv-estrellas i.off{color:#4a2730}
 /* marcador lateral y tienda */
-#saldo #pts{text-shadow:0 4px 0 #7a4a00}
-#saldo .bar{height:14px;border-radius:99px;overflow:hidden}#saldo .bar div{border-radius:99px;background:repeating-linear-gradient(135deg,#ffc233 0 10px,#ffd66b 10px 20px)}
+#saldo #pts{text-shadow:0 4px 0 #7a0a1c}
+#saldo .bar{height:14px;border-radius:99px;overflow:hidden}#saldo .bar div{border-radius:99px;background:repeating-linear-gradient(135deg,#ff2d45 0 10px,#a50f26 10px 20px)}
 #shop button{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;text-align:left;position:relative;overflow:hidden;border:0;border-radius:18px;padding:10px 16px;background:linear-gradient(120deg,#c3162d,#6d0a1a);box-shadow:0 5px 0 #3a0410}
 #shop button:disabled{opacity:.6}
 #shop button:not(:disabled):hover{translate:0 -2px}
-#shop .mini{width:34px;height:48px;border-radius:5px;background:url(../mascota-lmc.webp) center/78% no-repeat,radial-gradient(circle,#fff6df 0 48%,#ffc233 49% 56%,#e8263a 57%);box-shadow:inset 0 7px 0 #f3d8b0,0 3px 6px #0008}
+#shop .mini{width:34px;height:48px;border-radius:5px;background:url(../mascota-lmc.webp) center/78% no-repeat,radial-gradient(circle,#fff 0 48%,#0b0204 49% 56%,#e8263a 57%);box-shadow:inset 0 7px 0 #0b0204,0 3px 6px #0008}
 #shop button:not(:disabled) .mini{animation:tv-mini 1.6s ease-in-out infinite}
-#shop small{display:block;font:700 .72rem Nunito,sans-serif;color:#ffd66b}
+#shop small{display:block;font:700 .72rem Nunito,sans-serif;color:#ff9aa4}
 /* premio: sale un Sobre LMC antes de las cartas */
 #premio{border-radius:22px;background:radial-gradient(circle at 50% 30%,#4a0a16,#0c0206 70%)}
 .premio-sobre{position:absolute;left:50%;top:50%;margin:-156px 0 0 -110px;z-index:5;pointer-events:none}
 .premio-sobre.lmc-sobre{--w:220px;position:absolute}
-.premio-sobre::after{content:"";position:absolute;left:0;top:0;width:100%;height:22%;border-radius:8px 8px 0 0;background:linear-gradient(105deg,#d9b877,#fff6df 30%,#e8c98c 60%,#fffaf0)}
+.premio-sobre::after{content:"";position:absolute;left:0;top:0;width:100%;height:22%;border-radius:8px 8px 0 0;background:linear-gradient(105deg,#050102,#3a0a12 30%,#0b0204 60%,#4a0d17)}
 @keyframes tv-flota{50%{translate:0 -6px;rotate:3deg}}
 @keyframes tv-feliz{30%{translate:0 -26px;scale:1.15;rotate:-12deg}60%{translate:0 0;scale:1.1 .9}80%{translate:0 -8px;rotate:8deg}}
 @keyframes tv-no{20%,60%{translate:-10px 0;rotate:-8deg}40%,80%{translate:10px 0;rotate:8deg}}
@@ -45,3 +45,5 @@
 @keyframes tv-mini{0%,60%,100%{rotate:0deg}70%{rotate:-12deg}80%{rotate:10deg}90%{rotate:-5deg}}
 @media(max-width:520px){.hero-zorro{display:none}}
 @media(prefers-reduced-motion:reduce){.hero-zorro,.tv-zorro,.mini,.tv-estrellas i{animation:none!important}}
+#saldo #pts{color:#ff2d45;text-shadow:0 4px 0 #4a0610}
+#q small{color:#8e0e22}
