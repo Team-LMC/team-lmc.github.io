@@ -78,3 +78,5 @@ button:active:not(:disabled){scale:.95}
 @media(max-width:760px){.abanico{display:none}}
 
 .rv-team{display:grid;justify-items:center;gap:6px;width:100%;color:#fff;text-decoration:none;cursor:pointer;transition:scale .2s}.rv-team:hover{scale:1.06}.reverso img[src$="pacto.png"]{aspect-ratio:1;object-fit:cover;border-radius:50%}
+/* Logo del team: pequeño y en la esquina para no tapar la cara */
+.card .face .clan{width:20%;top:8%;right:4%}

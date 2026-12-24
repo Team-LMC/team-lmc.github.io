@@ -30,7 +30,7 @@
 #shop button{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;text-align:left;position:relative;overflow:hidden;border:0;border-radius:18px;padding:10px 16px;background:linear-gradient(120deg,#c3162d,#6d0a1a);box-shadow:0 5px 0 #3a0410}
 #shop button:disabled{opacity:.6}
 #shop button:not(:disabled):hover{translate:0 -2px}
-#shop .mini{width:34px;height:48px;border-radius:5px;background:url(../mascota-lmc.webp) center/78% no-repeat,radial-gradient(circle,#fff 0 48%,#0b0204 49% 56%,#e8263a 57%);box-shadow:inset 0 7px 0 #0b0204,0 3px 6px #0008}
+#shop .mini{width:34px;height:48px;border-radius:5px;background:url(../mascota-lmc.webp?v=2) center/78% no-repeat,radial-gradient(circle,#fff 0 48%,#0b0204 49% 56%,#e8263a 57%);box-shadow:inset 0 7px 0 #0b0204,0 3px 6px #0008}
 #shop button:not(:disabled) .mini{animation:tv-mini 1.6s ease-in-out infinite}
 #shop small{display:block;font:700 .72rem Nunito,sans-serif;color:#ff9aa4}
 /* premio: sale un Sobre LMC antes de las cartas */
@@ -47,3 +47,4 @@
 @media(prefers-reduced-motion:reduce){.hero-zorro,.tv-zorro,.mini,.tv-estrellas i{animation:none!important}}
 #saldo #pts{color:#ff2d45;text-shadow:0 4px 0 #4a0610}
 #q small{color:#8e0e22}
+#shop .mini{background:url(../mascota-lmc.webp?v=2) center/84% no-repeat,linear-gradient(160deg,#e8263a,#560814);box-shadow:inset 0 7px 0 #0b0204,0 3px 6px #0008}

@@ -37,3 +37,8 @@ mask:conic-gradient(from -45deg at 50% 100%,#000 90deg,#0000 0) bottom/16px 8px 
 .hero-c .mini-link:hover{background:#e01e2b;translate:0 -2px;box-shadow:0 7px 0 #7a0a1c}
 .hero-c .mini-link:active{translate:0 4px;box-shadow:0 1px 0 #7a0a1c}
 .hero-c .mini-link:focus-visible{outline:2px solid #fff;outline-offset:3px}
+/* logo del sobre sin fondo y completo */
+.lmc-sobre .sb-medalla{width:56%;aspect-ratio:auto;border-radius:0;background:none;box-shadow:none}
+.lmc-sobre .sb-medalla img{width:100%;margin:0;filter:drop-shadow(0 6px 8px #0009)}
+.card.back::after{display:none}
+.card.back img{width:68%;height:auto;padding:0;border-radius:0;background:none;filter:drop-shadow(0 6px 10px #000c)}
