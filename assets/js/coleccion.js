@@ -26,7 +26,7 @@ if(r===1){g.strokeStyle="#3b9cff44";g.lineWidth=8;for(let x=-960;x<960;x+=60){g.
 if(r===2||r===4){g.fillStyle="#fff";for(let i=0;i<70;i++){g.globalAlpha=.3+(i%5)/8;g.fillRect(160+(i*197)%760,110+(i*331)%1080,5,5)}}
 if(r===3){g.strokeStyle="#ffc233";g.lineWidth=6;g.strokeRect(180,130,720,1040)}
 if(r===4){g.globalAlpha=.3;g.globalCompositeOperation="color-dodge";g.fillStyle=frame;g.fillRect(160,110,760,1080)}
-g.restore();g.textAlign="center";g.fillStyle="#fff";g.font="800 88px 'Archivo',sans-serif";g.fillText(m[1],540,975,700);
-g.fillStyle=COL[r];g.font="700 52px Figtree,sans-serif";g.fillText(R[r],540,1055);g.fillStyle="#fffa";g.font="36px Figtree,sans-serif";g.fillText(G.includes(m)?(m[7]||"Miembro no oficial"):"Team LMC",540,1125);g.fillText("Álbum de creadores de Team LMC",540,1290);
+g.restore();g.textAlign="center";g.fillStyle="#fff";g.font="800 88px 'Baloo 2',sans-serif";g.fillText(m[1],540,975,700);
+g.fillStyle=COL[r];g.font="700 52px Nunito,sans-serif";g.fillText(R[r],540,1055);g.fillStyle="#fffa";g.font="36px Nunito,sans-serif";g.fillText(G.includes(m)?(m[7]||"Miembro no oficial"):"Team LMC",540,1125);g.fillText("Álbum de creadores de Team LMC",540,1290);
 c.toBlob(b=>b?ok(new File([b],`carta-${m[0]}-${r}.png`,{type:"image/png"})):no(),"image/png")};img.src=`../assets/avatars/${m[3]}.png`});
 draw()})();

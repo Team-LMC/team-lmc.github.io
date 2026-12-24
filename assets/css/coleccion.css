@@ -27,7 +27,7 @@ dialog[open]{animation:dlg .3s ease-out}
 section[id^=p-]{padding:32px 0}#left{margin:0 auto 14px}#msg:empty{display:none}
 .acc{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.acc button{border-radius:10px;padding:12px 26px}
 .mas{max-width:1100px;margin:24px auto;border:1px solid var(--line);border-radius:14px}
-.mas summary{cursor:pointer;padding:16px 22px;font:700 1.1rem 'Archivo',sans-serif;text-align:center}.mas[open] summary{border-bottom:1px solid var(--line)}
+.mas summary{cursor:pointer;padding:16px 22px;font:700 1.1rem 'Baloo 2',sans-serif;text-align:center}.mas[open] summary{border-bottom:1px solid var(--line)}
 .mas #info{padding:18px}
 #info{max-width:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;text-align:left;padding:48px 0;align-items:start}
 #info article{border:1px solid var(--line);border-top:3px solid var(--red);border-radius:14px;padding:22px;background:linear-gradient(#12040a,#050102);height:100%}
@@ -47,7 +47,7 @@ dialog.ficha .fi-bio{margin:12px 0 16px;color:#fff;font-size:1.05rem;line-height
 .fi-k strong{font-size:1.6rem;line-height:1;color:var(--c)}.fi-k small{font-size:clamp(.55rem,2.4vw,.68rem);color:#fff}
 .fi-k[aria-pressed=true]{background:color-mix(in srgb,var(--c) 45%,transparent);box-shadow:0 0 14px var(--c)}
 .fi-k.no{border-color:#333;background:none;opacity:.45}.fi-k.no strong{color:#888}
-.dots span{width:22px;height:22px;display:grid;place-items:center;border-radius:6px;font:800 .75rem 'Archivo',sans-serif;color:#000}
+.dots span{width:22px;height:22px;display:grid;place-items:center;border-radius:6px;font:800 .75rem 'Baloo 2',sans-serif;color:#000}
 .dots span:not(.on){opacity:.35}
 dialog.ficha>div:last-child{justify-content:center;align-items:stretch}dialog.ficha>div:last-child>*{flex:1 1 110px;border-radius:10px;padding:12px;font-size:1rem;text-align:center}
 
