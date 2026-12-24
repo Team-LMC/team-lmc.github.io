@@ -20,12 +20,12 @@
 <meta name="twitter:image" content="https://team-lmc.github.io/assets/og/cartas.jpg?v=1">
 <meta name="theme-color" content="#e01e2b">
 <link rel="icon" href="../assets/favicon-32.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..110,500..900&family=Figtree:wght@400..800&display=swap">
 <style>
 :root{--red:#e01e2b;--dark:#8e1019;--line:#2b0a10;--mut:#ffffffa8;--redd:#8e1019;--redt:#ff4a56;--k3:#12040a;--k2:#080103;--w:#fff}
 *{margin:0;padding:0;box-sizing:border-box}
-body{background:radial-gradient(900px 500px at 50% -80px,#8e101955,transparent 70%),#000;color:#fff;font:1rem/1.6 Nunito,system-ui,sans-serif;min-height:100vh}
-h1,h2,h3,button,.btn{font-family:'Baloo 2',sans-serif;line-height:1.15}
+body{background:radial-gradient(900px 500px at 50% -80px,#8e101955,transparent 70%),#000;color:#fff;font:1rem/1.6 Figtree,system-ui,sans-serif;min-height:100vh}
+h1,h2,h3,button,.btn{font-family:'Archivo',sans-serif;line-height:1.15}
 .wrap{max-width:1040px;margin:auto;padding:0 20px}
 header{display:flex;justify-content:space-between;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}
 header img{height:40px}
@@ -106,7 +106,7 @@ dialog{max-height:92vh;overflow:auto}
 .info small{display:block;font-size:.7rem;color:var(--redt)}
 #guest{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:12px}
 #gname{padding:10px 14px;background:#12040a;border:1px solid var(--line);color:#fff;font:inherit}
-.secret{display:grid;place-items:center;font:800 6rem 'Baloo 2',sans-serif;text-align:center}
+.secret{display:grid;place-items:center;font:800 6rem 'Archivo',sans-serif;text-align:center}
 #pic,.av{border-radius:50%;object-fit:cover}
 .av{width:28px;height:28px;vertical-align:middle;margin-right:8px}
 #pic{width:96px;height:96px;display:block;margin:14px auto;background:#1c0710}
@@ -124,13 +124,14 @@ dialog input{width:100%;padding:10px 12px;margin-bottom:12px;background:#12040a;
 .fbd #guest{margin:16px 0 0;padding-top:14px;border-top:1px solid var(--redd)}
 .wow{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;padding:0;display:grid;place-items:center;overflow:hidden;background:#000d;cursor:pointer}
 .wow::before{content:"";position:absolute;width:200vmax;height:200vmax;background:repeating-conic-gradient(var(--c) 0 6deg,transparent 6deg 18deg);opacity:.3;animation:giro 8s linear infinite}
-.wow b{position:relative;font:800 clamp(2.4rem,11vw,6rem) 'Baloo 2',sans-serif;color:var(--c);text-shadow:0 0 30px var(--c),0 4px 0 #000;text-align:center;animation:boom .6s cubic-bezier(.2,1.8,.4,1)}
+.wow b{position:relative;font:800 clamp(2.4rem,11vw,6rem) 'Archivo',sans-serif;color:var(--c);text-shadow:0 0 30px var(--c),0 4px 0 #000;text-align:center;animation:boom .6s cubic-bezier(.2,1.8,.4,1)}
 @keyframes giro{to{rotate:360deg}}@keyframes boom{from{scale:0}}
 .reverso{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;text-align:center;background:#1c0710;clip-path:inherit}
 .reverso img{width:60%}.reverso h3{font-size:1.5rem}
 </style>
 <link rel="stylesheet" href="../assets/css/anim.css?v=1">
-<link rel="stylesheet" href="../assets/css/coleccion.css?v=6">
+<link rel="stylesheet" href="../assets/css/coleccion.css?v=7">
+<link rel="stylesheet" href="../assets/css/cartas.css?v=1">
 <link rel="stylesheet" href="../assets/css/perfil.css?v=1">
 </head>
 <body>
@@ -233,8 +234,8 @@ dl.querySelector("[data-open]").onclick=()=>shareSheet(m,r)}
 dl.querySelector("[data-x]").onclick=()=>dl.close();if(!dl.open)dl.showModal()}
 function cardImage(m,r){return new Promise((ok,no)=>{const img=new Image();img.onerror=no;img.onload=()=>{const c=document.createElement("canvas");c.width=1080;c.height=1350;const g=c.getContext("2d");
 g.fillStyle="#08030a";g.fillRect(0,0,1080,1350);g.fillStyle=COL[r];g.fillRect(140,90,800,1120);g.fillStyle="#12040a";g.fillRect(156,106,768,1088);
-const s=Math.min(img.width,img.height);g.drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,156,106,768,768);g.textAlign="center";g.fillStyle="#fff";g.font="800 88px 'Baloo 2',sans-serif";g.fillText(m[1],540,990,720);
-g.fillStyle=COL[r];g.font="700 52px Nunito,sans-serif";g.fillText(R[r],540,1070);g.fillStyle="#ffffffa8";g.font="36px Nunito,sans-serif";g.fillText(G.includes(m)?(m[7]||"Miembro no oficial"):"Team LMC",540,1145);
+const s=Math.min(img.width,img.height);g.drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,156,106,768,768);g.textAlign="center";g.fillStyle="#fff";g.font="800 88px 'Archivo',sans-serif";g.fillText(m[1],540,990,720);
+g.fillStyle=COL[r];g.font="700 52px Figtree,sans-serif";g.fillText(R[r],540,1070);g.fillStyle="#ffffffa8";g.font="36px Figtree,sans-serif";g.fillText(G.includes(m)?(m[7]||"Miembro no oficial"):"Team LMC",540,1145);
 g.fillText("Álbum de creadores de Team LMC",540,1290);c.toBlob(b=>b?ok(new File([b],`carta-${m[0]}.png`,{type:"image/png"})):no(),"image/png")};img.src=`../assets/avatars/${m[3]}.png`})}
 function shareSheet(m,r){const dl=$("dlg"),url=location.origin+location.pathname,text=`Conseguí la carta ${R[r]} de ${m[1]} en el álbum de Team LMC`,e=encodeURIComponent;let file=null;
 dl.innerHTML=`<h2>Compartir carta</h2><p>${m[1]} · ${R[r]}</p><div class="sh"><button data-s="wa">WhatsApp</button><button data-s="ig">Instagram</button><button data-s="tt">TikTok</button><button data-s="x">X</button><button data-s="fb">Facebook</button><button data-s="dl">Guardar imagen</button><button data-s="cp">Copiar enlace</button></div><p id="shm" role="status">Preparando la imagen…</p><div><button data-back>Volver a la carta</button><button data-x>Cerrar</button></div>`;
@@ -264,7 +265,7 @@ useLocal();$("gname").value=off||"";pack();draw();status();
 LMCFB.load().then(o=>top10(o)).catch(fail);
 </script>
 
-<script src="../assets/js/coleccion.js?v=3"></script>
+<script src="../assets/js/coleccion.js?v=13"></script>
 <script src="../assets/js/invitados.js?v=1"></script>
 <script>document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>document.querySelectorAll(".tabs button").forEach(x=>{x.setAttribute("aria-selected",x===b);document.getElementById(x.dataset.t).hidden=x!==b}));</script>
 <script src="../assets/js/cierre.js?v=2"></script>
