@@ -1,0 +1,366 @@
+/* ==========================================================================
+   Team LMC · del vestuario a la cancha
+   Se carga de último. No toca el inicio de sesión, los formularios ni Firebase.
+   1 Base · 2 Tonos de sección · 3 Menú · 4 Portada · 5 Casilleros · 6 Inicio
+   7 Subpáginas · 8 Pie y flotantes · 9 Modo claro · 10 Celular
+   ========================================================================== */
+
+/* 1. Base ---------------------------------------------------------------- */
+:root{--rojo:#B50F1C;--rojo2:#C01220;--hueso:#EDE6DB;--tinta:#19181a;--negro:#0b0406;
+  --k:#0b0406;--k2:#150b0d;--k3:#1c1113;--line:#38262a;--red:#C01220;--redd:#8a1420;--redt:#ff6b73;--altbg:#0b0406;--inp:#100709;--hov:#2a181b;--navbg:#0b0406;--navm:#0b0406;--boxsh:none;
+  --angosta:78%;--lado:clamp(18px,3.4vw,56px)}
+body{font-size:17px;line-height:1.6}
+body,button,input,textarea,select{font-family:'Figtree',system-ui,sans-serif}
+#glow,#fx,.lmc-glow,.lmc-bar,header::after,.hero::before{display:none!important}
+.wrap{max-width:1440px!important;padding-inline:var(--lado)!important}
+main section{padding:clamp(64px,7vw,112px) 0}
+h1,h2,h3,h4{font-family:'Archivo',sans-serif;font-weight:800;font-stretch:var(--angosta);letter-spacing:-.015em;line-height:1.02;text-wrap:balance}
+main h2,section h2{background:none;padding-bottom:0}
+main .sh h2,main .band h2,main .grow h2,main .alb-box h2,main .motm-tx h2{font-size:clamp(2.4rem,4.4vw,4rem)}
+main h2::after,main .sh h2::after,main .pf-story h2::after{display:none!important}
+.sh p,.ph p,.band p{font-size:1.15rem;line-height:1.5}
+.btn{font:700 1.05rem/1.2 'Figtree',sans-serif;letter-spacing:0;text-transform:none;border-radius:8px;clip-path:none;padding:15px 26px;background:var(--rojo2);color:#fff;box-shadow:none}
+.btn::after{display:none}
+.btn:hover,.btn.sm:hover{background:#d91c2a;box-shadow:none}
+.btn.ghost{background:#fff;color:var(--tinta);box-shadow:none}
+.btn.ghost:hover{background:var(--hueso);color:var(--tinta)}
+.btn.sm{padding:11px 18px;font-size:1rem}
+.lmc-fx:hover{translate:0 -3px}
+.badge{border:0;padding:0;background:none;font:700 1.05rem 'Figtree',sans-serif;letter-spacing:0;text-transform:none;color:#ff8d93}
+.badge i{display:none}
+.tag,.mes-b{border:0;background:none;padding:0;font:700 1rem/1.3 'Figtree',sans-serif;letter-spacing:0;text-transform:none;color:var(--mut)}
+.tag.hi,.mes-b{background:none;color:var(--redt)}
+
+/* 2. Tonos de sección ----------------------------------------------------- */
+/* claras: pared de listones del vestuario, con la banca abajo */
+#about,#t-equipo .grow,#t-unirse>section:nth-of-type(2){--w:var(--tinta);--w-rgb:25,24,26;--mut:rgba(25,24,26,.82);--k3:#f8f4ed;--k2:#f8f4ed;--line:#cdc2b2;--red:#B50F1C;--redt:#a50c18;--inp:#fff;--hov:#fff;
+  color:var(--w);border:0;background:radial-gradient(ellipse 76% 54% at 18% 24%,rgba(237,230,219,.93) 62%,rgba(237,230,219,0)),url(../vestuario/banca.webp) 50% 100%/cover #d9cfc0;padding-bottom:clamp(170px,17vw,340px)!important}
+#t-equipo .grow{background:radial-gradient(ellipse 50% 52% at 20% 26%,rgba(237,230,219,.94) 66%,rgba(237,230,219,0)),url(../vestuario/banca-camisetas.webp) 50% 100%/cover #d9cfc0}
+/* oscuras: cada una con su lugar */
+.videos-team,.alt:not(#faq):not(.grow),.intl,#faq,#t-contenido>section:not(.ph),#t-patrocinadores>section:not(.ph),#t-equipo>section:nth-of-type(2),#t-unirse>section:nth-of-type(3),#t-firma>section:not(.ph),#t-miembro>section:not(.ph),#t-aviso-legal>section,#t-privacidad>section,#t-cookies>section{background:var(--k) url(../vestuario/tela-negra.webp) 50% 0/cover;border:0}
+.videos-team,.intl,#faq,.alt:not(.grow),#t-unirse>section:nth-of-type(3){--w:#fff;--w-rgb:255,255,255;--mut:rgba(255,255,255,.86);--k:#0b0406;--k3:#1c1113;--line:#38262a;--redt:#ff8d93;color:#fff}
+.videos-team{background:linear-gradient(rgba(11,2,5,.12),rgba(11,2,5,.12)),#1a0206 url(../vestuario/sala.webp) 50% 46%/max(124%,1500px) auto}
+#t-contenido>section:not(.ph):not(.nextsec){background:linear-gradient(transparent 40vw,#0b0406 56vw),#0b0406 url(../vestuario/sala.webp) 50% 0/max(100%,1100px) auto no-repeat}
+.intl{background:linear-gradient(rgba(26,2,7,.66),rgba(26,2,7,.5) 45%,rgba(26,2,7,.05) 70%),#22040a url(../vestuario/techo.webp) 50% 0/cover}
+#t-equipo>section:nth-of-type(2),#t-patrocinadores>section:not(.ph):not(.nextsec){background:linear-gradient(transparent 38vw,#1d0308 54vw),#1d0308 url(../vestuario/techo.webp) 50% 0/max(100%,1100px) auto no-repeat}
+main .alt:not(#faq):not(.grow){background:linear-gradient(rgba(16,2,5,.80),rgba(16,2,5,.62)),#30060c url(../vestuario/tela-roja.webp) 50%/cover}
+#faq,#t-unirse>section:nth-of-type(3){background:linear-gradient(90deg,rgba(23,16,19,.94) 30%,rgba(23,16,19,.3) 52%,rgba(23,16,19,.1)),#171013 url(../vestuario/pizarra.webp) 50%/cover}
+#t-unirse>section:nth-of-type(3){background:linear-gradient(90deg,rgba(23,16,19,.95) 44%,rgba(23,16,19,.25) 60%),#171013 url(../vestuario/pizarra.webp) 50%/cover}
+#t-unirse .sh{display:block;max-width:none}#t-unirse .sh p{margin:14px 0 0!important;color:var(--w);font-weight:500}
+#t-firma>section:not(.ph):not(.nextsec),#t-miembro>section:not(.ph):not(.nextsec):not(.pf-nav){background:linear-gradient(rgba(11,2,5,.80),rgba(11,2,5,.90)),#1a0206 url(../vestuario/telon.webp) 50% 0/cover}
+.hero,.stats,.motm,.alb,#opiniones,.band,.ph,.ticker,footer,header{--w:#fff;--w-rgb:255,255,255;--mut:rgba(255,255,255,.78);--k:#0b0406;--k2:#150b0d;--k3:#1c1113;--line:#38262a;--inp:#100709;--hov:#2a181b;--redt:#ff8d93;color:#fff}
+
+/* 3. Menú ----------------------------------------------------------------- */
+header{background:var(--negro);backdrop-filter:none;border:0}
+header .wrap{height:76px}
+.brand img{height:44px;filter:none}
+header nav .lk,header nav .dd-t{font:600 1rem 'Figtree',sans-serif!important;color:#fff!important;background:none!important;box-shadow:none!important}
+header nav .lk.on{font-weight:800!important;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:9px}
+header nav .lk:hover,.dd:hover .dd-t{color:#ff8d93!important}
+.nb{font:700 1rem 'Figtree',sans-serif;letter-spacing:0;text-transform:none;border-radius:8px;clip-path:none;height:44px}
+.nb-soft{background:none;padding:0 6px;color:#fff}.nb-soft i{color:#ff8d93}.nb-soft:hover{background:none;color:#ff8d93}
+.nb-cta{background:#fff;color:var(--tinta)}.nb-cta:hover{background:var(--hueso)}
+.nav-sep{display:none}
+.kebab{border:0!important;max-width:none}
+.kebab summary::after{display:none}
+.kebab summary{border:0!important;border-radius:8px;padding:0;height:44px}
+.lmc-acc-b{font:700 1rem 'Figtree',sans-serif!important;border:0!important;border-radius:8px!important;height:44px}
+.lmc-acc-b:first-child:not(:only-of-type){background:none!important;color:#fff!important}
+.kmenu,.dd-m{border:0!important;border-radius:8px;background:#1c1113!important}
+.burger,.theme-btn{border:0;border-radius:8px}
+
+/* 4. Portada -------------------------------------------------------------- */
+.hero{padding:0!important;border:0;background:var(--negro);overflow:hidden}
+.cancha{position:relative;height:max(424px,29.4vw)}
+.cancha picture{display:contents}
+.cancha .estadio{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+.cancha::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,1,4,.88),rgba(10,1,4,.62) 34%,transparent 57%)}
+.hero .cancha .wrap{position:relative;z-index:1;height:100%;min-height:0;display:flex;align-items:center;justify-content:space-between;gap:24px;padding-block:0}
+.hero .cancha .wrap>div:first-child{width:46vw;max-width:760px}
+.hero .motto{font:800 max(3.9rem,4.7vw)/.98 'Archivo',sans-serif;font-stretch:var(--angosta);letter-spacing:-.02em;text-transform:none;color:#fff;margin:10px 0 16px;text-wrap:balance}
+.hero .lead{font-size:1.2rem;line-height:1.45;color:#fff;max-width:30em;margin-bottom:24px}
+.hero .soc{flex-direction:column;flex-wrap:nowrap;margin:0;gap:6px}
+.soc a{width:44px;height:44px;border:0;border-radius:8px;background:rgba(11,4,6,.82);color:#fff;font-size:1.15rem}
+.soc a:hover{background:var(--rojo2);box-shadow:none;transform:none}
+
+/* 5. Casilleros ------------------------------------------------------------ */
+.hero .hm{padding:0!important;border:0;border-radius:0;background:#141114;animation:none}
+.hm-head{align-items:center;gap:4px 16px;margin:0;padding:11px var(--lado);min-height:56px;background:var(--rojo);color:#fff}
+.hm-head h2{font-size:1.5rem;line-height:1}
+.hm-head small{font-style:normal;font-size:1rem;color:#fff}
+.hm-head .hm-all{margin-left:auto;font:700 1rem 'Figtree',sans-serif;letter-spacing:0;text-transform:none;color:#fff;text-decoration:underline;text-underline-offset:4px}
+.hm-fl{display:flex;gap:6px}.hm-fl[hidden]{display:none}
+.hm-fl button{width:44px;height:40px;border:0;border-radius:8px;background:#fff;color:var(--tinta);font-size:1rem;cursor:pointer}
+.hm-fl button:disabled{opacity:.45;cursor:default}
+.hero .hm-list{display:flex!important;flex-wrap:nowrap;gap:0;padding:0;justify-content:flex-start;overflow-x:auto;scroll-snap-type:x proximity}
+
+.cas{--w0:max(204px,calc(100vw / 7));--cam:url(../vestuario/camiseta-roja.webp);--som:url(../vestuario/roja-sombra.webp);--tin:#f3ebe6}
+.cas.negra{--cam:url(../vestuario/camiseta-negra.webp);--som:url(../vestuario/negra-sombra.webp);--tin:#f1ece8}
+.cas.blanca{--cam:url(../vestuario/camiseta-blanca.webp);--som:url(../vestuario/blanca-sombra.webp);--tin:#19181a}
+.hm-list .cas{position:relative;flex:0 0 var(--w0);width:var(--w0);height:calc(var(--w0)*1.79);display:block;overflow:hidden;scroll-snap-align:start;background:var(--cam) 50%/100% 100%;transform:none}
+.hm-list .cas:hover{transform:none}
+.hm-list .hm-av{position:absolute;left:50%;top:2%;width:27%;height:auto;min-width:0;min-height:0;aspect-ratio:1;transform:translateX(-50%);border-radius:6px;overflow:visible;background:none;transition:transform .25s}
+.hm-list .cas:hover .hm-av{transform:translateX(-50%) scale(1.08);box-shadow:none}
+.hm-list .hm-av img{inset:0;width:100%;height:100%;border:3px solid #0c0b0c;border-radius:6px;background:#7a0b16}
+.hm-list .hm-st{top:-6px;right:-10px;bottom:auto}
+.hm-list .cas>b,.mc.cas>h3,.pf-card.cas>h2,.motm-av.cas>b{position:absolute;z-index:1;left:0;right:0;top:40.6%;height:0;width:100%!important;margin:0;display:flex;align-items:center;justify-content:center;max-width:none;overflow:visible;text-align:center;font:800 calc(var(--w0)*.1)/1 'Archivo',sans-serif;font-stretch:var(--angosta);letter-spacing:0;text-transform:uppercase;white-space:nowrap;color:var(--tin);background:none}
+.cas .nom{display:inline-block}
+.hm-list .cas:not(.vacio)::after{content:"";position:absolute;z-index:2;left:24%;top:36%;width:52%;height:9%;background:var(--som) 50%/100% 100%;pointer-events:none}
+.hm-list .cas>small{position:absolute;left:0;right:0;bottom:0;padding:9px 4px 10px;text-align:center;background:#141114;opacity:1;font:600 1rem/1.15 'Figtree',sans-serif;color:#fff}
+.hm-list .vacio{--cam:url(../vestuario/vacio.webp);color:var(--tinta);text-align:center}
+.vacio strong{position:absolute;left:10%;right:10%;top:41%;font:800 calc(var(--w0)*.125)/1.02 'Archivo',sans-serif;font-stretch:var(--angosta);text-wrap:balance}
+.vacio em{position:absolute;left:50%;top:61%;transform:translateX(-50%);padding:12px 16px;border-radius:8px;background:var(--rojo);color:#fff;font:700 1rem 'Figtree',sans-serif;white-space:nowrap}
+.vacio:hover em{background:#d91c2a}
+
+/* 6. Inicio --------------------------------------------------------------- */
+.ticker{background:var(--rojo2);color:#fff;border:0}
+.ticker span{padding:14px 0;font:800 1.5rem/1 'Archivo',sans-serif;font-stretch:var(--angosta);letter-spacing:0;text-transform:none;display:inline-flex;align-items:center}
+.ticker span::after{content:"";width:34px;height:34px;margin:0 30px;background:url(../TeamLMC_logo_transparente_blanco.png) 50%/contain no-repeat;opacity:1}
+
+.vp{background:none;border:0;padding:0;box-shadow:none;backdrop-filter:none;display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);gap:0 40px;grid-template-rows:auto auto auto 1fr}
+.vp-h{grid-column:1/-1;margin-bottom:28px;align-items:flex-end}
+.vp-h h2{font-size:clamp(2.4rem,4.4vw,4rem);letter-spacing:-.015em}.vp-h h2 i{display:none}
+.vp-h a{font:700 1.05rem 'Figtree',sans-serif;letter-spacing:0;text-transform:none;color:var(--w);text-decoration:underline;text-underline-offset:5px}
+.vp-stage{grid-column:1;grid-row:2/5;border:0;border-radius:8px;align-self:start}
+.vp-info{grid-column:2;margin-top:0}.vp-cap{margin-top:0;font:800 1.7rem/1.1 'Archivo',sans-serif;font-stretch:var(--angosta);color:var(--w);min-height:0;margin-bottom:10px}
+.vp-bar{grid-column:2}
+.vp-tabs{grid-column:2;align-self:end;margin-top:16px}
+.vp-tab{border:0;border-radius:8px;width:96px}.vp-tab[aria-selected=true]{box-shadow:0 0 0 3px #fff;margin:3px}
+.vp-tab b{font:700 .8rem 'Figtree',sans-serif;letter-spacing:0;border-radius:0 8px 0 8px}
+.vp-play{animation:none;border-radius:8px;width:76px;height:56px;margin:-28px 0 0 -38px}
+.vp button:not(.vp-box):not(.vp-tab){border-radius:8px}
+
+.stats{background:#8d0610 url(../vestuario/tela-roja.webp) 50%/cover;border:0;padding:clamp(40px,5vw,72px) 0}
+.stats .wrap{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.stat{border:0!important;padding:0!important}
+.stat b{font:800 clamp(4.4rem,8.4vw,8rem)/.86 'Archivo',sans-serif;font-stretch:var(--angosta);letter-spacing:-.03em;color:#fff}
+.stat span{display:block;margin-top:12px;font-weight:600;font-size:1.1rem;line-height:1.3;color:#fff;text-wrap:balance}
+
+.about p{font-size:1.2rem;font-weight:500;color:var(--w)}
+.videos-team .wrap{max-width:1180px!important}
+.org{border:0;border-radius:8px;background:#141114;color:#fff;padding:32px 34px}
+.org h3{color:#fff;font-size:2rem;margin-bottom:14px}
+.org li{border:0;padding:9px 0}
+.org strong{font:800 1.7rem/1.1 'Archivo',sans-serif;font-stretch:var(--angosta);text-transform:none}
+.org span{color:#ff8d93;font-weight:600}
+
+.pillars{gap:24px}
+.pil,.lmc-fx.pil{border:0;border-radius:8px;overflow:hidden;background:#1a0a0d;color:#fff;padding:30px}
+.pil:hover{transform:none}
+.pil h3{font-size:2.1rem;margin-bottom:10px}
+.pil p{color:#fff}
+.pil .objeto{display:block;width:calc(100% + 60px);max-width:none;height:auto;aspect-ratio:6/5;object-fit:cover;margin:-30px -30px 24px}
+.pil>i{color:var(--rojo)!important}
+
+.intl-grid{position:relative;gap:28px;padding-top:26px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.intl{padding-top:clamp(90px,11vw,200px)!important}
+.intl-grid::before{content:"";position:absolute;left:0;right:0;top:12px;height:14px;border-radius:8px;background:linear-gradient(#d8d0ca,#6f6662 45%,#2a2426)}
+.ct{position:relative;background:none;border:0;padding:0;text-align:center}
+.ct:hover{transform:none;box-shadow:none}
+.ct .fl{position:relative;width:100%;height:auto;aspect-ratio:3/2;margin:0 0 22px;filter:drop-shadow(0 14px 12px rgba(0,0,0,.5))}
+.ct .fl svg,.ct .fl img{display:block;object-fit:cover;border-radius:0;box-shadow:none;width:100%;height:100%;clip-path:polygon(0 0,100% 0,99% 97%,86% 99%,70% 96.5%,52% 100%,34% 96.5%,16% 99%,1% 97%)}
+.ct .fl::after{content:"";position:absolute;inset:0;background:url(../vestuario/pliegue.webp) 50%/100% 100%;mix-blend-mode:multiply;clip-path:polygon(0 0,100% 0,99% 97%,86% 99%,70% 96.5%,52% 100%,34% 96.5%,16% 99%,1% 97%)}
+.ct h3{font-size:2.1rem}.ct ul{font-weight:600;font-size:1.1rem;color:var(--w)}
+
+main .motm{background:#4d060d url(../vestuario/telon.webp) 50%/cover;padding:clamp(56px,6vw,96px) 0}
+.motm-card{border:0;background:none;box-shadow:none;padding:0;grid-template-columns:minmax(220px,360px) minmax(0,1fr);gap:clamp(32px,7vw,110px)}
+.motm-card,.motm .wrap{overflow:visible}
+.motm-av.cas{container-type:inline-size;--w0:100cqw;position:relative;width:100%;border-radius:8px;overflow:hidden;box-shadow:0 26px 40px rgba(0,0,0,.5)}
+.motm-av.cas::before{content:"";display:block;width:100%;aspect-ratio:480/800;background:var(--cam) 50% 0/100% auto no-repeat}
+.motm-av.cas::after{content:"";position:absolute;z-index:2;left:24%;top:64.5cqw;width:52%;height:16.1cqw;background:var(--som) 50%/100% 100%}
+.motm-crown{top:3.6cqw;right:6cqw;width:17cqw;height:15cqw;border-radius:8px;background:#fff;color:var(--rojo);font-size:8cqw;box-shadow:none}
+.motm-tx .badge{color:#fff;font-size:1.2rem}
+.motm-tx p{font-size:1.2rem;color:#fff}
+main .motm-tx h2{font-size:clamp(3.4rem,8vw,7.4rem);line-height:.9;margin:10px 0 18px}
+
+main .alb{background:#8d0610 url(../vestuario/tela-roja.webp) 0 100%/cover;padding:clamp(40px,5vw,72px) 0 0;overflow:hidden}
+.alb-box{border-radius:0;background:none;padding:0;overflow:visible;flex-wrap:nowrap;gap:32px}
+.alb-box>div:first-child{flex:0 1 440px;padding-bottom:clamp(40px,5vw,72px)}
+.alb-box p{font-size:1.2rem;margin:16px 0 26px}
+.alb-box .btn{background:#fff;color:var(--tinta)}.alb-box .btn:hover{background:var(--hueso)}
+.alb-fan{position:relative;flex:1 1 640px;max-width:760px;height:clamp(400px,37vw,540px);margin:0;padding:0;display:block}
+.alb-fan .sobre,.alb-box:hover .alb-fan .sobre{position:absolute;z-index:2;left:50%;bottom:-26px;width:min(300px,42%);height:auto;aspect-ratio:auto;object-fit:contain;border:0;border-radius:0;margin:0;rotate:none;translate:-50% 0;box-shadow:none}
+.carta{position:absolute;left:50%;bottom:26%;width:clamp(120px,24%,176px);aspect-ratio:5/7;margin-left:calc(clamp(120px,24%,176px)/-2);display:flex;flex-direction:column;border:7px solid #fff;border-radius:8px;overflow:hidden;background:#F4F0E9;color:var(--tinta);transform-origin:50% 190%;transform:rotate(calc(var(--i)*17deg));transition:transform .35s;box-shadow:0 12px 22px rgba(40,0,6,.4)}
+.alb-box:hover .carta{transform:rotate(calc(var(--i)*18.5deg)) translateY(-8px)}
+.carta img,.alb-box:hover .carta img{width:100%;flex:1;min-height:0;aspect-ratio:auto;object-fit:cover;border:0;border-radius:0;margin:0;rotate:none!important;translate:none!important;box-shadow:none;background:#B50F1C}
+.carta b{order:-1;padding:9px 6px;font:800 1.02rem/1 'Archivo',sans-serif;font-stretch:var(--angosta);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+main #opiniones{padding:clamp(64px,7vw,112px) 0;background:linear-gradient(rgba(11,2,5,.86),rgba(11,2,5,.72)),#1a0508 url(../vestuario/tribuna.webp) 50%/cover}
+.op-box,.op-i,.op-card{border:0!important;border-radius:8px}
+.op-box{background:linear-gradient(rgba(247,242,234,.6),rgba(247,242,234,.6)),var(--hueso) url(../vestuario/tela-hueso.webp) 50%/cover;--w:var(--tinta);--w-rgb:25,24,26;--mut:rgba(25,24,26,.78);--redt:#a50c18;--line:#cdc2b2;--inp:#fff;color:var(--tinta)}
+
+#faq .faq-home{grid-template-columns:minmax(0,1fr) minmax(0,2.1fr)!important;gap:clamp(32px,5vw,80px)!important}
+#faq .sh{display:block;margin:0}#faq .sh p{margin:18px 0 0!important}#faq .cta{margin-top:26px}
+#faq .faq-list{display:grid;gap:12px}
+#faq details{border:0!important;border-radius:8px;background:#f8f4ed;max-width:none}
+#faq details[open]{background:#fff}
+#faq .faq-list,#faq details,#faq summary{--w:var(--tinta);color:var(--tinta)}
+#faq summary{font:800 1.4rem/1.15 'Archivo',sans-serif;font-stretch:var(--angosta);text-transform:none;padding:20px 22px;align-items:center}
+#faq summary::after{color:var(--rojo)}
+#faq .body{padding:0 22px 22px;color:var(--tinta);line-height:1.6}
+
+.tab>.wrap:has(>.marca){max-width:none!important;padding:0!important}
+.marca{height:auto;aspect-ratio:3/1;border-radius:0;margin:0;object-fit:cover}
+main .band{background:linear-gradient(90deg,rgba(11,2,5,.86),rgba(11,2,5,.4) 55%,rgba(11,2,5,.1)),#4d060d url(../vestuario/tunel.webp) 50% 60%/cover;padding:clamp(72px,9vw,140px) 0}
+.band .wrap{flex-direction:column;align-items:flex-start;gap:26px}
+.band p{color:#fff;max-width:34em;font-size:1.2rem}
+.band .btn:first-child{background:var(--rojo2)!important}
+.nextsec{background:var(--negro)}
+main .nextsec{padding:18px 0}.nextsec .wrap{padding-top:0}
+.next b{font:800 1.3rem/1 'Archivo',sans-serif;font-stretch:var(--angosta);letter-spacing:0;text-transform:none;color:#fff}.next small{color:rgba(255,255,255,.78);font-size:1rem}
+.next::after{display:none}
+
+/* 7. Subpáginas ------------------------------------------------------------ */
+main .ph{--esc:url(../vestuario/tela-negra.webp);background:linear-gradient(90deg,rgba(11,2,5,.9),rgba(11,2,5,.55) 48%,rgba(11,2,5,.08)),#1a0508 var(--esc) 50%/cover;border:0;padding:clamp(72px,9vw,136px) 0 clamp(48px,6vw,84px)}
+#t-equipo .ph{--esc:url(../vestuario/tribuna.webp)}
+#t-contenido .ph,#t-miembro .ph{--esc:url(../vestuario/telon.webp)}
+#t-patrocinadores .ph{--esc:url(../vestuario/vallas.webp)}
+#t-unirse .ph{--esc:url(../vestuario/tunel.webp)}
+#t-firma .ph{--esc:url(../vestuario/tela-roja.webp)}
+main .ph h1{font-size:clamp(3.2rem,7vw,6.4rem);line-height:.92}
+.ph p{color:#fff;font-size:1.2rem}
+.ph::after,.ph::before,.band::after,.band::before{display:none!important}
+main #t-unirse>section{padding:clamp(64px,7vw,112px) 0}main #t-unirse>.ph{padding:clamp(72px,9vw,136px) 0 clamp(48px,6vw,84px)}main #t-unirse>.nextsec{padding:18px 0}
+.req .btn i{color:#fff;margin:0}
+.crumb{color:#fff;font-weight:700}
+
+/* tarjeta de integrante: casillero arriba, datos abajo */
+.roster{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))!important;gap:20px}
+.mc.cas,.pf-card.cas{container-type:inline-size;--w0:100cqw;position:relative;border:0;border-radius:8px;clip-path:none;padding:0 0 22px;background:var(--hueso);color:var(--tinta);overflow:hidden;--mut:rgba(25,24,26,.78);--redt:#a50c18}
+.mc.cas:hover{transform:none}
+.mc.cas::before,.pf-card.cas::before{content:"";display:block;position:static;width:100%;aspect-ratio:480/800;margin-bottom:16px;opacity:1;background:var(--cam) 50% 0/100% auto no-repeat}
+.mc.cas::after,.pf-card.cas::after{content:"";position:absolute;z-index:2;left:24%;top:64.5cqw;width:52%;height:calc(100cqw*.161);background:var(--som) 50%/100% 100%;pointer-events:none}
+.mc.cas>h3,.pf-card.cas>h2,.motm-av.cas>b{top:72.7cqw;font-size:10cqw}
+.mc.cas>.av,.pf-card.cas>.av,.motm-av.cas>.av{position:absolute;left:50%;top:calc(100cqw*.036);width:27cqw;height:27cqw;margin:0;padding:0;transform:translateX(-50%);border-radius:6px;background:none;animation:none;display:grid;place-items:center;font:800 14cqw 'Archivo',sans-serif;color:#fff}
+.mc.cas>.av img,.pf-card.cas>.av img,.motm-av.cas>.av img{border:3px solid #0c0b0c;border-radius:6px;background:#7a0b16}
+.mc.cas>.tag,.mc.cas>p,.mc.cas>.go,.mc.cas>.mes-b{margin-inline:20px}
+.mc.cas>.tag{margin-block:0 6px;order:1;font-size:1.1rem;color:var(--tinta)}.mc.cas>.tag.hi{color:#a50c18}.mc.cas>.mes-b{margin-block:0 4px}
+.mc.cas>p{order:2;color:var(--tinta);margin-bottom:14px}.mc.cas>.go{order:3}
+.mc.cas.sel{box-shadow:0 0 0 4px var(--rojo2)}
+.eq-side{border:0;border-radius:8px;background:#1c1113;top:100px}
+.eq-side .av{border-radius:8px;padding:0;animation:none;background:none;width:140px;height:140px}.eq-side .av img{border:0;border-radius:8px;background:#B50F1C}
+.eqs-in h3{font-size:2.8rem}.eqs-in p{color:rgba(var(--w-rgb),.86)}
+#t-equipo .grow .box{border:0;padding:0;max-width:min(760px,54vw)}.grow p{font-size:1.15rem;font-weight:500;color:var(--w)}
+.grow .sig{font:800 1.6rem/1.2 'Archivo',sans-serif;font-stretch:var(--angosta);text-transform:none;letter-spacing:0;color:var(--rojo)}
+
+.pf-card.cas{align-items:stretch;padding-bottom:26px}
+.pf-card.cas>.tag,.pf-card.cas>dl,.pf-card.cas>.btn,.pf-card.cas>.mes-b{margin-inline:24px;width:auto}
+.pf-card.cas>.tag{color:var(--tinta);font-size:1.1rem}
+.pf-card dt{font:700 1rem 'Figtree',sans-serif;letter-spacing:0;text-transform:none;color:var(--mut)}.pf-card dd{color:var(--tinta);font-weight:700}
+.pf-card .btn{justify-content:center}
+.pf-story{border:0;background:none;padding:0}.pf-story h2{font-size:clamp(2.4rem,4vw,3.6rem)}
+.pf-story h3{font-size:1.9rem;margin:34px 0 14px}.pf-story p{font-size:1.15rem;color:rgba(var(--w-rgb),.9)}
+
+.vid{border:0;border-radius:8px;overflow:hidden}.vid:hover{box-shadow:none}
+#shortsH{font-size:clamp(2.2rem,4vw,3.4rem)!important}#shortsH i{display:none}
+#t-patrocinadores .sponsors{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.sp,.sp.lmc-fx{border:0;border-radius:8px;background:linear-gradient(rgba(247,242,234,.6),rgba(247,242,234,.6)),var(--hueso) url(../vestuario/tela-hueso.webp) 50%/cover;color:var(--tinta);--mut:rgba(25,24,26,.78);--redt:#a50c18;--w:var(--tinta);--w-rgb:25,24,26}
+.sp:hover{background:#fff;transform:none}
+.sp h3{font-size:2rem}.sp p,.sp small{color:var(--tinta)}
+.sp-logo{border-radius:8px!important;border:0!important;background:#141114!important}
+.code{border:0;border-radius:8px;background:var(--rojo);color:#fff;padding:8px 14px;margin:0}
+.tag-new{animation:none;border-radius:8px;font:700 .95rem 'Figtree',sans-serif;letter-spacing:0;text-transform:none}
+.req{border:0;border-radius:8px;background:linear-gradient(rgba(247,242,234,.6),rgba(247,242,234,.6)),var(--hueso) url(../vestuario/tela-hueso.webp) 50%/cover;color:var(--tinta);--red:#B50F1C}
+.req h3{font-size:2rem}.req li{border:0;color:var(--tinta);padding:9px 0}
+.steps li{border:0;font-size:1.15rem;align-items:center}
+.steps li::before{width:58px;height:58px;border-radius:8px;background:var(--rojo2);font:800 2rem 'Archivo',sans-serif;font-stretch:var(--angosta)}
+#t-unirse .pil{background:#fff}#t-unirse .pil,#t-unirse .pil p{color:var(--tinta)}
+.note{border:0;border-radius:8px;background:rgba(var(--w-rgb),.08);color:var(--w)}
+.sig{max-width:860px!important}
+.field input[type=text],.field textarea,.op-f input:not([type=radio]),.op-f textarea{border:1px solid #6d5659!important;border-radius:8px;min-height:50px}
+.pad{border:1px solid #6d5659;border-radius:8px}
+#t-aviso-legal .ph,#t-privacidad .ph,#t-cookies .ph{padding-bottom:24px}
+#t-aviso-legal .ph h1,#t-privacidad .ph h1,#t-cookies .ph h1{font-size:clamp(2.8rem,5vw,4.6rem)}
+.tab .db{font-size:1.05rem;color:rgba(var(--w-rgb),.9)}.tab .db h3{font-size:1.6rem;color:var(--w);margin-top:34px}
+
+/* 8. Pie y flotantes -------------------------------------------------------- */
+footer{border:0;background:var(--negro) url(../vestuario/tela-negra.webp) 50%/cover;padding:64px 0 40px}
+.fnav{gap:10px 24px}
+.fnav a{border:0;padding:4px 0;font:600 1.05rem 'Figtree',sans-serif;letter-spacing:0;text-transform:none}
+.fnav a:hover{background:none;transform:none;color:#ff8d93}
+.fspon{border:0;padding-top:20px}.fspon h4{font-size:1.2rem;letter-spacing:0;text-transform:none;color:#fff}
+.fspon a{border:0;border-radius:8px;width:104px;height:54px;background:#1c1113}
+.legal,footer .legal{border:0;font-size:1rem}
+.ftxt p{font-size:1rem}
+.herxe a{color:#fff;font-weight:700}
+.top{border-radius:8px;clip-path:none;width:46px;height:46px;opacity:1}
+.mp{border:0!important;border-radius:8px!important}
+#ck{border:0;border-radius:8px;background:#fff;color:var(--tinta)}#ck p{color:var(--tinta);font-size:1rem}
+/* una cosa a la vez: mientras se ve el aviso de cookies no salen ni la música ni el banner */
+body:has(#ck.on) .mp,body:has(#ck.on) .bn-ov,body:has(#ck.on) .top{visibility:hidden}
+#intro{background:linear-gradient(rgba(11,2,5,.78),rgba(11,2,5,.9)),#0b0406 url(../vestuario/tribuna.webp) 50%/cover!important}
+#intro .in-bg{display:none}
+#intro .in-btn{border:0;border-radius:8px;background:var(--rojo2);color:#fff;font:700 1.15rem 'Figtree',sans-serif;padding:17px 30px;backdrop-filter:none;box-shadow:none}
+#tx{border-radius:0}
+dialog{border:0;border-radius:8px;box-shadow:none}
+
+/* 9. Modo claro ------------------------------------------------------------- */
+:root[data-theme=light]{--k:#EDE6DB;--k2:#f8f4ed;--k3:#f8f4ed;--line:#cdc2b2;--w:#19181a;--w-rgb:25,24,26;--mut:rgba(25,24,26,.76);--red:#B50F1C;--redd:#8a1420;--redt:#a50c18;--altbg:#EDE6DB;--inp:#fff;--hov:#fff;--navbg:#0b0406;--navm:#0b0406}
+[data-theme=light] :is(#t-contenido>section:not(.ph):not(.nextsec),#t-patrocinadores>section:not(.ph):not(.nextsec),#t-equipo>section:nth-of-type(2),#t-firma>section:not(.ph):not(.nextsec),#t-miembro>section:not(.ph):not(.nextsec):not(.pf-nav),#t-aviso-legal>section:not(.ph):not(.nextsec),#t-privacidad>section:not(.ph):not(.nextsec),#t-cookies>section:not(.ph):not(.nextsec)){background:linear-gradient(rgba(237,230,219,.35),rgba(237,230,219,.75) 900px),#e4dacb url(../vestuario/muro.webp) 50% 0/402px auto}
+[data-theme=light] :is(#t-aviso-legal,#t-privacidad,#t-cookies,#t-firma)>section:not(.ph):not(.nextsec){background:linear-gradient(rgba(241,235,225,.86),rgba(241,235,225,.86)),#e4dacb url(../vestuario/muro.webp) 50% 0/402px auto}
+[data-theme=light] :is(.sp,.req,.mc.cas,.pf-card.cas){background:#fff}
+[data-theme=light] .eq-side{background:#fff}
+[data-theme=light] .btn.ghost{background:#141114;color:#fff}
+[data-theme=light] :is(.hero,.motm,.band,.ph,#faq,#t-unirse>section:nth-of-type(3)) .btn.ghost{background:#fff;color:var(--tinta)}
+[data-theme=light] main .nextsec{background:var(--negro)}
+
+/* 10. Tablet y celular ------------------------------------------------------ */
+@media(max-width:980px){
+  header nav{background:var(--negro)!important}
+  .hero .motto{font-size:3.4rem}
+  .hero .cancha .wrap>div:first-child{width:52vw}
+  .cancha .estadio{object-position:48% 100%}
+  #faq .faq-home{grid-template-columns:minmax(0,1fr)!important}
+  .vp{display:block}.vp-info{margin-top:16px}
+  .alt .pillars{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .alt .pil{padding:22px}.alt .pil .objeto{width:calc(100% + 44px);margin:-22px -22px 18px}
+  .stat b{font-size:5rem}
+}
+@media(max-width:700px){
+  body{font-size:16px}
+  main section .wrap,.sh,.sh p,.ph p,.about p,.motm-tx,.alb-box,.band .wrap,.op-side,.pf-story,.grow .box,footer .wrap{text-align:center}
+  .sh,.sh p,.ph p,.about p,.motm-tx p,.pf-story p,.alb-box p,.band p{margin-inline:auto}
+  main h1,main h2,section h2{width:auto}
+  main .cta{justify-content:center}
+  .cancha{height:auto;padding-bottom:28px;background:var(--negro)}
+  .cancha .estadio{position:relative;inset:auto;display:block;height:78vw;max-height:330px;object-position:50% 100%}
+  .cancha::after{inset:0 0 auto;height:min(78vw,330px);background:linear-gradient(transparent 80%,var(--negro))}
+  .hero .cancha .wrap{height:auto;flex-direction:column;gap:20px;margin-top:-4px}
+  .hero .cancha .wrap>div:first-child{width:auto;text-align:center}
+  .hero .motto{font-size:clamp(2.5rem,11.4vw,3.2rem);margin:6px 0 12px}
+  .hero .lead{font-size:1.08rem;margin:0 auto 20px}
+  .hero .cta{flex-wrap:nowrap;gap:10px}.hero .cta .btn{flex:1 1 auto;padding:14px 12px;font-size:1rem;white-space:nowrap}
+  .hero .soc{flex-direction:row;flex-wrap:wrap;justify-content:center}.hero .soc a{background:#1c1113}
+  .hm-head{justify-content:center;text-align:center;padding:12px 18px}.hm-head small{flex-basis:100%}.hm-head .hm-all{margin:0}.hm-fl{display:none}
+  .cas{--w0:168px}
+  .hm-list .cas>small{font-size:.92rem}.vacio em{font-size:.95rem;padding:11px 12px}
+  .vp-h{flex-direction:column;align-items:center}.vp-info{flex-direction:column;align-items:center}.vp-bar{justify-content:center;flex-wrap:wrap;gap:10px}
+  .stats .wrap{grid-template-columns:1fr 1fr;gap:34px 16px}.stat{text-align:center}.stat b{font-size:5rem}
+  .org li{flex-direction:column;align-items:center;gap:2px}.org{text-align:center}
+  .pillars,.alt .pillars{grid-template-columns:minmax(0,1fr)}
+  #about,#t-equipo .grow,#t-unirse>section:nth-of-type(2){background:url(../vestuario/banca-cel.webp) 50% 100%/100% auto no-repeat,linear-gradient(rgba(237,230,219,.78),rgba(237,230,219,.78)),url(../vestuario/muro.webp) 50% 0/300px auto;padding-bottom:max(70vw,240px)!important}
+  #t-equipo .grow .box{max-width:none}
+  .intl{background:linear-gradient(rgba(26,2,7,.76),rgba(26,2,7,.7) 60vw,#22040a 110vw),#22040a url(../vestuario/techo.webp) 50% 0/auto 130vw no-repeat}
+  .videos-team{background-size:auto 100%}
+  #faq,#t-unirse>section:nth-of-type(3){background:linear-gradient(rgba(23,16,19,.72),rgba(23,16,19,.72)),#171013 url(../vestuario/pizarra.webp) 50% 0/auto 900px repeat-y}
+  .pil,.req,.sp,.ct{text-align:center}
+  .intl-grid{grid-template-columns:minmax(0,1fr);gap:40px;max-width:320px;margin-inline:auto}
+  .motm-card{grid-template-columns:minmax(0,1fr);justify-items:center;gap:30px}.motm-av{width:min(250px,70vw)}
+  .alb-box{flex-direction:column;gap:0}.alb-box>div:first-child{flex:none;padding-bottom:12px}
+  .alb-fan{flex:none;width:100%;height:92vw;max-height:380px}.carta{width:29%;margin-left:-14.5%;bottom:32%;border-width:5px;transform:rotate(calc(var(--i)*14.5deg))}.alb-fan .sobre,.alb-box:hover .alb-fan .sobre{width:52%}
+  .alb-box:hover .carta{transform:rotate(calc(var(--i)*14.5deg))}.carta b{font-size:.86rem;padding:6px 3px}
+  #faq summary,#faq .body,.tab .db,.field,.chk,.note{text-align:left}
+  .band .wrap{align-items:center}
+  main .band{background:linear-gradient(rgba(11,2,5,.62),rgba(11,2,5,.86)),#4d060d url(../vestuario/tunel.webp) 50%/cover}
+  main .ph{background:linear-gradient(rgba(11,2,5,.5),rgba(11,2,5,.82)),#1a0508 var(--esc) 50%/cover}
+  .roster{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px}
+  .mc.cas>.tag,.mc.cas>p,.mc.cas>.go,.mc.cas>.mes-b{margin-inline:12px;align-self:center;text-align:center}
+  .mc.cas>p{font-size:.98rem}.eq-side{display:none}
+  .pf-card.cas{position:relative;top:0;width:100%;max-width:330px;margin-inline:auto;text-align:center}
+  .pf-card.cas>.tag{align-self:center}
+  .pub{text-align:left}
+  .steps li{flex-direction:column;text-align:center;gap:12px}.req li{justify-content:center}
+  .sp{align-items:center}.sp-head{flex-direction:column}.sp-foot{justify-content:center}
+  footer .wrap{justify-items:center}.fnav,.fspon,.fspon ul,footer .legal,footer .soc{justify-content:center}.fbrand img{margin-inline:auto}
+  .pf-nav .wrap{grid-template-columns:1fr 1fr;gap:12px}.pf-nav .next{flex-wrap:wrap;justify-content:center;gap:4px 8px}.pf-nav .next small{flex-basis:100%;text-align:center}
+}

@@ -1,0 +1,41 @@
+/* Team LMC · Álbum de creadores con el estilo del vestuario. Se carga de último en /cartas/. */
+:root{--red:#C01220;--dark:#8a1420;--redd:#8a1420;--redt:#ff8d93;--line:#38262a;--mut:rgba(255,255,255,.8);--k2:#150b0d;--k3:#1c1113}
+body{background:#0b0406 url(../vestuario/tela-negra.webp) 50% 0/cover fixed;font:400 1.05rem/1.55 'Figtree',system-ui,sans-serif}
+.wrap{max-width:1440px;padding:0 clamp(18px,3.4vw,56px)}
+h1,h2,h3,.fi-n,.mas summary{font-family:'Archivo',sans-serif!important;font-weight:800;font-stretch:78%;letter-spacing:-.015em;line-height:1.05}
+button,.btn{font:700 1rem/1.2 'Figtree',sans-serif;border:0;border-radius:8px;background:#38262a;padding:13px 20px}
+header{border:0}header img{height:48px}
+.main{background:var(--red);padding:16px 34px;font-size:1.15rem}.main:hover{background:#d91c2a}
+.hero-c{position:relative;border:0;border-radius:8px;min-height:310px;padding:clamp(28px,4vw,60px);background:#8d0610 url(../vestuario/tela-roja.webp) 50%/cover;overflow:hidden}
+.hero-c h1{font-size:clamp(3rem,6.4vw,6rem);line-height:.92;max-width:7em}
+.hero-c p{color:#fff;font-size:1.2rem;max-width:26em;margin:16px 0 0}
+.hero-c::after{content:"";position:absolute;right:clamp(90px,13vw,200px);bottom:-46px;width:250px;aspect-ratio:720/760;background:url(../vestuario/sobre.webp) 50% 100%/contain no-repeat}
+.abanico{position:absolute;right:clamp(90px,13vw,200px);bottom:66px;width:250px;height:190px;padding:0}
+.abanico img{position:absolute;left:50%;bottom:0;width:122px;margin:0 0 0 -61px;border:6px solid #fff;border-radius:8px;background:#B50F1C;transform-origin:50% 190%;box-shadow:0 12px 22px rgba(40,0,6,.4)}
+.abanico img:nth-child(n){translate:none;rotate:calc((var(--n) - 3)*17deg)}
+.abanico img:nth-child(1){--n:1}.abanico img:nth-child(2){--n:2}.abanico img:nth-child(3){--n:3}.abanico img:nth-child(4){--n:4}.abanico img:nth-child(5){--n:5}
+.panel{border:0;border-radius:8px;background:#1c1113;padding:24px}
+.lado.panel,.podio.panel{background:#EDE6DB;color:#19181a;--mut:rgba(25,24,26,.78);--line:#cdc2b2}
+.panel h2{font-size:1.9rem;background:none}.panel h3{font-size:1.35rem}
+.panel h2::after{display:none}
+.lado .odds span{border:0;border-radius:8px;background:#fff;padding:10px 14px;font-weight:600;font-size:1rem}
+.bar{height:14px;border-radius:8px;background:#d3c8b8;overflow:hidden}
+.podio th,.podio td{font-size:.95rem;border-color:#cdc2b2}.podio th{font-weight:700}
+.podio tr:first-child td{color:#a50c18;font-weight:700}
+.tabs{border:0;border-radius:8px;background:#0b0406}.tabs button{border-radius:8px;padding:13px clamp(14px,3vw,28px)}
+.acc button{border-radius:8px}
+.pack{width:230px;height:322px;background:linear-gradient(105deg,rgba(255,255,255,.32),transparent 18% 38%,rgba(255,255,255,.2) 47%,transparent 58% 82%,rgba(0,0,0,.3)),#8d0610 url(../vestuario/tela-roja.webp) 30% 60%/520px}
+#stage .back{background:#8d0610 url(../vestuario/tela-roja.webp) 60%/420px}
+.mas{max-width:none;border:0;border-radius:8px;background:#1c1113}.mas summary{font-size:1.5rem;padding:20px 24px}.mas[open] summary{border:0}
+#info article{border:0;border-radius:8px;background:#EDE6DB;color:#19181a;--mut:rgba(25,24,26,.86)}#info article h2{font-size:1.7rem;color:#19181a}#info article p,#info article li{font-size:1rem}#info article a{color:#a50c18}
+footer{border:0;font-size:1rem}.pie nav{gap:8px 24px}.pie nav a{border:0;border-radius:0;padding:4px 0;font-weight:600}.pie p{border:0}
+dialog,.fbd,dialog.ficha{border-radius:8px}
+@media(max-width:999px){.hero-c h1{font-size:clamp(2.8rem,8vw,4.6rem)}}
+@media(max-width:760px){
+  header{flex-wrap:wrap;justify-content:center;gap:14px}
+  body>.wrap>p:first-of-type{text-align:center}
+  .hero-c{flex-direction:column;text-align:center;padding-bottom:300px}.hero-c h1,.hero-c p{margin-inline:auto}
+  .hero-c::after{right:auto;left:50%;translate:-50% 0;width:200px;bottom:-34px}
+  .abanico{display:block;right:auto;left:50%;translate:-50% 0;bottom:58px}.abanico img{width:104px;margin-left:-52px}
+  .pie{justify-content:center;text-align:center}.pie nav{justify-content:center}
+}
