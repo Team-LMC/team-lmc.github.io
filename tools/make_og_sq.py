@@ -1,4 +1,4 @@
-"""Miniaturas de vista previa (Team LMC) (Discord/WhatsApp/X): cuadradas, pequeñas y minimalistas.
+"""Miniaturas de vista previa (Discord/WhatsApp/X): cuadradas, pequeñas y minimalistas.
 Una por sección en assets/og/sq/<slug>.png (512x512). Úsalas con twitter:card="summary".
 Uso:  python3 tools/make_og_sq.py
 """
@@ -6,14 +6,14 @@ import pathlib
 from PIL import Image, ImageDraw, ImageFont
 root = pathlib.Path(__file__).resolve().parent.parent
 S = 512
-RED = (224, 30, 43)
+RED = (214, 40, 52)
 NAMES = {  # slug: texto bajo el logo (None = solo logo)
-    'inicio': None, 'equipo': 'EQUIPO', 'unirse': 'ÚNETE', 'firma': 'FIRMA', 'patrocinadores': 'PATROCINADORES',
-    'contenido': 'CONTENIDO', 'opiniones': 'OPINIONES', 'faq': 'PREGUNTAS', 'aviso-legal': 'AVISO LEGAL',
-    'privacidad': 'PRIVACIDAD', 'cookies': 'COOKIES',
+    'inicio': None, 'servicios': 'SERVICIOS', 'proyectos': 'PROYECTOS', 'launcher': 'LAUNCHER',
+    'estudio': 'EQUIPO', 'partners': 'PARTNERS', 'contacto': 'CONTACTO', 'inscripcion': 'INSCRIPCIÓN',
+    'aviso-legal': 'AVISO LEGAL', 'privacidad': 'PRIVACIDAD', 'cookies': 'COOKIES',
 }
-LOGO = root / 'assets' / 'TeamLMC_logo_transparente_blanco.png'
-BG = (10, 10, 10)
+LOGO = root / 'assets' / 'LMCStudios_gato_solo_original_negro.png'
+BG = Image.open(LOGO).convert('RGBA').getpixel((4, 4))[:3]
 
 def font(size):
     f = ImageFont.truetype(str(root / 'tools' / 'BricolageGrotesque.ttf'), size)

@@ -1,2 +1,2 @@
-# TeamLMC
-TEAM LMC WEBPAGE
+# LMC STUDIOS
+Pagina oficial de LMC Studios

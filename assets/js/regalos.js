@@ -2,9 +2,9 @@
    Edita los textos en GIFTS. Cada regalo se abre una vez; al encontrar todos sale un mensaje final. */
 (function(){
 if(window.__regalos)return;window.__regalos=1;
-var SITE='team';
-var GIFTS=[{"id": "g1", "at": "footer", "text": "🎁 Cada integrante tiene su perfil en <b>Equipo</b>. Entra y conoce a quien aún no sigues."}, {"id": "g2", "at": "#faq .sh h2", "inline": true, "text": "🎄 ¿Quieres un lugar en el equipo? La solicitud está en <b>Unirse</b>."}, {"id": "g3", "at": ".band", "text": "✨ Atento al Discord de Team LMC: ahí se avisan los próximos eventos."}];
-var FINAL="🎁 <b>Encontraste todos los regalos.</b> Gracias por pasar por Team LMC.";
+var SITE='lmc';
+var GIFTS=[{"id": "g1", "at": "footer", "text": "🍳 <b>Es tiempo de cocinar.</b> Algo se está cocinando en el estudio: un nuevo evento aún sin anunciar. Mantente atento a nuestras redes."}, {"id": "g2", "at": "#faq .sec-head h2", "inline": true, "text": "🎁 <b>Segunda pista:</b> el próximo evento tiene que ver con lo que hay en la mesa."}, {"id": "g3", "at": ".topbar", "text": "🎄 <b>Tercera pista:</b> nuestro Discord es el mejor lugar para enterarte de todo lo que viene."}];
+var FINAL="🎁 <b>Encontraste todos los regalos.</b> Gracias por mirar con lupa: pronto habrá más novedades.";
 var KEY='regalos-'+SITE,found={};
 try{found=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
 var ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="9" width="18" height="12" rx="1.5"/><path d="M2.5 9h19v-2.5a1 1 0 0 0-1-1h-17a1 1 0 0 0-1 1z"/><path d="M12 5.5V21"/><path d="M12 5.5C12 3.8 10.7 2.5 9.2 2.5S7 3.6 7.6 4.6 9.6 5.5 12 5.5zm0 0c0-1.7 1.3-3 2.8-3s2.2 1.1 1.6 2.1-2 .9-4.4.9z"/></svg>';

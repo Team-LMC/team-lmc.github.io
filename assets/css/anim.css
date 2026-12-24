@@ -10,11 +10,3 @@ main h2,section h2{background:linear-gradient(#e3283d,#e3283d) 0 100%/0 2px no-r
 h2.lmc-on{background-size:64px 2px}
 @media(hover:hover){.lmc-fx:hover{translate:0 -5px}.lmc-fx:hover>.lmc-glow{opacity:1}.lmc-fx{transition:translate .3s,border-color .3s}.btn:hover{translate:0 -2px;box-shadow:0 8px 22px -10px #e3283d}}
 @media(prefers-reduced-motion:reduce){.lmc-bar{display:none}.lmc-fx,.btn{transition:none}}
-
-.alb-box{display:flex;flex-wrap:wrap;gap:32px;align-items:center;justify-content:space-between;padding:clamp(24px,5vw,56px);border-radius:20px;background:linear-gradient(120deg,#000 35%,#3a0610);color:#fff;overflow:hidden}
-.alb-box h2,.alb-box p{color:#fff}.alb-box p{margin:10px 0 22px;max-width:44ch}.alb-box .btn{background:#e01e2b;border-color:#e01e2b;color:#fff}
-.alb-fan{display:flex;margin:auto;padding:14px 20px}
-.alb-fan img{width:clamp(90px,11vw,150px);aspect-ratio:5/7;object-fit:cover;border:3px solid #e01e2b;border-radius:12px;margin-left:-28px;rotate:-10deg;transition:rotate .35s,translate .35s;box-shadow:0 14px 30px #000a}
-.alb-fan img:nth-child(2){rotate:0deg;translate:0 -12px;z-index:1}.alb-fan img:nth-child(3){rotate:10deg}
-.alb-box:hover img:first-child{rotate:-16deg;translate:-12px}.alb-box:hover img:last-child{rotate:16deg;translate:12px}
-.marca{display:block;width:100%;height:clamp(140px,22vw,300px);object-fit:cover;border-radius:20px;margin:32px 0}

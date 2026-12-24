@@ -1,4 +1,4 @@
-import json, re, pathlib
+import pathlib
 import pathlib
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 W, H = 1200, 630
@@ -33,50 +33,44 @@ def fit(d, text, maxw, start, minsize, tracking, weight=800, here=None):
         s -= 4
 
 root = pathlib.Path(__file__).resolve().parent.parent
-SITE = 'team-lmc.github.io'
-src = (root / 'index.html').read_text(encoding='utf-8') + (root / 'assets' / 'js' / 'app.js').read_text(encoding='utf-8')
-DD = json.JSONDecoder().raw_decode(src[src.index('const DD=') + 9:])[0]
-GREY = (176, 168, 170)
+SITE = 'lmcstudios.art'
+TAGLINE = 'EVENTOS Y EXPERIENCIAS DE MINECRAFT'
+NAMES = {
+    'inicio': None,
+    'servicios': 'SERVICIOS', 'proyectos': 'PROYECTOS', 'launcher': 'LAUNCHER', 'estudio': 'EQUIPO',
+    'partners': 'PARTNERS', 'contacto': 'CONTACTO', 'aviso-legal': 'AVISO LEGAL',
+    'privacidad': 'PRIVACIDAD', 'cookies': 'COOKIES',
+}
+GREY = (139, 144, 150)
 
-def base(w, h):
-    im = Image.new('RGBA', (w, h), (0, 0, 0, 255))
-    g = Image.new('L', (w, h), 0); ImageDraw.Draw(g).ellipse((int(w*.55), -int(h*.4), int(w*1.4), int(h*1.3)), fill=70)
-    red = Image.new('RGBA', (w, h), (142, 16, 25, 255)); red.putalpha(g.filter(ImageFilter.GaussianBlur(min(w, h)//5)))
-    return Image.alpha_composite(im, red)
-def logo(name, maxw, maxh):
-    lg = Image.open(pathlib.Path(__file__).resolve().parent / name).convert('RGBA'); lg = lg.crop(lg.getbbox())
-    lg.thumbnail((maxw, maxh), Image.LANCZOS); return lg
-bg = base(W, H)
-lg = logo('isotipo.png', 330, 330)
-LX, LY = 90, (H - lg.height) // 2
-bg.alpha_composite(lg, (LX, LY))
-DIV = LX + 330 + 60
-CX = DIV + (W - DIV) // 2
+src = Image.open(root / 'assets' / 'avatars' / 'banerlmcst.png').convert('RGB')
+sx = src.width / 1456
+logo = src.crop((round(135 * sx), round(340 * sx), round(1330 * sx), round(540 * sx)))
+ImageDraw.Draw(logo).rectangle((round(850 * sx) - round(135 * sx), 0, round(985 * sx) - round(135 * sx), round(357 * sx) - round(340 * sx)), fill=(0, 0, 0))
+
+def logo_w(w):
+    return logo.resize((w, round(logo.height * w / logo.width)), Image.LANCZOS)
 
 out = root / 'assets' / 'og'
 out.mkdir(parents=True, exist_ok=True)
-for slug, d0 in DD.items():
-    name = d0.get('n') or slug.replace('-', ' ').upper()
-    im = bg.copy(); dr = ImageDraw.Draw(im)
-    f, s = fit(dr, name, W - DIV - 90, 100, 46, 5)
-    addr = SITE if slug == 'inicio' else f'{SITE}/{slug}/'
-    fa = font(26, 500)
-    while tw(dr, addr, fa, 1) > W - DIV - 70: fa = font(fa.size - 2, 500)
-    items = [('rule', 3), ('gap', 34), ('txt', s), ('gap', 30), ('addr', 28)]
+for slug, name in NAMES.items():
+    im = Image.new('RGB', (W, H), (0, 0, 0)); d = ImageDraw.Draw(im)
+    addr = SITE if slug == 'inicio' else f'{SITE}/{slug}'
+    lg = logo_w(1000 if slug == 'inicio' else 560)
+    if slug == 'inicio':
+        f, s = font(34, 500), 34
+        items = [('img', lg.height), ('gap', 50), ('rule', 3), ('gap', 40), ('txt', 34), ('gap', 34), ('addr', 30)]
+    else:
+        f, s = fit(d, name, 900, 120, 56, 6)
+        items = [('img', lg.height), ('gap', 44), ('rule', 3), ('gap', 38), ('txt', s), ('gap', 34), ('addr', 30)]
     total = sum(h for _, h in items); y = (H - total) // 2
     for kind, h in items:
-        if kind == 'rule': dr.rectangle((CX - 28, y, CX + 28, y + 2), fill=(224, 30, 43))
-        elif kind == 'txt': spaced(dr, CX, y + h // 2, name, f, (255, 255, 255), 5)
-        elif kind == 'addr': spaced(dr, CX, y + h // 2, addr, fa, GREY, 1)
+        if kind == 'img': im.paste(lg, ((W - lg.width) // 2, y))
+        elif kind == 'rule': d.rectangle((W // 2 - 28, y, W // 2 + 28, y + 2), fill=RED)
+        elif kind == 'txt':
+            if slug == 'inicio': spaced(d, W // 2, y + h // 2, TAGLINE, font(32, 600), (230, 232, 235), 7)
+            else: spaced(d, W // 2, y + h // 2, name, f, (244, 245, 247), 6)
+        elif kind == 'addr': spaced(d, W // 2, y + h // 2, addr, font(28, 500), GREY, 1)
         y += h
-    dr.rectangle((DIV, 150, DIV + 1, H - 150), fill=(224, 30, 43))
-    im.convert('RGB').save(out / f'{slug}.png', optimize=True)
-    print('og:', slug, '->', name)
-soc = root / 'assets' / 'redes'; soc.mkdir(parents=True, exist_ok=True)
-for fn, (w, h, sw) in {'banner-x.png': (1500, 500, 900), 'banner-youtube.png': (2560, 1440, 1100),
-                       'banner-discord.png': (960, 540, 640), 'banner-twitch.png': (1200, 480, 760)}.items():
-    b = base(w, h); l = logo('horizontal.png', sw, h * 0.42)
-    b.alpha_composite(l, ((w - l.width) // 2, (h - l.height) // 2)); b.convert('RGB').save(soc / fn, optimize=True); print('red:', fn)
-for fn, src in {'avatar.png': 'isotipo.png'}.items():
-    a = base(800, 800); l = logo(src, 540, 540); a.alpha_composite(l, ((800 - l.width) // 2, (800 - l.height) // 2)); a.convert('RGB').save(soc / fn)
-import shutil; (root / 'assets' / 'avatars').mkdir(exist_ok=True); shutil.copy(soc / 'banner-x.png', root / 'assets' / 'avatars' / 'banernew.png')
+    im.save(out / f'{slug}.png', optimize=True)
+    print('og:', slug)
