@@ -56,7 +56,7 @@ h2{font-size:2rem}
 @keyframes shine{from{background-position:100% 0}to{background-position:-50% 0}}
 .back{background:var(--dark);display:grid;place-items:center;cursor:pointer}
 .back img{width:70%}
-.back{border:6px solid #fff}.face{position:relative}.face .clan{position:absolute;top:6px;right:6px;width:28%;height:auto;aspect-ratio:1;border-radius:50%}.vip{outline:4px double #5cffb0;outline-offset:-6px}
+.face{position:relative}.face .clan{position:absolute;top:6px;right:6px;width:28%;height:auto;aspect-ratio:1;border-radius:50%}.vip{outline:4px double #5cffb0;outline-offset:-6px}
 .flip{animation:flip .4s}
 @keyframes flip{from{transform:rotateY(90deg)}}
 .odds{margin-top:22px;font-size:.85rem;color:var(--mut);display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
@@ -128,16 +128,13 @@ dialog input{width:100%;padding:10px 12px;margin-bottom:12px;background:#12040a;
 @keyframes giro{to{rotate:360deg}}@keyframes boom{from{scale:0}}
 .reverso{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;text-align:center;background:#1c0710;clip-path:inherit}
 .reverso img{width:60%}.reverso h3{font-size:1.5rem}
+.back{background:var(--red);border:0}.back::before{content:"";position:absolute;inset:4px;clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);background:repeating-conic-gradient(from 0deg,#2a0710 0 10deg,#12040a 10deg 20deg)}
+.back::after{content:"";position:absolute;width:74%;aspect-ratio:1;border-radius:50%;background:#000;border:3px solid var(--red);box-shadow:0 0 28px #e01e2b99}.back img{position:relative;z-index:1;width:56%}
 </style>
 <link rel="stylesheet" href="../assets/css/anim.css?v=30">
 <link rel="stylesheet" href="../assets/css/coleccion.css?v=6">
 <link rel="stylesheet" href="../assets/css/perfil.css?v=30">
-<style id="estampas">
-.card{clip-path:none;border-radius:10px;padding:7px;background:#f4f1e8;box-shadow:0 3px 0 var(--c),0 8px 16px #0008}.face{border-radius:5px;border:3px solid var(--c)}
-.face::after{display:none!important}.vip{outline:none}.vip .face{border-style:dashed;background:#10261c}.vip .face::before{content:"INVITADO";position:absolute;left:6px;top:6px;z-index:2;padding:2px 6px;background:#f4f1e8;color:#111;font:700 10px system-ui;transform:rotate(-6deg)}
-.back{background:var(--dark);border:7px solid #f4f1e8}.girando{animation:girar .18s forwards}@keyframes girar{to{transform:rotateY(90deg)}}
-.pack{clip-path:none;border-radius:6px;background:repeating-linear-gradient(135deg,#b3132b 0 26px,#8e0e22 26px 52px);border-block:8px dotted #f4f1e8}
-</style></head>
+</head>
 <body>
 <div class="wrap">
 <header><a href="../"><img src="../assets/cartas-logo.webp" alt="Team LMC Creator Team"></a><div style="display:flex;gap:10px;align-items:center"><button id="snd">Sonido: sí</button><div class="nav-end"></div></div></header>
@@ -230,7 +227,7 @@ try{if(uid)await db.fs.setDoc(db.fs.doc(db.db,"lmc_album",uid),{uid,c:next,day:d
 own=next;day=d;used=n;if(uid)publish().catch(fail);
 if(!$("stage").querySelector(".pack"))pack();$("stage").firstChild.classList.add("tear");beep(180);
 setTimeout(()=>{let hidden=3;$("stage").innerHTML="";cards.forEach(([m,r],i)=>{const b=document.createElement("button");b.className="card back";b.setAttribute("aria-label","Voltear carta");b.innerHTML=`<img src="${LOGO}" alt="">`;
-b.onclick=()=>{if(b.dataset.v)return;b.dataset.v=1;b.classList.add("girando");setTimeout(()=>{b.className=`card flip r${r}`;b.setAttribute("aria-label",`${m[1]}, ${R[r]}`);b.innerHTML=face(m,r,`<b>${R[r]}${fresh[i]?" · Nueva":""}</b>`);beep();setTimeout(()=>b.onclick=()=>show(m,r),350);if(!--hidden){busy=false;draw();status()}},180)};$("stage").append(b);if(!matchMedia("(prefers-reduced-motion:reduce)").matches)b.animate([{transform:`translateY(-90px) rotate(${(i-1)*20}deg) scale(1.6)`,opacity:0},{transform:"scale(.9)",opacity:1,offset:.7},{transform:"scale(1.05)",offset:.85},{transform:"none"}],{duration:600,delay:i*300,fill:"backwards",easing:"ease-in"})})},500)}
+b.onclick=()=>{b.className=`card flip r${r}`;b.setAttribute("aria-label",`${m[1]}, ${R[r]}`);b.innerHTML=face(m,r,`<b>${R[r]}${fresh[i]?" · Nueva":""}</b>`);beep();setTimeout(()=>b.onclick=()=>show(m,r),350);if(!--hidden){busy=false;draw();status()}};$("stage").append(b);if(!matchMedia("(prefers-reduced-motion:reduce)").matches)b.animate([{transform:`translateY(-90px) rotate(${(i-1)*20}deg) scale(1.6)`,opacity:0},{transform:"scale(.9)",opacity:1,offset:.7},{transform:"scale(1.05)",offset:.85},{transform:"none"}],{duration:600,delay:i*300,fill:"backwards",easing:"ease-in"})})},500)}
 function draw(){let n=0;$("album").innerHTML="";const all=M.concat(G);all.forEach(m=>{const o=own[m[0]]||{},have=Object.keys(o).map(Number),best=have.length?Math.max(...have):-1,total=Object.values(o).reduce((a,b)=>a+b,0);if(M.includes(m))n+=have.length;
 const d=document.createElement("div");d.innerHTML=`<button class="card ${best<0?"empty":"r"+best}">${best<0&&G.includes(m)?'<div class="face secret"><span>?</span></div>':face(m,best,best<0?"<b>Sin descubrir</b>":`<b>${R[best]} · ×${total}</b>`)}</button><div class="dots">${R.map((x,i)=>`<span class="${o[i]?"on":""}" title="${x}" style="--c:${COL[i]}"></span>`).join("")}</div>`;
 d.firstChild.onclick=()=>show(m,best);$("album").append(d)});
