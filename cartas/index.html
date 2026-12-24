@@ -132,7 +132,7 @@ dialog input{width:100%;padding:10px 12px;margin-bottom:12px;background:#12040a;
 .back::after{content:"";position:absolute;width:74%;aspect-ratio:1;border-radius:50%;background:#000;border:3px solid var(--red);box-shadow:0 0 28px #e01e2b99}.back img{position:relative;z-index:1;width:56%}
 </style>
 <link rel="stylesheet" href="../assets/css/anim.css?v=30">
-<link rel="stylesheet" href="../assets/css/coleccion.css?v=10">
+<link rel="stylesheet" href="../assets/css/coleccion.css?v=11">
 <style>.onda{display:none}#stage{position:relative}.pack.tear{animation:none}</style>
 <link rel="stylesheet" href="../assets/css/perfil.css?v=31">
 <link rel="stylesheet" href="../assets/css/brillo.css?v=9">
@@ -211,7 +211,7 @@ const say=t=>$("msg").textContent=t,why=e=>e&&e.code==="permission-denied"?"Falt
 const fail=e=>$("tmsg").textContent="No se pudo cargar la tabla. "+why(e);
 const POP=new Audio("../assets/pop.mp3");POP.preload="auto";
 function beep(){if(!sound)return;const a=POP.cloneNode();a.volume=.25;a.play().catch(()=>{})}
-const face=(m,r,extra)=>`<div class="face${G.some(g=>g[0]===m[0])?" vip":""}">${m[7]==="P.A.C.T.O a Muerte"?'<img class="clan" src="../assets/avatars/guests/pacto.png" alt="P.A.C.T.O a Muerte">':M.includes(m)?'<img class="clan" src="../assets/teams/lmc.png" alt="Team LMC">':""}<img src="../assets/avatars/${m[3]}.png" alt=""><div class="info">${m[7]?`<small>${m[7]}</small>`:""}<h3>${m[1]}</h3><p>${m[2]}</p>${extra??`<b>${R[r]}</b>`}</div></div>`;
+const face=(m,r,extra)=>`<div class="face${G.some(g=>g[0]===m[0])?" vip":""}">${m[7]==="P.A.C.T.O a Muerte"?'<img class="clan" src="../assets/avatars/guests/pacto.png" alt="P.A.C.T.O a Muerte">':M.includes(m)?'<img class="clan" src="../assets/teams/lmc-logo.png" alt="Team LMC">':""}<img src="../assets/avatars/${m[3]}.png" alt=""><div class="info">${m[7]?`<small>${m[7]}</small>`:""}<h3>${m[1]}</h3><p>${m[2]}</p>${extra??`<b>${R[r]}</b>`}</div></div>`;
 function roll(min){let n=Math.random()*100,r=0;while(r<6&&n>=W[r])n-=W[r++];const l=G.length&&Math.random()<GUEST?G:M;const p=l===G?l.concat(Array(3).fill(G.find(x=>x[0]==="bandejita"))):l;return[p[Math.random()*p.length|0],Math.max(r,min)]}
 function status(){const n=uid||off?left():lim();$("prof").hidden=!uid;$("guest").hidden=!!uid;$("guest").style.display=uid?"none":"";$("open").disabled=busy||n<=0;$("open").textContent=n>0?"Abrir sobre":"Vuelve mañana";$("left").textContent=uid||off?n===Infinity?"Sobres ilimitados (administrador)":`${off&&!uid?off+" (sin cuenta) · ":""}Te quedan ${n} de ${lim()} sobres hoy`:"De 4 a 7 sobres gratis cada día"}
 function pack(){$("stage").innerHTML=`<div class="pack tirar lmc-sobre"><button type="button" class="tira" aria-label="Arrastra hacia la derecha para abrir el sobre"><span class="resto">ARRASTRA ➜</span><span class="quitado"></span></button>${lmcArte()}<span class="sb-pill">3 estampas</span><small class="sb-guia">Arrastra la tira de arriba</small></div>`;

@@ -80,3 +80,5 @@ button:active:not(:disabled){scale:.95}
 .rv-team{display:grid;justify-items:center;gap:6px;width:100%;color:#fff;text-decoration:none;cursor:pointer;transition:scale .2s}.rv-team:hover{scale:1.06}.reverso img[src$="pacto.png"]{aspect-ratio:1;object-fit:cover;border-radius:50%}
 /* Logo del team: pequeño y en la esquina para no tapar la cara */
 .card .face .clan{width:20%;top:8%;right:4%}
+/* logo LMC sin fondo y más grande */
+.card .face .clan[src*="lmc-logo"]{width:30%;height:auto;aspect-ratio:auto;top:7%;right:3%;padding:0;background:none;border-radius:0;object-fit:contain;filter:drop-shadow(1px 0 0 #fff) drop-shadow(-1px 0 0 #fff) drop-shadow(0 1px 0 #fff) drop-shadow(0 -1px 0 #fff) drop-shadow(0 3px 4px #0008)}
