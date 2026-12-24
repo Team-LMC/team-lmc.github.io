@@ -1,17 +1,133 @@
-<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Minijuegos | Team LMC</title>
-<style>*{box-sizing:border-box}body{margin:0 auto;max-width:460px;padding:20px 16px 40px;background:radial-gradient(600px 320px at 50% -60px,#8e101966,transparent),#08030a;color:#fff;font:16px/1.5 system-ui,sans-serif;text-align:center}
-a{color:#ff8a9a;display:block;text-align:left}h1{margin:12px 0 4px;font-size:2.2rem}h2{margin:0 0 14px;font-size:1.3rem}
-section{margin-top:18px;padding:20px 16px;background:#1c0b12;border:1px solid #ffffff1a;border-top:4px solid #e01e2b;border-radius:14px}
-button{font:inherit;font-weight:700;min-height:46px;padding:11px 18px;margin:4px;border:0;border-radius:10px;background:#c4162f;color:#fff;cursor:pointer}button:hover{filter:brightness(1.15)}button:disabled{opacity:.4;cursor:default}button:focus-visible{outline:2px solid #fff;outline-offset:2px}
-canvas{display:block;margin:0 auto 14px;width:100%;max-width:300px;background:#000;border:2px solid #ffffff26;border-radius:8px;touch-action:none}
-.pad{display:grid;grid-template-columns:repeat(3,58px);justify-content:center;gap:6px;margin-bottom:12px}.pad button{margin:0;padding:0;height:52px;background:#35141f}.pad button:first-child{grid-column:2}.pad button:nth-child(2){grid-column:1}
-#q button{display:block;width:100%;margin:8px 0;background:#35141f;text-align:left}#shop{display:grid;gap:4px}#info{font-weight:700;color:#ffc233}
-#msg{position:sticky;bottom:12px;padding:10px;border-radius:10px;background:#000e}#msg:empty{display:none}[hidden]{display:none!important}</style>
-<a href="../cartas/">← Cartas</a><h1>Minijuegos</h1><p id="info">Inicia sesión para jugar.</p><button id="login">Entrar</button>
-<section><h2>Snake</h2><canvas id="c" width="300" height="300"></canvas><div class="pad"><button data-d="0,-1">▲</button><button data-d="-1,0">◀</button><button data-d="0,1">▼</button><button data-d="1,0">▶</button></div><button id="snake">Jugar Snake</button>
-</section><section><h2>Cultura general</h2><div id="q"></div><button id="trivia">Jugar trivia</button>
-</section><section><h2>Canjear puntos</h2><div id="shop"></div></section><p id="msg" role="status"></p>
-<script src="../assets/js/lmc-auth-kit.js?v=1"></script><script src="../assets/js/config.js?v=2"></script><script src="../assets/js/lmcfb.js?v=31"></script>
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Minijuegos | Team LMC</title>
+<link rel="icon" href="../assets/favicon-32.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700&display=swap">
+<style>
+:root{--red:#e01e2b;--dark:#8e1019;--line:#2b0a10;--mut:#ffffffa8;--redd:#8e1019;--redt:#ff4a56;--k3:#12040a;--k2:#080103;--w:#fff}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:radial-gradient(900px 500px at 50% -80px,#8e101955,transparent 70%),#000;color:#fff;font:1rem/1.6 Nunito,system-ui,sans-serif;min-height:100vh}
+h1,h2,h3,button,.btn{font-family:'Baloo 2',sans-serif;line-height:1.15}
+.wrap{max-width:1040px;margin:auto;padding:0 20px}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}
+header img{height:40px}
+button,.btn{cursor:pointer;border:1px solid var(--line);background:#12040a;color:#fff;padding:10px 20px;font-size:1rem;font-weight:600;text-decoration:none;display:inline-block}
+button:focus-visible,a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+button:disabled{opacity:.4;cursor:default}
+.main{background:var(--red);border-color:var(--red);padding:14px 34px;font-size:1.15rem}
+section{padding:56px 0;text-align:center}
+h1{font-size:clamp(2.2rem,7vw,3.8rem)}
+h2{font-size:2rem}
+.sub{color:var(--mut);max-width:480px;margin:10px auto 32px}
+#stage{min-height:340px;display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:18px;margin-bottom:26px}
+.pack{width:210px;height:300px;padding:0;border:0;background:linear-gradient(150deg,var(--red),var(--dark) 45%,#12040a);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px;clip-path:polygon(0 4%,8% 0,16% 4%,24% 0,32% 4%,40% 0,48% 4%,56% 0,64% 4%,72% 0,80% 4%,88% 0,100% 4%,100% 100%,0 100%);transition:transform .2s}
+.pack:hover{transform:rotate(-2deg) scale(1.03)}
+.pack img{width:120px}
+.pack.tear{animation:tear .5s forwards}
+@keyframes tear{40%{transform:rotate(4deg) scale(1.08)}100%{transform:scale(1.3);opacity:0}}
+.card{--c:#8a8a8a;width:200px;aspect-ratio:5/7;position:relative;padding:3px;border:0;background:var(--c);clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px)}
+.face{position:relative;height:100%;background:linear-gradient(#1c0710,#000);display:flex;flex-direction:column;overflow:hidden;clip-path:inherit;text-align:left}
+.face img{width:100%;flex:1;min-height:0;object-fit:cover}
+.info{padding:8px 12px 10px;border-top:3px solid var(--c)}
+.info h3{font-size:1.2rem}
+.info p{font-size:.75rem;color:var(--mut)}
+.info b{font-size:.8rem;color:var(--c)}
+.r1{--c:#3b9cff}.r2{--c:#b45cff}.r3{--c:#ffc233}.r4{--c:#fff}
+.r4{background:conic-gradient(#ff4a56,#ffc233,#5cffb0,#3b9cff,#b45cff,#ff4a56)}
+.r4 .face::after,.r3 .face::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 35%,#ffffff55 50%,transparent 65%) 0 0/300% 100%;animation:shine 3s linear infinite}
+@keyframes shine{from{background-position:100% 0}to{background-position:-50% 0}}
+.back{background:var(--dark);display:grid;place-items:center;cursor:pointer}
+.back img{width:70%}
+.back{border:6px solid #fff}.face{position:relative}.face .clan{position:absolute;top:6px;right:6px;width:28%;height:auto;aspect-ratio:1;border-radius:50%}.vip{outline:4px double #5cffb0;outline-offset:-6px}
+.flip{animation:flip .4s}
+@keyframes flip{from{transform:rotateY(90deg)}}
+.odds{margin-top:22px;font-size:.85rem;color:var(--mut);display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.odds i{display:inline-block;width:9px;height:9px;background:var(--c);margin-right:6px}
+.bar{height:8px;background:#1c0710;max-width:420px;margin:14px auto 34px}
+.bar div{height:100%;background:var(--red);width:0;transition:width .5s}
+#album{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:24px;justify-items:center}
+#album .card{cursor:pointer}
+.empty{filter:grayscale(1) brightness(.35);--c:#555}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:10px}
+.dots span{width:10px;height:10px;border:1px solid var(--c)}
+.dots .on{background:var(--c)}
+dialog{margin:auto;max-width:420px;width:92%;background:#0c0206;color:#fff;border:1px solid var(--red);padding:28px}
+dialog::backdrop{background:#000c}
+dialog p{color:var(--mut);margin:10px 0 20px}
+dialog:not(.fbd)>div:last-child{display:flex;gap:10px;flex-wrap:wrap}
+#info{text-align:left;max-width:680px;padding-top:24px}
+#info h2{font-size:1.4rem;margin:32px 0 10px}
+#info p,#info li{color:var(--mut);margin-bottom:10px}
+#info ul{padding-left:20px}
+#info a,footer a{color:#fff}
+footer a{margin:0 8px}
+footer{border-top:1px solid var(--line);padding:24px 0;text-align:center;color:var(--mut);font-size:.85rem}
+@media(max-width:520px){#album{grid-template-columns:1fr 1fr;gap:14px}#album .card{width:100%}#album .info p{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
+.fbd,.fbd *{box-sizing:border-box}
+.fbd{border:1px solid var(--redd);border-top:3px solid var(--red);border-radius:14px;background:var(--k3);color:var(--w);padding:28px;width:min(92vw,420px);max-height:92vh;overflow:auto;margin:auto}
+.fbd::backdrop{background:rgba(0,0,0,.72);backdrop-filter:blur(4px)}
+.fbd h3{font-size:1.7rem;margin-bottom:10px}.fbd p{color:var(--mut);margin-bottom:14px}
+.fbd .btn{width:100%;justify-content:center;cursor:pointer}
+.fbd-x{position:absolute;right:12px;top:8px;background:none;border:0;color:var(--w);font-size:1.8rem;cursor:pointer;line-height:1}
+.fbd-f{display:grid;gap:10px}
+.fbd-f input{width:100%;padding:12px 14px;background:var(--inp,var(--k2));border:1px solid var(--redd);border-radius:8px;color:var(--w);font:inherit}
+.fbd-or{text-align:center;margin:14px 0 10px;font-size:.85rem}
+.fbd-r{display:grid;gap:10px}
+.fbd-sw{margin-top:12px;font-size:.9rem;text-align:center}
+.fbd-l{background:none;border:0;color:var(--redt);text-decoration:underline;cursor:pointer;font:inherit}
+.fbd-m{min-height:1.3em;font-size:.9rem;color:var(--redt);margin:10px 0 0}.fbd-m.ok{color:var(--w)}
+.fbd{padding:22px 18px}
+.btn.primary{background:var(--red);border-color:var(--red)}
+#msg{min-height:1.6em;color:var(--redt);margin-bottom:8px}
+.tw{overflow-x:auto;margin-top:24px}
+table{width:100%;border-collapse:collapse;text-align:center}
+th,td{padding:12px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--mut);font-weight:400;font-size:.85rem}
+tr:first-child td{color:#ffc233}
+dialog{max-height:92vh;overflow:auto}
+.info small{display:block;font-size:.7rem;color:var(--redt)}
+#guest{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:12px}
+#gname{padding:10px 14px;background:#12040a;border:1px solid var(--line);color:#fff;font:inherit}
+.secret{display:grid;place-items:center;font:800 6rem 'Baloo 2',sans-serif;text-align:center}
+#pic,.av{border-radius:50%;object-fit:cover}
+.av{width:28px;height:28px;vertical-align:middle;margin-right:8px}
+#pic{width:96px;height:96px;display:block;margin:14px auto;background:#1c0710}
+.sh{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sh button:last-child{grid-column:1/-1}
+dialog input{width:100%;padding:10px 12px;margin-bottom:12px;background:#12040a;border:1px solid var(--line);color:#fff;font:inherit}
+[hidden]{display:none!important}
+.pack{position:relative;--z:0}
+.sello{--z:0;width:84px;height:84px;padding:6px;border:0;border-radius:50%;background:conic-gradient(#ffc233 calc(var(--z)*1%),#f4f1e840 0);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;scale:calc(1 + var(--z)*.0015)}
+.sello::before{content:"";}.sello{font:800 1.3rem 'Baloo 2',sans-serif;color:#f4f1e8;text-shadow:0 2px 3px #000;box-shadow:inset 0 0 0 40px #0000}
+.sello{position:relative;isolation:isolate}.sello::before{position:absolute;inset:7px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff5a64,#8e0e22 70%);z-index:-1}
+.pack small{color:#ffc233;font-weight:700}
+.pack.nuevo small{animation:guia 1s ease-in-out infinite alternate}@keyframes guia{to{transform:translateY(4px)}}
+.mesa #guest{display:none!important}
+.fbd #guest{margin:16px 0 0;padding-top:14px;border-top:1px solid var(--redd)}
+.wow{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;padding:0;display:grid;place-items:center;overflow:hidden;background:#000d;cursor:pointer}
+.wow::before{content:"";position:absolute;width:200vmax;height:200vmax;background:repeating-conic-gradient(var(--c) 0 6deg,transparent 6deg 18deg);opacity:.3;animation:giro 8s linear infinite}
+.wow b{position:relative;font:800 clamp(2.4rem,11vw,6rem) 'Baloo 2',sans-serif;color:var(--c);text-shadow:0 0 30px var(--c),0 4px 0 #000;text-align:center;animation:boom .6s cubic-bezier(.2,1.8,.4,1)}
+@keyframes giro{to{rotate:360deg}}@keyframes boom{from{scale:0}}
+.reverso{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;text-align:center;background:#1c0710;clip-path:inherit}
+.reverso img{width:60%}.reverso h3{font-size:1.5rem}
+</style>
+<link rel="stylesheet" href="../assets/css/anim.css?v=30">
+<link rel="stylesheet" href="../assets/css/coleccion.css?v=6">
+<link rel="stylesheet" href="../assets/css/perfil.css?v=30">
+<style id="estampas">
+.card{clip-path:none;border-radius:10px;padding:7px;background:#f4f1e8;box-shadow:0 3px 0 var(--c),0 8px 16px #0008}.face{border-radius:5px;border:3px solid var(--c)}
+.face::after{display:none!important}.vip{outline:none}.vip .face{border-style:dashed;background:#10261c}.vip .face::before{content:"INVITADO";position:absolute;left:6px;top:6px;z-index:2;padding:2px 6px;background:#f4f1e8;color:#111;font:700 10px system-ui;transform:rotate(-6deg)}
+.back{background:var(--dark);border:7px solid #f4f1e8}.girando{animation:girar .18s forwards}@keyframes girar{to{transform:rotateY(90deg)}}
+.pack{clip-path:none;border-radius:6px;background:repeating-linear-gradient(135deg,#b3132b 0 26px,#8e0e22 26px 52px);border-block:8px dotted #f4f1e8}
+</style><style>.intro{text-align:center;padding-top:32px}.juegos{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:24px;align-items:start;margin:28px 0 40px}
+.juego{padding:24px 18px;background:#12040a;border:1px solid var(--line);border-top:4px solid var(--red);border-radius:14px}.juego h2{margin:0 auto 14px}
+canvas{display:block;margin:0 auto 14px;width:100%;max-width:300px;background:#000;border:2px solid var(--line);border-radius:8px;touch-action:none}
+.pad{display:grid;grid-template-columns:repeat(3,58px);justify-content:center;gap:6px;margin-bottom:12px}.pad button{padding:0;height:50px}.pad button:first-child{grid-column:2}.pad button:nth-child(2){grid-column:1}
+button{border-radius:10px}#q button{display:block;width:100%;margin:8px 0;text-align:left}#shop{display:grid;gap:8px}#info{color:#ffc233;font-weight:700;margin:0 auto 12px;padding:0;text-align:center}#msg{position:sticky;bottom:12px;background:#000e;text-align:center;border-radius:10px;padding:8px}#msg:empty{display:none}</style></head>
+<body><div class="wrap"><header><a href="../"><img src="../assets/cartas-logo.webp" alt="Team LMC Creator Team"></a><div style="display:flex;gap:10px;align-items:center"><div class="nav-end"></div></div></header><p style="margin-top:16px"><a class="btn" href="../cartas/">Volver a las cartas</a></p><div class="intro"><h1>Minijuegos</h1><p class="sub">Juega, junta puntos y cámbialos por cartas.</p><p id="info">Inicia sesión para jugar.</p><button id="login" class="main">Entrar</button>
+</div><div class="juegos"><section class="juego"><h2>Snake</h2><canvas id="c" width="300" height="300"></canvas><div class="pad"><button data-d="0,-1">▲</button><button data-d="-1,0">◀</button><button data-d="0,1">▼</button><button data-d="1,0">▶</button></div><button id="snake">Jugar Snake</button>
+</section><section class="juego"><h2>Cultura general</h2><div id="q"></div><button id="trivia">Jugar trivia</button>
+</section><section class="juego"><h2>Canjear puntos</h2><div id="shop"></div></section></div><p id="msg" role="status"></p>
+<footer><div class="pie"><img src="../assets/TeamLMC_horizontal_transparente_blanco.png" alt="Team LMC"><nav><a href="../">Página principal</a><a href="../aviso-legal/">Aviso legal</a><a href="../privacidad/">Privacidad</a><a href="../cookies/">Cookies</a></nav><p>Team LMC · Equipo de creadores de contenido</p></div></footer></div>
+<script src="../assets/js/lmc-auth-kit.js?v=1"></script><script src="../assets/js/config.js?v=2"></script><script src="../assets/js/lmcfb.js?v=32"></script>
 <script>
 const PREMIOS=[[20,3],[40,6],[60,9]]; // [puntos, cartas]; si cambias los puntos, cambia también las reglas
 const IDS="zansumi andreus zfrixz spritii tronx osha isperry rjanei taf elmarco julio bandejita raul emcant relam senario makipow tonyjeje bandejita bandejita bandejita".split(" ");
@@ -41,4 +157,5 @@ $("login").onclick=()=>enter().catch(e=>{if(e.message!=="cancel")fail(e)});
 document.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>turn(...b.dataset.d.split(",").map(Number)));
 onkeydown=e=>{const d={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];if(d&&dir){e.preventDefault();turn(...d)}};
 let p0;$("c").onpointerdown=e=>p0=[e.clientX,e.clientY];$("c").onpointerup=e=>{if(!p0)return;const x=e.clientX-p0[0],y=e.clientY-p0[1];Math.abs(x)>Math.abs(y)?turn(Math.sign(x),0):turn(0,Math.sign(y))};
-</script></html>
+</script>
+<script src="../assets/js/perfil.js?v=3"></script><script src="../assets/js/anim.js?v=33"></script></body></html>
