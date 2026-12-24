@@ -1,0 +1,37 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Minijuegos | Team LMC</title>
+<style>body{margin:0 auto;max-width:420px;padding:16px;background:#12040a;color:#fff;font:16px system-ui;text-align:center}a{color:#ff8a9a}button{font:inherit;padding:12px 14px;margin:4px;border:0;border-radius:8px;background:#b3132b;color:#fff}button:disabled{opacity:.4}canvas{width:100%;max-width:320px;background:#000;touch-action:none}#q button{display:block;width:100%}</style>
+<a href="../cartas/">← Cartas</a><h1>Minijuegos</h1><p id="info">Inicia sesión para jugar.</p><button id="login">Entrar</button>
+<h2>Snake</h2><canvas id="c" width="300" height="300"></canvas><div><button data-d="0,-1">▲</button><br><button data-d="-1,0">◀</button><button data-d="0,1">▼</button><button data-d="1,0">▶</button></div><button id="snake">Jugar Snake</button>
+<h2>Cultura general</h2><div id="q"></div><button id="trivia">Jugar trivia</button>
+<h2>Canjear puntos</h2><div id="shop"></div><p id="msg" role="status"></p>
+<script src="../assets/js/lmc-auth-kit.js?v=1"></script><script src="../assets/js/config.js?v=2"></script><script src="../assets/js/lmcfb.js?v=8"></script>
+<script>
+const PREMIOS=[[20,3],[40,6],[60,9]]; // [puntos, cartas]; si cambias los puntos, cambia también las reglas
+const IDS="zansumi andreus zfrixz spritii tronx osha isperry rjanei taf elmarco julio bandejita raul emcant relam senario makipow tonyjeje bandejita bandejita bandejita".split(" ");
+const W=[55,27,12,5,1],R=["Común","Rara","Épica","Legendaria","Holográfica"],$=i=>document.getElementById(i);
+let o,st,busy=false,dir,next;
+const say=t=>$("msg").textContent=t,fail=e=>say(e.code==="permission-denied"?"Firebase rechazó la operación. Publica las reglas nuevas o vuelve a intentarlo.":"Error: "+e.message);
+const ref=c=>o.fs.doc(o.db,c,o.auth.currentUser.uid),now=()=>o.fs.serverTimestamp();
+function show(){$("info").textContent=`Puntos: ${st.pts} · Récord Snake: ${st.rec}`;$("shop").innerHTML="";PREMIOS.forEach(([p,n])=>{const b=document.createElement("button");b.textContent=`${p} pts = ${n} cartas`;b.disabled=busy||st.pts<p;b.onclick=()=>canjear(p,n);$("shop").append(b)})}
+async function enter(){o=await LMCFB.need();const s=await o.fs.getDoc(ref("lmc_juego"));if(s.exists())st=s.data();else{st={uid:o.auth.currentUser.uid,pts:0,rec:0,canjes:0};await o.fs.setDoc(ref("lmc_juego"),{...st,ini:now(),t:now()})}$("login").hidden=true;show()}
+async function start(){if(!st)await enter();await o.fs.updateDoc(ref("lmc_juego"),{ini:now(),t:now()})}
+function lock(v){busy=v;$("snake").disabled=$("trivia").disabled=v;if(st)show()}
+async function award(g,snake){try{await o.fs.runTransaction(o.db,async tx=>{const d=(await tx.get(ref("lmc_juego"))).data(),u={pts:d.pts+g,rec:snake?Math.max(d.rec,g):d.rec,ini:now(),t:now()};tx.update(ref("lmc_juego"),u);st={...d,...u}});say(`Ganaste ${g} puntos.`)}catch(e){fail(e)}lock(false)}
+async function canjear(p,n){lock(true);try{let got=[];await o.fs.runTransaction(o.db,async tx=>{got=[];const j=(await tx.get(ref("lmc_juego"))).data(),s=await tx.get(ref("lmc_album"));if(j.pts<p)throw Error("No tienes puntos suficientes.");const c=s.exists()?s.data().c:{};
+for(let i=0;i<n;i++){const id=IDS[Math.random()*IDS.length|0];let x=Math.random()*100,r=0;while(r<4&&x>=W[r])x-=W[r++];(c[id]=c[id]||{})[r]=(c[id][r]||0)+1;got.push(`${id} (${R[r]})`)}
+if(s.exists())tx.update(ref("lmc_album"),{c,t:now()});else tx.set(ref("lmc_album"),{uid:j.uid,c,day:Math.floor((Date.now()-216e5)/864e5),n:0,t:now()});
+const u={pts:j.pts-p,canjes:j.canjes+1,t:now()};tx.update(ref("lmc_juego"),u);st={...j,...u}});say("Añadidas a tu álbum: "+got.join(", "))}catch(e){fail(e)}lock(false)}
+const g=$("c").getContext("2d"),turn=(x,y)=>{if(dir&&!(x===-dir[0]&&y===-dir[1]))next=[x,y]};
+function snake(){let body=[[7,7]],food=[11,7],score=0;dir=next=[1,0];
+const paint=()=>{g.clearRect(0,0,300,300);g.fillStyle="#ffc233";g.fillRect(food[0]*20,food[1]*20,19,19);g.fillStyle="#5cffb0";body.forEach(p=>g.fillRect(p[0]*20,p[1]*20,19,19))};
+const step=()=>{dir=next;const h=[body[0][0]+dir[0],body[0][1]+dir[1]],eat=h+""===food+"";if(!eat)body.pop();if(h.some(v=>v<0||v>14)||body.some(p=>p+""===h+""))return end();body.unshift(h);if(eat){score++;if(score>=100)return end();do food=[Math.random()*15|0,Math.random()*15|0];while(body.some(p=>p+""===food+""))}paint();say("Puntuación: "+score);setTimeout(step,170)};
+const end=()=>{dir=null;award(score,true)};paint();setTimeout(step,600)}
+const Q=[["¿Qué material hace falta para un portal al Nether?","Obsidiana","Piedra base","Cuarzo"],["¿Qué criatura de Minecraft explota?","Creeper","Enderman","Slime"],["¿Qué se usa para domesticar un lobo?","Hueso","Zanahoria","Trigo"],["¿Quién es el fontanero de Nintendo?","Mario","Link","Kirby"],["¿En qué juego aparece Pikachu?","Pokémon","Zelda","Metroid"],["¿Qué estudio creó Fortnite?","Epic Games","Valve","Mojang"],["¿Cuál es el planeta más grande del sistema solar?","Júpiter","Saturno","Neptuno"],["¿Cuál es la capital de Australia?","Canberra","Sídney","Melbourne"],["¿Cuál es el símbolo químico del oro?","Au","Ag","Or"],["¿En qué año llegó el ser humano a la Luna?","1969","1959","1975"],["¿Cuál es el océano más grande?","Pacífico","Atlántico","Índico"],["¿Cuántos lados tiene un hexágono?","6","5","8"]];
+const mix=a=>a.map(v=>[Math.random(),v]).sort((a,b)=>a[0]-b[0]).map(v=>v[1]);
+function trivia(){const list=mix(Q).slice(0,10);let i=0,ok=0;const ask=()=>{if(i===10){$("q").innerHTML="";return award(ok,false)}const[t,good,...bad]=list[i];$("q").textContent=`${i+1}/10. ${t}`;mix([good,...bad]).forEach(a=>{const b=document.createElement("button");b.textContent=a;b.onclick=()=>{[...$("q").querySelectorAll("button")].forEach(x=>x.disabled=true);if(a===good)ok++;say(a===good?"Correcto":"Era: "+good);i++;setTimeout(ask,1500)};$("q").append(b)})};ask()}
+[["snake",snake],["trivia",trivia]].forEach(([id,f])=>$(id).onclick=async()=>{if(busy)return;lock(true);say("");try{await start();f()}catch(e){lock(false);if(e.message!=="cancel")fail(e)}});
+$("login").onclick=()=>enter().catch(e=>{if(e.message!=="cancel")fail(e)});
+document.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>turn(...b.dataset.d.split(",").map(Number)));
+onkeydown=e=>{const d={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];if(d&&dir){e.preventDefault();turn(...d)}};
+let p0;$("c").onpointerdown=e=>p0=[e.clientX,e.clientY];$("c").onpointerup=e=>{if(!p0)return;const x=e.clientX-p0[0],y=e.clientY-p0[1];Math.abs(x)>Math.abs(y)?turn(Math.sign(x),0):turn(0,Math.sign(y))};
+</script></html>

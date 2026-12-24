@@ -54,7 +54,7 @@ if(n.length<2){msg('opMsg2','Escribe el nombre que se mostrará.');return}
 if(txt.length<20){msg('opMsg2','Tu opinión debe tener al menos 20 caracteres.');return}
 if(/https?:\/\/|www\./i.test(txt)){msg('opMsg2','No se permiten enlaces en las opiniones.');return}
 var btn=e.target.querySelector('button[type=submit]');btn.disabled=true;
-fs.setDoc(fs.doc(db,'opiniones',user.uid),{uid:user.uid,n:n,txt:txt,r:r,t:fs.serverTimestamp(),ok:false}).catch(function(x){btn.disabled=false;msg('opMsg2',err(x))})});
+window.LMCHist(fs.setDoc(fs.doc(db,'opiniones',user.uid),{uid:user.uid,n:n,txt:txt,r:r,t:fs.serverTimestamp(),ok:false}),txt).catch(function(x){btn.disabled=false;msg('opMsg2',err(x))})});
 L.addEventListener('click',function(e){var t=e.target.closest('button');if(!t||!isAdmin())return;
 if(t.dataset.ap)fs.updateDoc(fs.doc(db,'opiniones',t.dataset.ap),{ok:true});
 else if(t.dataset.rm&&confirm('¿Eliminar esta opinión?'))fs.deleteDoc(fs.doc(db,'opiniones',t.dataset.rm))})
