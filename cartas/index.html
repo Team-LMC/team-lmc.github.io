@@ -129,9 +129,9 @@ dialog input{width:100%;padding:10px 12px;margin-bottom:12px;background:#12040a;
 .reverso{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;text-align:center;background:#1c0710;clip-path:inherit}
 .reverso img{width:60%}.reverso h3{font-size:1.5rem}
 </style>
-<link rel="stylesheet" href="../assets/css/anim.css?v=1">
+<link rel="stylesheet" href="../assets/css/anim.css?v=30">
 <link rel="stylesheet" href="../assets/css/coleccion.css?v=6">
-<link rel="stylesheet" href="../assets/css/perfil.css?v=1">
+<link rel="stylesheet" href="../assets/css/perfil.css?v=30">
 <style id="estampas">
 .card{clip-path:none;border-radius:10px;padding:7px;background:#f4f1e8;box-shadow:0 3px 0 var(--c),0 8px 16px #0008}.face{border-radius:5px;border:3px solid var(--c)}
 .face::after{display:none!important}.vip{outline:none}.vip .face{border-style:dashed;background:#10261c}.vip .face::before{content:"INVITADO";position:absolute;left:6px;top:6px;z-index:2;padding:2px 6px;background:#f4f1e8;color:#111;font:700 10px system-ui;transform:rotate(-6deg)}
@@ -192,7 +192,7 @@ dialog input{width:100%;padding:10px 12px;margin-bottom:12px;background:#12040a;
 <dialog id="dlg"></dialog>
 <script src="../assets/js/lmc-auth-kit.js?v=1"></script>
 <script src="../assets/js/config.js?v=2"></script>
-<script src="../assets/js/lmcfb.js?v=21"></script>
+<script src="../assets/js/lmcfb.js?v=31"></script>
 <script src="../assets/js/perfil.js?v=3"></script>
 <script>
 const M=[
@@ -277,6 +277,6 @@ LMCFB.load().then(o=>top10(o)).catch(fail);
 <script>document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>document.querySelectorAll(".tabs button").forEach(x=>{x.setAttribute("aria-selected",x===b);document.getElementById(x.dataset.t).hidden=x!==b}));</script>
 <script src="../assets/js/cierre.js?v=2"></script>
 <script src="../assets/js/efectos.js?v=1"></script>
-<script src="../assets/js/anim.js?v=2"></script>
+<script src="../assets/js/anim.js?v=30"></script>
 </body>
 </html>
