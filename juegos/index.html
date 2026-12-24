@@ -111,7 +111,7 @@ dialog input{width:100%;padding:10px 12px;margin-bottom:12px;background:#12040a;
 </style>
 <link rel="stylesheet" href="../assets/css/anim.css?v=30">
 <link rel="stylesheet" href="../assets/css/coleccion.css?v=6">
-<link rel="stylesheet" href="../assets/css/perfil.css?v=30">
+<link rel="stylesheet" href="../assets/css/perfil.css?v=31">
 <style id="estampas">
 .card{clip-path:none;border-radius:10px;padding:7px;background:#f4f1e8;box-shadow:0 3px 0 var(--c),0 8px 16px #0008}.face{border-radius:5px;border:3px solid var(--c)}
 .face::after{display:none!important}.vip{outline:none}.vip .face{border-style:dashed;background:#10261c}.vip .face::before{content:"INVITADO";position:absolute;left:6px;top:6px;z-index:2;padding:2px 6px;background:#f4f1e8;color:#111;font:700 10px system-ui;transform:rotate(-6deg)}
@@ -138,7 +138,7 @@ dialog input{width:100%;padding:10px 12px;margin-bottom:12px;background:#12040a;
 <script src="../assets/js/fiesta.js?v=1"></script><script src="../assets/js/lmc-auth-kit.js?v=1"></script><script src="../assets/js/config.js?v=2"></script><script src="../assets/js/lmcfb.js?v=32"></script>
 <script>
 const PREMIOS=[[20,3],[40,6],[60,9]]; // [puntos, cartas]; si cambias los puntos, cambia también las reglas
-const IDS="zansumi andreus zfrixz spritii tronx osha isperry rjanei taf elmarco julio bandejita raul emcant relam senario makipow tonyjeje ringo snayerjr minicuper kirevil gregory juniors npcfome bandejita bandejita bandejita".split(" ");
+const IDS="zansumi andreus zfrixz spritii tronx osha isperry rjanei taf elmarco julio bandejita raul emcant relam senario makipow tonyjeje ringo snayerjr minicuper kirevil gregory juniors npcfome m4x bandejita bandejita bandejita".split(" ");
 const W=[52,26,12,6,3,.8,.2],R=["Común","Rara","Épica","Legendaria","Holográfica","Diamante","Mundial"],$=i=>document.getElementById(i);
 let o,st,busy=false,dir,next;
 const say=t=>$("msg").textContent=t,fail=e=>say(e.code==="permission-denied"?"Firebase rechazó la operación. Publica las reglas nuevas o vuelve a intentarlo.":"Error: "+e.message);
@@ -159,7 +159,7 @@ async function canjear(p,n){lock(true);try{let got=[];await o.fs.runTransaction(
 for(let i=0;i<n;i++){const id=IDS[Math.random()*IDS.length|0];let x=Math.random()*100,r=0;while(r<6&&x>=W[r])x-=W[r++];(c[id]=c[id]||{})[r]=(c[id][r]||0)+1;got.push([id,r])}
 if(s.exists())tx.update(ref("lmc_album"),{c,t:now()});else tx.set(ref("lmc_album"),{uid:j.uid,c,day:Math.floor((Date.now()-216e5)/864e5),n:0,t:now()});
 const u={pts:j.pts-p,canjes:j.canjes+1,t:now()};tx.update(ref("lmc_juego"),u);st={...j,...u}});reveal(got)}catch(e){fail(e)}lock(false)}
-const TEAM="zansumi andreus zfrixz spritii tronx osha".split(" "),NOM={zansumi:"Zansumi",andreus:"TheAndreusPR",zfrixz:"zFRIXZ",spritii:"Spritii",tronx:"Tronx_346",osha:"Oshawott",isperry:"IsPerry",rjanei:"rJanei",taf:"TAF",elmarco:"ElMarcoPlays",julio:"JulioKingdom21",bandejita:"BandejitaPaisaa",raul:"Raul_casual7",emcant:"Emcant",relam:"RelamLoL",senario:"Senario",makipow:"Makipow",tonyjeje:"TonyJEJE",ringo:"RINGO",snayerjr:"SnayerJr",minicuper:"MiniCuper",kirevil:"TheKirevilBy22",gregory:"Gregory_GG",juniors:"Juniors",npcfome:"NPCFOME"},calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const TEAM="zansumi andreus zfrixz spritii tronx osha".split(" "),NOM={zansumi:"Zansumi",andreus:"TheAndreusPR",zfrixz:"zFRIXZ",spritii:"Spritii",tronx:"Tronx_346",osha:"Oshawott",isperry:"IsPerry",rjanei:"rJanei",taf:"TAF",elmarco:"ElMarcoPlays",julio:"JulioKingdom21",bandejita:"BandejitaPaisaa",raul:"Raul_casual7",emcant:"Emcant",relam:"RelamLoL",senario:"Senario",makipow:"Makipow",tonyjeje:"TonyJEJE",ringo:"RINGO",snayerjr:"SnayerJr",minicuper:"MiniCuper",kirevil:"TheKirevilBy22",gregory:"Gregory_GG",juniors:"Juniors",npcfome:"NPCFOME",m4x:"m4x_2684"},calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
 const cv=$("c"),g=cv.getContext("2d"),T=40;
 const box=(x,y,w,h,r,c)=>{g.fillStyle=c;g.beginPath();g.roundRect(x,y,w,h,r);g.fill()},circ=(x,y,r,c)=>{g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,7);g.fill()};
 const turn=(x,y)=>{if(dir&&!(x===-dir[0]&&y===-dir[1]))next=[x,y]};

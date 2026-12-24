@@ -76,3 +76,5 @@ button:active:not(:disabled){scale:.95}
 .abanico img:nth-child(1){rotate:-12deg;translate:0 12px}.abanico img:nth-child(2){rotate:-6deg;translate:0 3px}.abanico img:nth-child(4){rotate:6deg;translate:0 3px}.abanico img:nth-child(5){rotate:12deg;translate:0 12px}
 .abanico img:hover{translate:0 -10px}
 @media(max-width:760px){.abanico{display:none}}
+
+.rv-team{display:grid;justify-items:center;gap:6px;width:100%;color:#fff;text-decoration:none;cursor:pointer;transition:scale .2s}.rv-team:hover{scale:1.06}.reverso img[src$="pacto.png"]{aspect-ratio:1;object-fit:cover;border-radius:50%}

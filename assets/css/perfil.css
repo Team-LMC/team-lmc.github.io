@@ -20,7 +20,7 @@
 @media(prefers-reduced-motion:reduce){.pfd::before,.pfd::after{animation:none!important}}
 
 /* editor amplio */
-dialog.fbd.pfm{width:min(96vw,960px);max-height:94vh;padding:28px;overflow:auto}
+dialog.fbd.pfm{width:min(96vw,960px);max-width:min(96vw,960px);color-scheme:dark;max-height:94vh;padding:28px;overflow:auto}
 dialog.pfm[open]{display:grid;grid-template-columns:minmax(240px,300px) minmax(0,1fr);gap:8px 28px;align-content:start;align-items:start}
 .pfm>h3,.pfm>.lmc-cta,.pfm>.lmc-info{grid-column:1/-1}.pfm>h3+div{grid-column:1;grid-row:2/span 3}.pfm>form,.pfm>p{grid-column:2}
 .pfm form.fbd-f{grid-template-columns:1fr 1fr;gap:12px 14px;align-content:start}
