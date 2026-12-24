@@ -1,11 +1,10 @@
-/* Navegación minimalista (LMC Studios): contenida, alineada a la izquierda y con enlaces discretos. Solo escritorio. */
+/* Navegación minimalista (Team LMC): contenida, alineada a la izquierda y con enlaces discretos. Solo escritorio. */
 @media (min-width:1000px){
-  .nav>.wrap{max-width:1240px;margin-inline:auto;justify-content:flex-start;gap:8px}
-  .nav .brand{margin-right:14px}
-  .nav #menu{margin-right:auto;justify-content:flex-start;gap:0}
-  .nav #menu>li>a{font-size:.9rem;font-weight:600;padding:.45rem .7rem;border:0;background:none;box-shadow:none;border-radius:8px;opacity:.75;transition:opacity .15s,background .15s}
-  .nav #menu>li>a:hover,.nav #menu>li>a.on,.nav #menu>li>a.active,.nav #menu>li>a[aria-current]{opacity:1;background:rgba(255,255,255,.07)}
-  [data-theme="light"] .nav #menu>li>a:hover,[data-theme="light"] .nav #menu>li>a.on,[data-theme="light"] .nav #menu>li>a.active,[data-theme="light"] .nav #menu>li>a[aria-current]{background:rgba(0,0,0,.06)}
-  .nav-end{margin-left:auto;gap:8px}
-  .nav-end .btn.primary{padding:.45rem 1rem;font-size:.85rem;box-shadow:none}
+  header>.wrap{max-width:1180px;margin-inline:auto;justify-content:flex-start;gap:8px}
+  header .brand{margin-right:14px}
+  header nav{flex:1;justify-content:flex-start;gap:2px}
+  header nav .lk{font-size:.9rem;font-weight:600;padding:.45rem .7rem;border:0;background:none;box-shadow:none;border-radius:8px;opacity:.72;transition:opacity .15s,background .15s}
+  header nav .lk:hover,header nav .lk.on,header nav .lk.active,header nav .lk[aria-current]{opacity:1;background:rgba(255,255,255,.07)}
+  [data-theme="light"] header nav .lk:hover,[data-theme="light"] header nav .lk.on,[data-theme="light"] header nav .lk.active,[data-theme="light"] header nav .lk[aria-current]{background:rgba(0,0,0,.06)}
+  header nav .btn.sm{margin-left:auto;padding:.4rem .95rem;font-size:.85rem;box-shadow:none}
 }

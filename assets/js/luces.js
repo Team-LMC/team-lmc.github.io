@@ -1,15 +1,21 @@
 (function(){
 if(window.__xm)return;window.__xm=1;
 var KEY='xm-off',off=false;
-try{off=localStorage.getItem(KEY)==='1'}catch(e){}
+off=true;try{off=localStorage.getItem(KEY)!=='0'}catch(e){}
 var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 var b=document.body,lights=document.createElement('div'),cv=document.createElement('canvas'),btn=document.createElement('button');
 lights.id='xm-lights';lights.setAttribute('aria-hidden','true');
 cv.id='xm-snow';cv.setAttribute('aria-hidden','true');
 btn.id='xm-toggle';btn.type='button';btn.textContent='\u2744';btn.setAttribute('aria-label','Activar o desactivar la decoraci\u00f3n navide\u00f1a');
-b.appendChild(lights);b.appendChild(cv);b.appendChild(btn);
+b.appendChild(lights);b.appendChild(cv);var tb0=document.getElementById('themeBtn');if(tb0&&tb0.parentNode){btn.className='theme-btn';tb0.parentNode.insertBefore(btn,tb0)}else b.appendChild(btn);
 var COL=['#ff4040','#ffc93d','#3ddc84','#4aa8ff','#ff7ad9'];
-function place(){var n=document.querySelector('#nav,header.nav,body>header,header');if(!n)return;if(lights.parentNode!==n)n.appendChild(lights);lights.style.position='absolute';lights.style.left='0';lights.style.top='100%';}
+function place(){
+  var n=document.querySelector('#nav,header.nav,body>header,header'),top=0;
+  if(n){var cs=getComputedStyle(n);
+    if(cs.position==='fixed'||cs.position==='sticky'){lights.style.position='fixed';top=n.offsetHeight}
+    else{lights.style.position='absolute';top=n.getBoundingClientRect().bottom+(window.pageYOffset||0)}}
+  lights.style.top=top+'px';
+}
 function buildLights(){
   var w=innerWidth,m=w<600,seg=m?112:150,n=Math.ceil(w/seg)+1,sag=8,i,k,t,x,y,p='',g=['','','','',''],ci=0,defs='';
   for(i=0;i<5;i++)defs+='<radialGradient id="xmg'+i+'"><stop offset="0" stop-color="'+COL[i]+'" stop-opacity=".85"/><stop offset="1" stop-color="'+COL[i]+'" stop-opacity="0"/></radialGradient>';
@@ -48,7 +54,7 @@ function start(){if(!raf&&!reduce&&!off&&!document.hidden){size();raf=requestAni
 function stop(){if(raf){cancelAnimationFrame(raf);raf=0}ctx.clearRect(0,0,W,H)}
 function apply(){
   lights.style.display=off?'none':'';var tr=document.getElementById('xm-tree');if(tr)tr.style.display=off?'none':'';cv.style.display=off?'none':'';
-  btn.setAttribute('aria-pressed',off?'false':'true');
+  btn.setAttribute('aria-pressed',off?'false':'true');document.documentElement.classList.toggle('xm-off',off);
   off?stop():start();
 }
 btn.addEventListener('click',function(){off=!off;try{localStorage.setItem(KEY,off?'1':'0')}catch(e){}apply()});
