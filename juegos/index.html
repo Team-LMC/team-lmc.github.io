@@ -128,10 +128,12 @@ dialog input{width:100%;padding:10px 12px;margin-bottom:12px;background:#12040a;
 #premio{max-width:720px;text-align:center}#cartas{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin:16px 0}#cartas .card{width:150px}#premio>div:last-child{justify-content:center}</style><link rel="stylesheet" href="../assets/css/brillo.css?v=5"><link rel="stylesheet" href="../assets/css/sobre.css?v=3"><link rel="stylesheet" href="../assets/css/juegos.css?v=3"></head>
 <body><div class="wrap"><header><a href="../"><img src="../assets/cartas-logo.webp" alt="Team LMC Creator Team"></a><div style="display:flex;gap:10px;align-items:center"><div class="nav-end"></div></div></header><p style="margin-top:16px"><a class="btn" href="../cartas/">Volver a las cartas</a></p>
 <div class="hero-c"><div><h1>Minijuegos</h1><p>Juega, junta puntos y cámbialos por sobres extra del día.</p></div><img class="hero-zorro" src="../assets/mascota-lmc.webp?v=2" alt=""><button id="login" class="main">Entrar</button></div>
-<div class="juegos"><div class="panel centro"><nav class="tabs" role="tablist"><button role="tab" aria-selected="true" data-t="p-snake">Snake</button><button role="tab" aria-selected="false" data-t="p-trivia">Trivia</button><button role="tab" aria-selected="false" data-t="p-stick">Stick Hero</button></nav>
+<div class="juegos"><div class="panel centro"><nav class="tabs" role="tablist"><button role="tab" aria-selected="true" data-t="p-snake">Snake</button><button role="tab" aria-selected="false" data-t="p-trivia">Trivia</button><button role="tab" aria-selected="false" data-t="p-stick">Stick Hero</button><button role="tab" aria-selected="false" data-t="p-memo">Memorama</button><button role="tab" aria-selected="false" data-t="p-simon">Secuencia</button></nav>
 <section id="p-snake"><div class="consola"><div class="marcador"><span>Puntos <b id="sc">0</b></span><span>Récord <b id="hi">0</b></span></div><canvas id="c" width="600" height="600" aria-label="Tablero de Snake"></canvas></div><div class="pad"><button data-d="0,-1" aria-label="Arriba">▲</button><button data-d="-1,0" aria-label="Izquierda">◀</button><button data-d="0,1" aria-label="Abajo">▼</button><button data-d="1,0" aria-label="Derecha">▶</button></div><button id="snake" class="main">Jugar Snake</button></section>
 <section id="p-trivia" hidden><div id="q"><img class="tv-zorro" src="../assets/mascota-lmc.webp?v=2" alt=""><h3>10 preguntas, 1 punto por acierto</h3></div><button id="trivia" class="main">Jugar trivia</button></section>
 <section id="p-stick" hidden><canvas id="sh" width="600" height="600" style="width:100%;max-width:520px;touch-action:none;user-select:none" aria-label="Stick Hero"></canvas><p>Mantén presionado (o Espacio) para estirar el palo y suelta. 1 punto por puente, máximo 10.</p><button id="stick" class="main">Jugar Stick Hero</button></section>
+<section id="p-memo" hidden><p>Encuentra las 8 parejas de creadores. Menos intentos, más puntos (máximo 10).</p><div id="mg" class="mg"></div><button id="memo" class="main">Jugar Memorama</button></section>
+<section id="p-simon" hidden><p>Repite la secuencia con clic o con las teclas W, A, S, D. 1 punto por ronda, máximo 10.</p><div class="sim"><button data-s="0" disabled>W</button><button data-s="1" disabled>A</button><button data-s="2" disabled>S</button><button data-s="3" disabled>D</button></div><button id="simon" class="main">Jugar Secuencia</button></section>
 <p id="msg" role="status"></p></div>
 <aside class="panel" id="saldo"><h2>Tus puntos</h2><span id="pts">0</span><p id="rec" class="sub" style="margin:4px 0 0">Inicia sesión para jugar.</p><div class="bar"><div id="meta"></div></div><div id="shop"></div></aside></div>
 <dialog id="premio"><h2>Cartas nuevas</h2><div id="cartas"></div><div><button class="main" onclick="this.closest('dialog').close()">Guardar en el álbum</button></div></dialog>
@@ -154,7 +156,7 @@ setTimeout(()=>{const r=sb.getBoundingClientRect();lmcFiesta(r.x+r.width/2,r.y+r
 [...$("cartas").children].forEach((c,i)=>c.animate([{translate:"0 -120px",rotate:"-18deg",scale:1.4,opacity:0},{translate:"0 6px",rotate:"2deg",scale:.96,opacity:1,offset:.75},{translate:"0 0",rotate:"0deg",scale:1}],{duration:520,delay:950+i*130,fill:"backwards",easing:"ease-in"}))}
 async function enter(){o=await LMCFB.need();const s=await o.fs.getDoc(ref("lmc_juego"));if(s.exists())st=s.data();else{st={uid:o.auth.currentUser.uid,pts:0,rec:0,canjes:0};await o.fs.setDoc(ref("lmc_juego"),{...st,ini:now(),t:now()})}$("login").hidden=true;show()}
 async function start(){if(!st)await enter();await o.fs.updateDoc(ref("lmc_juego"),{ini:now(),t:now()})}
-function lock(v){busy=v;document.querySelectorAll(".tabs button").forEach(b=>b.disabled=v);$("snake").disabled=$("trivia").disabled=$("stick").disabled=v;if(st)show()}
+function lock(v){busy=v;document.querySelectorAll(".tabs button").forEach(b=>b.disabled=v);["snake","trivia","stick","memo","simon"].forEach(i=>$(i).disabled=v);if(st)show()}
 async function award(g,snake){try{await o.fs.runTransaction(o.db,async tx=>{const d=(await tx.get(ref("lmc_juego"))).data(),u={pts:d.pts+g,rec:snake?Math.max(d.rec,g):d.rec,ini:now(),t:now()};tx.update(ref("lmc_juego"),u);st={...d,...u}});say(`Ganaste ${g} puntos.`)}catch(e){fail(e)}lock(false)}
 async function canjear(p,n){lock(true);try{await o.fs.runTransaction(o.db,async tx=>{const d=(await tx.get(ref("lmc_juego"))).data(),hay=d.exd===HOY()?d.ex:0;if(d.pts<p)throw Error("No tienes puntos suficientes.");if(hay+n>6)throw Error("Máximo 6 sobres extra al día.");const u={pts:d.pts-p,canjes:d.canjes+1,ex:hay+n,exd:HOY(),t:now()};tx.update(ref("lmc_juego"),u);st={...d,...u}});say(`Listo: tienes ${extra()} sobres extra hoy. Ábrelos en el álbum.`)}catch(e){fail(e)}lock(false)}
 const PACTO="adrianhg01 taf raul senario ringo snayerjr minicuper kirevil gregory juniors npcfome m4x".split(" "),TEAM="zansumi andreus zfrixz spritii tronx osha".split(" "),NOM={adrianhg01:"Adrianhg01",zansumi:"Zansumi",andreus:"TheAndreusPR",zfrixz:"zFRIXZ",spritii:"Spritii",tronx:"Tronx_346",osha:"Oshawott",isperry:"IsPerry",rjanei:"rJanei",taf:"TAF",elmarco:"ElMarcoPlays",julio:"JulioKingdom21",bandejita:"BandejitaPaisaa",raul:"Raul_casual7",emcant:"Emcant",relam:"RelamLoL",senario:"Senario",makipow:"Makipow",tonyjeje:"TonyJEJE",ringo:"RINGO",snayerjr:"SnayerJr",minicuper:"MiniCuper",kirevil:"TheKirevilBy22",gregory:"Gregory_GG",juniors:"Juniors",npcfome:"NPCFOME",m4x:"m4x_2684"},calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
@@ -202,7 +204,7 @@ box.append(b);if(!calm)b.animate([{opacity:0,translate:"-30px 0"},{opacity:1,tra
 $("login").onclick=()=>enter().catch(e=>{if(e.message!=="cancel")fail(e)});
 document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>document.querySelectorAll(".tabs button").forEach(x=>{x.setAttribute("aria-selected",x===b);$(x.dataset.t).hidden=x!==b}));
 document.querySelectorAll("[data-d]").forEach(b=>b.onpointerdown=e=>{e.preventDefault();turn(...b.dataset.d.split(",").map(Number))});
-onkeydown=e=>{const d={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];if(d&&dir){e.preventDefault();turn(...d)}};
+onkeydown=e=>{const d={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0],w:[0,-1],s:[0,1],a:[-1,0],d:[1,0]}[e.key.length>1?e.key:e.key.toLowerCase()];if(d&&dir){e.preventDefault();turn(...d)}};
 let p0;$("c").style.touchAction="none";$("c").onpointerdown=e=>p0=[e.clientX,e.clientY];$("c").onpointermove=e=>{if(!p0)return;const x=e.clientX-p0[0],y=e.clientY-p0[1];if(Math.max(Math.abs(x),Math.abs(y))<18)return;Math.abs(x)>Math.abs(y)?turn(Math.sign(x),0):turn(0,Math.sign(y));p0=[e.clientX,e.clientY]};$("c").onpointerup=$("c").onpointercancel=()=>p0=null;
 /* Stick Hero */
 const sv=$("sh"),k=sv.getContext("2d");let H=null;
@@ -221,9 +223,28 @@ function fin10(){dibuja();const n=H.n;H=null;award(n,false)}
 function stick(){H={...nueva(40,90),x:116,y:0,len:0,ang:0,cam:0,n:0,f:"wait",t:performance.now()};requestAnimationFrame(loop)}
 const press=()=>{if(H?.f==="wait")H.f="grow"},free=()=>{if(H?.f==="grow")H.f="fall"};
 sv.onpointerdown=e=>{e.preventDefault();sv.setPointerCapture(e.pointerId);press()};sv.onpointerup=sv.onpointercancel=free;
-addEventListener("keydown",e=>{if(e.code==="Space"&&H){e.preventDefault();if(!e.repeat)press()}});addEventListener("keyup",e=>{if(e.code==="Space")free()});dibuja();
+addEventListener("keydown",e=>{if(e.code==="Space"&&H){e.preventDefault();if(!e.repeat)press()}});addEventListener("keyup",e=>{if(e.code==="Space")free()});
+const go=async(id,fn)=>{lock(true);try{await start();say("");fn()}catch(e){fail(e);lock(false)}};
+$("memo").onclick=()=>go("memo",()=>{const c=["zansumi","andreus","zfrixz","spritii","tronx","guests/elmarco","guests/julio","guests/makipow"];let a=null,wait=false,tries=0,ok=0;
+$("mg").replaceChildren(...[...c,...c].sort(()=>Math.random()-.5).map(n=>{const b=document.createElement("button");b.innerHTML=`<img src="../assets/avatars/${n}.png" alt="">`;b.setAttribute("aria-label","Carta");b.onclick=()=>{if(wait||b.className)return;b.className="up";if(!a){a=[b,n];return}tries++;const[x,m]=a;a=null;if(m===n){if(++ok===8)award(Math.max(1,Math.min(10,19-tries)),false)}else{wait=true;setTimeout(()=>{b.className=x.className="";wait=false},700)}};return b}))});
+const sb=[...document.querySelectorAll("[data-s]")];let seq=[],at=0,play=false;
+const flash=i=>{sb[i].classList.add("on");setTimeout(()=>sb[i].classList.remove("on"),300)},fin=n=>{play=false;sb.forEach(b=>b.disabled=true);award(n,false)};
+const ronda=()=>{play=false;at=0;seq.push(Math.random()*4|0);seq.forEach((i,n)=>setTimeout(()=>flash(i),600+n*500));setTimeout(()=>{play=true},600+seq.length*500)};
+const toca=i=>{if(!play)return;flash(i);if(i!==seq[at])return fin(seq.length-1);if(++at===seq.length){play=false;seq.length>=10?fin(10):ronda()}};
+sb.forEach((b,i)=>b.onclick=()=>toca(i));
+addEventListener("keydown",e=>{const i="wasd".indexOf(e.key.toLowerCase());if(i>=0&&e.key.length===1&&!$("p-simon").hidden)toca(i)});
+$("simon").onclick=()=>go("simon",()=>{seq=[];sb.forEach(b=>b.disabled=false);ronda()});dibuja();
 </script>
 <script src="../assets/js/perfil.js?v=40"></script><script src="../assets/js/anim.js?v=34"></script><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,800&family=Figtree:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="/assets/css/noir.css?v=1">
-<script src="/assets/js/buscar.js?v=1"></script>
+<script src="/assets/js/buscar.js?v=2"></script>
+<style>/* mismo aire que el álbum: sin cajas, centrado y botones iguales */
+.juegos .panel{background:none;border:0;box-shadow:none;text-align:center}
+.tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.mg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:420px;margin:16px auto}
+.mg button{aspect-ratio:3/4;padding:4px;border:2px solid var(--dark);border-radius:10px}.mg img{width:100%;height:100%;object-fit:contain;visibility:hidden}.mg .up img{visibility:visible}
+.sim{display:grid;grid-template-columns:repeat(3,80px);gap:8px;justify-content:center;margin:16px}
+.sim button{height:80px;padding:0;border-radius:10px;opacity:1}.sim [data-s="0"]{grid-column:2}.sim [data-s="1"]{grid-column:1}.sim .on{background:var(--red)}
+</style>
+<link rel="stylesheet" href="../assets/css/botones.css">
 </body></html>

@@ -364,3 +364,8 @@ dialog{border:0;border-radius:8px;box-shadow:none}
   footer .wrap{justify-items:center}.fnav,.fspon,.fspon ul,footer .legal,footer .soc{justify-content:center}.fbrand img{margin-inline:auto}
   .pf-nav .wrap{grid-template-columns:1fr 1fr;gap:12px}.pf-nav .next{flex-wrap:wrap;justify-content:center;gap:4px 8px}.pf-nav .next small{flex-basis:100%;text-align:center}
 }
+
+/* Ajustes de celular y buscador */
+html,body{overflow-x:clip}img,video,iframe{max-width:100%}
+header .bq-b{flex:0 1 260px}
+@media(max-width:900px){header .wrap{height:auto!important;flex-wrap:wrap;padding-block:10px}header .bq-b{order:9;flex:1 0 100%}}

@@ -142,7 +142,7 @@ dialog input{width:100%;padding:10px 12px;margin-bottom:12px;background:#12040a;
 <div class="wrap">
 <header><a href="../"><img src="../assets/cartas-logo.webp" alt="Team LMC Creator Team"></a><div style="display:flex;gap:10px;align-items:center"><button id="snd">Sonido: sí</button><div class="nav-end"></div></div></header>
 <p style="margin-top:16px"><a class="btn" href="../">Volver a la página principal</a></p>
-<div class="hero-c"><div><h1>Álbum de creadores</h1><p><a class="mini-link" href="../juegos/">🎮 Minijuegos: gana sobres extra →</a></p>
+<div class="hero-c"><div><h1>Álbum de creadores</h1><p><a class="mini-link" href="../juegos/">Minijuegos: gana sobres extra →</a></p>
 <p class="sub">Abre sobres, descubre a los integrantes de Team LMC y completa la colección.</p>
 </div><div class="abanico" aria-hidden="true"><img src="../assets/avatars/tronx.png" alt=""><img src="../assets/avatars/andreus.png" alt=""><img src="../assets/avatars/zansumi.png" alt=""><img src="../assets/avatars/zfrixz.png" alt=""><img src="../assets/avatars/spritii.png" alt=""></div></div>
 <div class="mesa">
@@ -287,11 +287,20 @@ LMCFB.load().then(o=>top10(o)).catch(fail);
 (()=>{const dl=$("dlg");new MutationObserver(()=>{const n=dl.querySelector(".fi-n")?.textContent,h=dl.querySelector(".reverso h3"),m=G.find(x=>x[1]===n);if(h&&m?.[9]&&h.textContent!==m[9])h.textContent=m[9]}).observe(dl,{childList:true,subtree:true})})();</script>
 <script>
 /* Colección por teams: sin otro team arriba, cada colaboración abajo */
-(()=>{const d0=draw;draw=()=>{d0();const al=$("album"),all=M.concat(G),grupos=new Map([["",[]]]);[...al.children].forEach((el,i)=>{const t=all[i][7]||"";if(!grupos.has(t))grupos.set(t,[]);grupos.get(t).push(el)});
+(()=>{const d0=draw;draw=()=>{d0();const al=$("album"),all=M.concat(G),grupos=new Map([["",[]]]);[...al.children].forEach((el,i)=>{const t=all[i][0]==="osha"?"":all[i][7]||"";if(!grupos.has(t))grupos.set(t,[]);grupos.get(t).push(el)});
 grupos.forEach((els,t)=>{if(t){const h=document.createElement("h3");h.className="gr";h.textContent=t==="P.A.C.T.O a Muerte"?`Team LMC x ${t}`:t;al.append(h)}al.append(...els)})};draw()})();
 </script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,800&family=Figtree:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="/assets/css/noir.css?v=1">
-<script src="/assets/js/buscar.js?v=1"></script>
+<script src="/assets/js/buscar.js?v=2"></script>
+<style>/* carta grande: esquinas parejas y volteo sin cortes */
+dialog .card{clip-path:none!important;border-radius:16px!important;overflow:hidden;aspect-ratio:5/7;height:auto}
+dialog .card>.face,dialog .card>.reverso{clip-path:none!important;border-radius:13px!important;overflow:hidden;height:100%;box-sizing:border-box}
+dialog .card.flip{animation:giro .35s ease-out!important}
+@keyframes giro{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+dialog .reverso:not(:has(img))::before{content:"";width:60%;aspect-ratio:1;background:url(../assets/teams/lmc-logo.png) center/contain no-repeat}
+</style>
+<link rel="stylesheet" href="../assets/css/botones.css">
+<script>new MutationObserver(l=>{for(const m of l){const c=m.target;if(c.matches?.("dialog .card")&&[...m.addedNodes].some(n=>n.matches?.(".face,.reverso")))c.animate([{scale:"0 1"},{scale:"1 1"}],{duration:260,easing:"ease-out"})}}).observe(document.getElementById("dlg"),{childList:true,subtree:true})</script>
 </body>
 </html>
