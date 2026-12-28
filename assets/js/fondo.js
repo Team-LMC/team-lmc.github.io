@@ -1,7 +1,7 @@
 /* Team LMC · fondo vivo: cintas que siguen al cursor, hilo de avance y luz en las tarjetas */
 (function () {
   var css = document.createElement('link');
-  css.rel = 'stylesheet'; css.href = '/assets/css/fondo.css?v=9';
+  css.rel = 'stylesheet'; css.href = '/assets/css/fondo.css?v=11';
   document.head.appendChild(css);
   var quieto = matchMedia('(prefers-reduced-motion:reduce)').matches;
   var c = document.createElement('canvas'), x = c.getContext('2d');
@@ -20,24 +20,22 @@
   var tipos = ['rombo','T','E','A','M','L','M','C','tri','puntos'], piezas = [];
   for (var k = 0; k < 26; k++) piezas.push({ q: tipos[k % tipos.length], x: (k * .618 + .07) % 1, y: (k * .377 + .11) % 1,
     s: 22 + (k * 17) % 48, a: (k % 7 - 3) * .18, v: .4 + (k % 5) * .15 });
-  // logo anterior (imagen original) que se desarma en pedazos y se vuelve a armar
+  // logo anterior (imagen original) desarmado, sus piezas flotan sin volver a armarse
   var viejo = new Image();
   viejo.onload = function () { if (quieto) pintar(0); };
   viejo.src = '/assets/logo/antiguo.png';
   function logoViejo(t) {
     if (!viejo.naturalWidth) return;
-    var N = 6, lado = Math.min(w * .8, h * .65, 560), alto = lado * viejo.naturalHeight / viejo.naturalWidth;
-    var x0 = (w - lado) / 2, y0 = (h - alto) / 2, tw = viejo.naturalWidth / N, th = viejo.naturalHeight / N;
-    // 0 = armado, 1 = desarmado: ciclo de 9 s, y el scroll también lo rompe
-    var k = quieto ? .35 : Math.max((1 - Math.cos(t * .0007)) / 2, Math.min(1, scrollY / (h * 1.5)));
-    x.save(); x.globalAlpha = .17;
-    for (var i = 0; i < N * N; i++) {
-      var c2 = i % N, f = (i / N) | 0, az = Math.sin(i * 12.9898) * 43758.5453; az -= Math.floor(az);
-      var dx = (c2 - (N - 1) / 2) * lado * .16 * k + (az - .5) * 120 * k;
-      var dy = (f - (N - 1) / 2) * alto * .16 * k + Math.sin(i * 2.3 + t * .0004) * 40 * k;
-      var pw = lado / N, ph = alto / N;
-      x.save(); x.translate(x0 + (c2 + .5) * pw + dx, y0 + (f + .5) * ph + dy); x.rotate((az - .5) * 1.8 * k);
-      x.drawImage(viejo, c2 * tw, f * th, tw, th, -pw / 2, -ph / 2, pw + .5, ph + .5);
+    var N = 12, tw = viejo.naturalWidth / N, th = viejo.naturalHeight / N, m = w < 700;
+    var lado = m ? 26 : 44, franja = w * (m ? .12 : .2);
+    x.save(); x.globalAlpha = .13;
+    for (var i = 0; i < N * N; i += m ? 3 : 1) {
+      var az = Math.sin(i * 12.9898) * 43758.5453; az -= Math.floor(az);
+      var bz = Math.sin(i * 78.233) * 12543.123; bz -= Math.floor(bz);
+      var px = (i % 2 ? w - az * franja : az * franja) + Math.sin(t * .0003 + i) * 16;
+      var py = bz * h + Math.cos(t * .00035 + i * 2.3) * 24;
+      x.save(); x.translate(px, py); x.rotate(az * 6.28 + t * .00008);
+      x.drawImage(viejo, (i % N) * tw, ((i / N) | 0) * th, tw, th, -lado / 2, -lado / 2, lado, lado);
       x.restore();
     }
     x.restore();

@@ -145,3 +145,11 @@ html body main .stats .wrap{padding-block:56px}
 html body main .hv p{text-align:center}
 .hv{max-width:320px;width:100%;margin:32px auto 0}
 @media(min-width:900px){html body main section>.wrap.historia{max-width:1100px;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:56px;align-items:start}.hv{margin:0}}
+/* v16: tarjetas de miembros uniformes y sin hueco bajo Miembros */
+html body main .hm .hm-list>.cas.cas:not(#x){background:linear-gradient(165deg,#24090d,#080405)!important;border:1px solid #ffffff1a!important;border-top:3px solid var(--r)!important}
+html body main .hero section.hm.hm:not(#x){padding-block:40px 16px!important;min-height:0!important;height:auto!important;margin-bottom:0!important}
+html body main .hero .cancha:not(#x){min-height:0!important}
+html body main .hero .cancha:not(#x)>.wrap{padding-top:32px!important;padding-bottom:48px!important;min-height:0!important}
+
+/* v18: fondo visible en las orillas y muy tenue al centro, para leer bien */
+#lmc-fondo{-webkit-mask-image:linear-gradient(90deg,#000,#0003 28%,#0003 72%,#000);mask-image:linear-gradient(90deg,#000,#0003 28%,#0003 72%,#000)}
