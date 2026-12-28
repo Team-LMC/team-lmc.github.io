@@ -1,12 +1,12 @@
 /* Botones basados en el de ilyas-hadi (Uiverse.io, licencia MIT), con el rojo de Team LMC */
-:is(.btn,button.main,dialog button:not(.card),.tabs button){position:relative;isolation:isolate;overflow:hidden;background:#000!important;color:#fff!important;border:1px solid #b50f1c!important;border-radius:6px!important;font-weight:700;transition:box-shadow .25s,transform .15s}
-:is(.btn,button.main,dialog button:not(.card),.tabs button)::before,:is(.btn,button.main,dialog button:not(.card),.tabs button)::after{content:""!important;display:block!important;position:absolute;inset:auto;top:0;bottom:0;width:0;height:auto;background:#b50f1c;z-index:-1;transition:width .35s,left .35s,right .35s;clip-path:none;animation:none}
-:is(.btn,button.main,dialog button:not(.card),.tabs button)::before{left:0}
-:is(.btn,button.main,dialog button:not(.card),.tabs button)::after{right:0}
-:is(.btn,button.main,dialog button:not(.card),.tabs button):not(:disabled):is(:hover,:focus-visible,:active){box-shadow:inset 0 30px 60px -12px #f51a1a7f,inset 0 18px 36px -18px #ff00007f}
-:is(.btn,button.main,dialog button:not(.card),.tabs button):not(:disabled):is(:hover,:focus-visible,:active)::before{width:51%;left:50%}
-:is(.btn,button.main,dialog button:not(.card),.tabs button):not(:disabled):is(:hover,:focus-visible,:active)::after{width:51%;right:50%}
-:is(.btn,button.main,dialog button:not(.card),.tabs button):not(:disabled):active{transform:scale(.96)}
+:is(.btn,button.main,dialog :is(.btn,button.main,[data-open],[data-x]),.tabs button){position:relative;isolation:isolate;overflow:hidden;background:#000!important;color:#fff!important;border:1px solid #b50f1c!important;border-radius:6px!important;font-weight:700;transition:box-shadow .25s,transform .15s}
+:is(.btn,button.main,dialog :is(.btn,button.main,[data-open],[data-x]),.tabs button)::before,:is(.btn,button.main,dialog :is(.btn,button.main,[data-open],[data-x]),.tabs button)::after{content:""!important;display:block!important;position:absolute;inset:auto;top:0;bottom:0;width:0;height:auto;background:#b50f1c;z-index:-1;transition:width .35s,left .35s,right .35s;clip-path:none;animation:none}
+:is(.btn,button.main,dialog :is(.btn,button.main,[data-open],[data-x]),.tabs button)::before{left:0}
+:is(.btn,button.main,dialog :is(.btn,button.main,[data-open],[data-x]),.tabs button)::after{right:0}
+:is(.btn,button.main,dialog :is(.btn,button.main,[data-open],[data-x]),.tabs button):not(:disabled):is(:hover,:focus-visible,:active){box-shadow:inset 0 30px 60px -12px #f51a1a7f,inset 0 18px 36px -18px #ff00007f}
+:is(.btn,button.main,dialog :is(.btn,button.main,[data-open],[data-x]),.tabs button):not(:disabled):is(:hover,:focus-visible,:active)::before{width:51%;left:50%}
+:is(.btn,button.main,dialog :is(.btn,button.main,[data-open],[data-x]),.tabs button):not(:disabled):is(:hover,:focus-visible,:active)::after{width:51%;right:50%}
+:is(.btn,button.main,dialog :is(.btn,button.main,[data-open],[data-x]),.tabs button):not(:disabled):active{transform:scale(.96)}
 .tabs button[aria-selected="true"]{background:#b50f1c!important}
 /* volteo: solo un giro, sin repetir la entrada de la carta */
 dialog .card,dialog .card.flip{animation:none!important;transition:none!important}

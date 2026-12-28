@@ -247,4 +247,14 @@ $("simon").onclick=()=>go("simon",()=>{seq=[];sb.forEach(b=>b.disabled=false);ro
 .sim button{height:80px;padding:0;border-radius:10px;opacity:1}.sim [data-s="0"]{grid-column:2}.sim [data-s="1"]{grid-column:1}.sim .on{background:var(--red)}
 </style>
 <link rel="stylesheet" href="../assets/css/botones.css">
+<style>/* mismo tamaño en todos los juegos */
+html{scrollbar-gutter:stable}.juegos{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start}
+.juegos .centro{width:100%;min-width:0;box-sizing:border-box}
+.centro>section{box-sizing:border-box;width:100%;min-height:760px;padding:20px 0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:14px}.centro>section[hidden]{display:none}
+.centro canvas,.centro .consola,.centro #q,.centro .mg{width:100%;max-width:440px;box-sizing:border-box}.centro canvas{height:auto;aspect-ratio:1}
+@media(max-width:800px){.juegos{grid-template-columns:minmax(0,1fr)}.centro>section{min-height:640px}.tabs button{padding:8px 12px}}
+</style>
+<style>/* escudo pequeño y sin borde */
+.face img.clan{width:12%!important;height:auto!important;aspect-ratio:auto!important;flex:none!important;object-fit:contain!important;border:0!important;outline:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;padding:0!important;filter:none!important}
+</style>
 </body></html>
