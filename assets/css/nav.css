@@ -1,0 +1,7 @@
+/* Navegación principal de todo el sitio */
+body nav[aria-label="Principal"] a:not(.btn){font-family:Archivo,system-ui,sans-serif;font-stretch:80%;font-weight:800;border:0;box-shadow:none;border-radius:999px;padding:9px 16px;color:#f4f1e8;text-decoration:none;transition:background .15s}
+body nav[aria-label="Principal"] a:not(.btn):hover{background:#ffffff14}
+body nav[aria-label="Principal"] a:not(.btn):is([aria-current],.on){background:#e01e2b;color:#fff;box-shadow:none}
+body nav.site-nav{position:sticky;top:10px;z-index:30;width:fit-content;max-width:100%;margin:12px auto;padding:6px;gap:2px;justify-content:center;background:#160a0ef2;border:1px solid #ffffff24;border-radius:30px;box-shadow:0 10px 30px #000a}
+@media(min-width:1100px){body header nav[aria-label="Principal"]:not(.site-nav){gap:2px;padding:5px;background:#160a0e;border:1px solid #ffffff24;border-radius:999px}}
+@media(max-width:600px){body nav.site-nav{position:static;border-radius:18px}body nav.site-nav a:not(.btn){padding:7px 11px;font-size:.92rem}}
