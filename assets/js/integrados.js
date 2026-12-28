@@ -12,6 +12,7 @@
       function alto() { var h = d.body.scrollHeight; if (h > 100 && Math.abs(h - f.offsetHeight) > 4) f.style.height = Math.min(h, 4000) + 'px'; }
       new ResizeObserver(alto).observe(d.body); alto();
     });
-    f.src = f.dataset.src;
+    var io = new IntersectionObserver(function (v) { if (v[0].isIntersecting) { f.src = f.dataset.src; io.disconnect(); } });
+    io.observe(f);
   });
 })();

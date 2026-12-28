@@ -146,7 +146,7 @@ dialog input{width:100%;padding:10px 12px;margin-bottom:12px;background:#12040a;
 </head>
 <body>
 <div class="wrap">
-<header><a href="../"><img src="../assets/cartas-logo.webp" alt="Team LMC Creator Team"></a><div style="display:flex;gap:10px;align-items:center"><button id="snd">Sonido: sí</button><div class="nav-end"></div></div></header>
+<header><a href="../"><img src="../assets/cartas-logo.webp" alt="Team LMC Creator Team"></a><div style="display:flex;gap:10px;align-items:center"><button id="snd">Sonido: sí</button><div class="nav-end"></div></div></header><nav class="site-nav" aria-label="Principal"><a href="/">Inicio</a><a href="/equipo/">Equipo</a><a href="/contenido/">Contenido</a><a href="/cartas/" aria-current="page">Cartas</a><a href="/juegos/">Juegos</a><a href="/patrocinadores/">Patrocinadores</a><a href="/aplicacion/">Aplicación</a></nav>
 <p style="margin-top:16px"><a class="btn" href="../">Volver a la página principal</a></p>
 <div class="hero-c"><div><h1>Álbum de creadores</h1><p><a class="mini-link" href="../juegos/">Minijuegos: gana sobres extra →</a></p>
 <p class="sub">Abre sobres, descubre a los integrantes de Team LMC y completa la colección.</p>
@@ -319,6 +319,6 @@ dialog .reverso:not(:has(img))::before{content:"";width:60%;aspect-ratio:1;backg
 <script>/* al voltear: la carta queda plana y no se vuelve a animar la vista */
 addEventListener("click",()=>requestAnimationFrame(()=>{const r=document.querySelector(".card>.reverso");if(!r)return;const c=r.parentElement;c.classList.add("plana");const v=c.closest("dialog")||c.parentElement;v.getAnimations({subtree:true}).forEach(a=>{try{a.finish()}catch(e){}})}),true);
 </script>
-<script src="/assets/js/fondo.js?v=18" defer></script>
+<script src="/assets/js/fondo.js?v=19" defer></script>
 </body>
 </html>

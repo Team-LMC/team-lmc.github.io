@@ -190,3 +190,8 @@ html body main .hm .hm-list>.cas.cas.cas:not(#x){flex:0 0 76px;width:76px!import
 html body main .hm .hm-list>.cas.cas>.hm-av:not(#x){width:52px!important;height:52px!important;margin:0 auto!important;padding:2px!important}
 html body main .hm .hm-list>.cas.cas *:not(.hm-av):not(.hm-av *){font-size:.72rem!important;line-height:1.2!important;margin-inline:0!important;text-align:center}
 html body main .hm .hm-list>.cas.cas:not(#x) :is(small,em){display:none!important}
+
+/* v30: misma navegación en Cartas y Juegos */
+.site-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 20px;padding:12px 16px;border-bottom:1px solid #ffffff1a}
+.site-nav a{color:#fff;text-decoration:none;font-weight:700;padding:6px 0;border-bottom:2px solid transparent}
+.site-nav a:hover,.site-nav a[aria-current]{border-color:#b50f1c}
