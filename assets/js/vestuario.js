@@ -55,7 +55,7 @@
   /* Álbum: cuatro cartas al azar, con el diseño real del álbum */
   var abanico = document.querySelector('.alb-fan');
   if (abanico) {
-    var ids = ["andreus", "bandejita", "elmarco", "emcant", "gregory", "isperry", "julio", "juniors", "kirevil", "m4x", "makipow", "minicuper", "npcfome", "osha", "raul", "relam", "ringo", "rjanei", "senario", "snayerjr", "spritii", "taf", "tonyjeje", "tronx", "zansumi", "zfrixz"];
+    var ids = ["andreus", "bandejita", "elmarco", "emcant", "gregory", "isperry", "julio", "juniors", "kirevil", "m4x", "makipow", "minicuper", "npcfome", "osha", "raul", "relam", "ringo", "rjanei", "senario", "shiro", "snayerjr", "spritii", "taf", "tonyjeje", "tronx", "zansumi", "zfrixz"];
     abanico.innerHTML = '';
     abanico.removeAttribute('aria-hidden');
     for (var j = 0; j < 4 && ids.length; j++) {
