@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <title>Álbum de creadores | Team LMC</title>
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/lmc-icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/lmc-icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/lmc-apple-180.png">
+
 <meta name="description" content="Abre sobres, colecciona a los integrantes de Team LMC y sube en el top.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Team LMC">
@@ -19,7 +23,6 @@
 <meta name="twitter:description" content="Abre sobres, colecciona a los integrantes de Team LMC y sube en el top.">
 <meta name="twitter:image" content="https://team-lmc.github.io/assets/og/cartas.jpg?v=1">
 <meta name="theme-color" content="#e01e2b">
-<link rel="icon" href="../assets/favicon-32.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700&display=swap">
 <style>
 :root{--red:#e01e2b;--dark:#8e1019;--line:#2b0a10;--mut:#ffffffa8;--redd:#8e1019;--redt:#ff4a56;--k3:#12040a;--k2:#080103;--w:#fff}
@@ -312,5 +315,6 @@ dialog .reverso:not(:has(img))::before{content:"";width:60%;aspect-ratio:1;backg
 <script>/* al voltear: la carta queda plana y no se vuelve a animar la vista */
 addEventListener("click",()=>requestAnimationFrame(()=>{const r=document.querySelector(".card>.reverso");if(!r)return;const c=r.parentElement;c.classList.add("plana");const v=c.closest("dialog")||c.parentElement;v.getAnimations({subtree:true}).forEach(a=>{try{a.finish()}catch(e){}})}),true);
 </script>
+<script src="/assets/js/fondo.js?v=1" defer></script>
 </body>
 </html>

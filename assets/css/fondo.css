@@ -1,0 +1,22 @@
+:root{--r:#b50f1c;--ro:#6e0b13;--l:#ffffff1a}
+
+/* ===== Profundidad y fondo vivo en toda la web ===== */
+html{background:#050304}body{background:transparent!important}
+#lmc-fondo{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+#lmc-hilo{position:fixed;top:0;left:0;right:0;height:2px;z-index:999;background:linear-gradient(90deg,var(--ro),#ff4655);transform:scaleX(0);transform-origin:left;pointer-events:none}
+main,main .tab,main section,main .hero .cancha,main .stats,main .ph{background:transparent!important}
+main section.band{background:linear-gradient(120deg,var(--ro),var(--r))!important}
+main .hero .cancha{border-bottom:1px solid var(--l)}
+main :is(.pil,.ct,.motm-card,.alb-box,.hm,.vp,.mc,.sp,.pf-card,.pf-story,.req,.org,.eq-side){background:linear-gradient(160deg,#1a0b0ecc,#0a0506e6)!important;border:1px solid var(--l)!important;border-radius:14px!important;box-shadow:inset 0 1px 0 #ffffff14,0 24px 48px -28px #000!important}
+main :is(.pil,.ct){padding:22px!important}
+main .motm .motm-av,main .motm .motm-av.cas{background:radial-gradient(circle at 50% 40%,var(--r),#2a060a 75%)!important}
+.alb-fan .carta{background:linear-gradient(165deg,#24090d,#080405)}
+main :is(.pil,.ct,.mc,.sp,.carta,.hm-list>.cas){transition:transform .25s,border-color .25s}
+@media(hover:hover){main :is(.pil,.ct,.mc,.sp,.carta,.hm-list>.cas):hover{transform:translateY(-6px);border-color:#b50f1c!important}}
+.luz{position:relative}
+main .luz{background-image:radial-gradient(260px circle at var(--mx) var(--my),#b50f1c38,transparent 70%),linear-gradient(160deg,#1a0b0ecc,#0a0506e6)!important}
+main .hm-list>.cas.luz{background-image:url(../vestuario/camiseta-roja.webp)!important;box-shadow:0 14px 28px -12px #b50f1c99}
+main .hm-list>.cas.negra.luz{background-image:url(../vestuario/camiseta-negra.webp)!important}
+main .hm-list>.cas.blanca.luz{background-image:url(../vestuario/camiseta-blanca.webp)!important}
+main .hm-list>.cas.vacio.luz{background-image:url(../vestuario/vacio.webp)!important}
+@media(prefers-reduced-motion:reduce){main :is(.pil,.ct,.mc,.sp,.carta,.hm-list>.cas){transition:none}}

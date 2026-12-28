@@ -52,3 +52,48 @@ section.band{background:var(--r);color:var(--b);text-align:center}
 .lg-hero,.lg-band,.in-anim.lg{mix-blend-mode:normal!important;background:none!important;object-fit:contain;border:0;box-shadow:none;border-radius:0}
 .in-logo .in-anim.lg{display:block;opacity:1;visibility:visible;width:min(60vw,260px);height:auto;margin:auto}
 @media(max-width:800px){.cancha>.wrap{grid-template-columns:1fr;padding-top:28px!important;text-align:center}.cancha>.wrap>div:not(.soc){grid-row:2}.cancha .lg-hero{grid-column:1;width:180px}.cta,.soc{justify-content:center}.hm-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ===== Rework portada: plano, negro y rojo ===== */
+/* Portada: sin alto fijo (dejaba un hueco) y con titular grande */
+.hero .cancha{height:auto!important;background:var(--n);border-bottom:4px solid var(--r)}
+.hero .cancha>.wrap{padding:clamp(32px,6vw,80px) 20px 32px!important;margin-top:0;row-gap:32px}
+.hero .cancha .motto{font:800 clamp(2.2rem,5vw,4.2rem)/1.02 'Baloo 2',sans-serif!important;color:var(--b)!important;text-wrap:balance;margin:12px 0 16px!important}
+.hero .cancha .lg-hero{width:min(100%,360px);filter:none!important;animation:none!important;opacity:1!important}
+
+/* Miembros: una sola fila, sin círculos sobre las camisetas */
+.hm-list>.cas>.av,.hm-list>.cas>p,.hm-list>.cas>.go{display:none!important}
+.hm-list{grid-template-columns:repeat(7,minmax(0,1fr))!important}
+@media(max-width:1100px){.hm-list{grid-template-columns:repeat(4,minmax(0,1fr))!important}.hm-list>.vacio{grid-column:span 2;aspect-ratio:auto!important}}
+@media(max-width:700px){.hm-list{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+
+/* Videos: el visor ocupa todo el marco y las miniaturas se ven */
+.videos-team .vp{max-width:960px}
+.videos-team .vp-stage .vp-box{inset:0;left:0;transform:none;width:100%;height:100%;aspect-ratio:auto;padding:0}
+.videos-team .vp-box::before,.videos-team .vp-box::after,.videos-team .vp-tab::before,.videos-team .vp-tab::after{display:none!important}
+.videos-team .vp-tabs .vp-tab{padding:0;height:128px;width:auto;aspect-ratio:9/16;opacity:.6;background:#0e0708}
+.videos-team .vp-tabs .vp-tab.wide{aspect-ratio:16/9}
+.videos-team .vp-tabs .vp-tab[aria-selected=true]{opacity:1;border:2px solid var(--r)}
+.videos-team .vp-tab img,.videos-team .vp-tab video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block!important;opacity:1!important}
+
+/* Banner integrante del mes: camiseta a sangre, sin líneas sueltas */
+.motm .motm-card{grid-template-columns:minmax(0,320px) minmax(0,1fr);padding:0!important;gap:0;overflow:hidden;align-items:stretch;background:#0e0708}
+.motm .motm-av,.motm .motm-av.cas{position:relative;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:320px;margin:0;padding:24px!important;border:0!important;border-radius:0;background:var(--ro)!important;aspect-ratio:auto;width:auto!important}
+.motm .motm-av::before,.motm .motm-av::after{display:none!important}
+.motm .motm-av .av{width:200px;height:200px;margin:0;padding:4px;background:var(--b)}
+.motm .motm-av .av img{width:100%;height:100%;border:0;object-fit:cover;background:var(--n)}
+.motm .motm-av>b{position:static!important;transform:none!important;font:800 1.3rem 'Baloo 2',sans-serif;color:var(--b);background:none;border:0}
+.motm .motm-tx{padding:clamp(24px,4vw,48px);align-self:center}
+
+/* Banner del álbum: abanico de cartas junto al sobre */
+.alb-box{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)!important;overflow:hidden}
+.alb-fan{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:stretch}
+.alb-fan .carta{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;aspect-ratio:4/5;background:var(--n);border:1px solid var(--ro);border-top:4px solid var(--r);border-radius:8px;min-width:0;padding:8px;box-sizing:border-box;transform:none}
+.alb-fan .carta img{width:62%!important;height:auto;aspect-ratio:1;margin:0;border-radius:50%;object-fit:cover}
+.alb-fan .carta b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.85rem;color:var(--b)}
+.alb-fan .sobre{display:none}
+
+@media(max-width:800px){.motm .motm-card,.alb-box{grid-template-columns:1fr!important}.motm .motm-av{min-height:260px}.hero .cancha .lg-hero{width:180px}}
+.hm-list>.cas>.hm-av{display:none!important}
+.hm-list>.cas>small{white-space:normal!important;line-height:1.25;font-size:.75rem!important;min-height:2.5em;display:grid;place-items:center}
+main .videos-team,main .videos-team .wrap{padding-block:24px}
+@media(max-width:500px){.alb-fan{gap:8px}.alb-fan .carta{padding:4px}.alb-fan .carta b{font-size:.65rem}}
