@@ -168,11 +168,12 @@ service cloud.firestore {
         && request.resource.data.c.diff(resource.data.c).affectedKeys().size() <= 2
         && getAfter(/databases/$(database)/documents/lmc_cambio/$(request.resource.data.cambio)).data.mov == uid
         && getAfter(/databases/$(database)/documents/lmc_cambio/$(request.resource.data.cambio)).data.t == request.time;
-      allow create: if valido() && (request.resource.data.n == 1 || esAdmin());
+      allow create: if valido() && (esAdmin() || (request.resource.data.n == 1 && request.resource.data.c.size() <= 3));
       allow update: if valido()
           && (esAdmin() || (resource.data.get('day', 0) == request.resource.data.day
-              ? request.resource.data.n == resource.data.n + 1 && request.resource.data.n <= 7 + extra()
-              : request.resource.data.n == 1));
+              ? request.resource.data.n == resource.data.n + 1 && request.resource.data.n <= 4 + extra()
+              : request.resource.data.n == 1)
+              && request.resource.data.c.diff(resource.data.c).affectedKeys().size() <= 3);
     }
 
     // Minijuegos: puntos, récords y canjes
@@ -248,21 +249,7 @@ service cloud.firestore {
     // NUEVO: tabla de invitados (sesión anónima)
     match /lmc_top_inv/{uid} {
       allow read: if true;
-      allow create, update: if request.auth != null && request.auth.token.firebase.sign_in_provider == 'anonymous'
-                    && uid == request.auth.uid
-                    && request.resource.data.keys().hasOnly(['uid','n','h','l','d','p','f','deco','ban','color','bio','links','t','mu','dm'])
-                    && request.resource.data.uid == uid
-                    && request.resource.data.n is string && request.resource.data.n.size() >= 2 && request.resource.data.n.size() <= 30
-                    && request.resource.data.h is int && request.resource.data.h >= 0 && request.resource.data.h <= 10000
-                    && request.resource.data.l is int && request.resource.data.l >= 0 && request.resource.data.l <= 10000
-                    && request.resource.data.d is int && request.resource.data.d >= 0 && request.resource.data.d <= 500
-                    && request.resource.data.get('mu', 0) is int && request.resource.data.get('dm', 0) is int
-                    && request.resource.data.p is int && request.resource.data.p >= 0 && request.resource.data.p <= 1000000
-                    && request.resource.data.f is string && request.resource.data.f.size() <= 40000
-                    && (request.resource.data.f == '' || request.resource.data.f.matches('data:image/jpeg;base64,[A-Za-z0-9+/=]+'))
-                    && request.resource.data.bio is string && request.resource.data.bio.size() <= 120
-                    && request.resource.data.links is map && request.resource.data.links.size() <= 7
-                    && request.resource.data.t == request.time;
+      allow create, update: if false; // los invitados ya no entran al top
       allow delete: if esAdmin() || (request.auth != null && uid == request.auth.uid);
     }
 

@@ -5,7 +5,7 @@
 ["¿Cuándo nació el team?","En septiembre de 2024, con 3 integrantes y la meta de jugar Premier de Valorant.","/#historia","historia valorant origen"],
 ["¿Quiénes están en el equipo?","Zansumi, TheAndreusPR, zFRIXZ, Spritii y Tronx_346.","/equipo/","miembros integrantes zansumi andreus zfrixz spritii tronx"],
 ["¿Quién es el más nuevo?","Tronx_346, que llegó en octubre de 2026.","/equipo/tronx346/","reciente tronx"],
-["¿Cómo consigo cartas?","Tienes de 4 a 7 sobres gratis cada día en el álbum.","/cartas/","album sobres coleccion"],
+["¿Cómo consigo cartas?","Tienes de 2 a 4 sobres gratis cada día en el álbum.","/cartas/","album sobres coleccion"],
 ["¿Cómo gano sobres extra?","Junta puntos en los minijuegos: 1 sobre por 60, 2 por 110 o 3 por 150. Máximo 6 al día.","/juegos/","puntos snake trivia stick hero minijuegos canje"],
 ["¿Con quién colabora el team?","Con P.A.C.T.O a Muerte en las cartas.","/cartas/","pacto colaboracion"],
 ["¿Quieres patrocinar al team?","Aquí está la información para marcas.","/patrocinadores/","patrocinio marca sponsor"],

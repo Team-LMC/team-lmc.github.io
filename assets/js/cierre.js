@@ -5,8 +5,7 @@ new MutationObserver(watch).observe(document.body,{childList:true});watch();
 const guide=()=>{const p=$("stage").querySelector(".pack");if(p&&!seen("lmc-tuto"))p.classList.add("nuevo")};
 new MutationObserver(guide).observe($("stage"),{childList:true});guide();
 new MutationObserver(ms=>ms.forEach(({target:t,type})=>{if(type==="childList"){if(t===$("stage")&&t.querySelector(".card.back")&&!seen("lmc-tuto")){say("Toca cada carta para voltearla. Vuelve a tocarla y pulsa «Dar la vuelta» para ver su team.");mark("lmc-tuto")}return}
-const r=(t.className.match(/\br([3-6])\b/)||[])[1];if(!r||!t.classList.contains("flip")||t.dataset.wow)return;t.dataset.wow=1;
-const d=document.createElement("dialog");d.className="wow";d.style.setProperty("--c",COL[r]);d.innerHTML=`<b>¡${R[r]}!</b>`;d.onclick=()=>d.close();d.onclose=()=>d.remove();document.body.append(d);d.showModal();setTimeout(()=>d.open&&d.close(),2200)})).observe($("stage"),{subtree:true,childList:true,attributes:true,attributeFilter:["class"]});
+})).observe($("stage"),{subtree:true,childList:true,attributes:true,attributeFilter:["class"]});
 const LOGOS={"Team LMC":LOGO,"El Sindicato":"../assets/teams/sindicato.png","La Corporación":"../assets/teams/corporacion.png","P.A.C.T.O a Muerte":"../assets/avatars/guests/pacto.png"};
 const base=show;show=function(m,r){base(m,r);if(r<0)return;const dl=$("dlg"),card=dl.querySelector(".card");if(!card)return;
 const team=M.includes(m)?"Team LMC":m[7]||"Desconocido",btn=document.createElement("button");btn.textContent="Dar la vuelta";let front=null;
