@@ -315,6 +315,6 @@ dialog .reverso:not(:has(img))::before{content:"";width:60%;aspect-ratio:1;backg
 <script>/* al voltear: la carta queda plana y no se vuelve a animar la vista */
 addEventListener("click",()=>requestAnimationFrame(()=>{const r=document.querySelector(".card>.reverso");if(!r)return;const c=r.parentElement;c.classList.add("plana");const v=c.closest("dialog")||c.parentElement;v.getAnimations({subtree:true}).forEach(a=>{try{a.finish()}catch(e){}})}),true);
 </script>
-<script src="/assets/js/fondo.js?v=5" defer></script>
+<script src="/assets/js/fondo.js?v=6" defer></script>
 </body>
 </html>

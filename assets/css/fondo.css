@@ -109,3 +109,12 @@ html body main .videos-team .vp-tabs .vp-tab{width:100%;height:auto;aspect-ratio
 html body main .videos-team .vp-tabs .vp-tab.wide{grid-column:span 2;aspect-ratio:16/9}
 }
 html body main .videos-team .vp-tab{border-radius:12px}
+
+/* v11: sin tarjetas, el contenido va directo sobre el fondo */
+html body main :is(.pil,.ct,.motm-card,.alb-box,.hm,.vp,.mc,.sp,.pf-card,.pf-story,.req,.org,.eq-side,.hero-c,.luz,section.band,section.band>.wrap,.grow .box,.hm-list>.cas){background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important}
+@media(hover:hover){html body main :is(.pil,.ct,.mc,.sp,.hm-list>.cas):hover{transform:translateY(-4px)}}
+/* orden común de secciones */
+main section:not(.hero)>.wrap{max-width:1160px;margin-inline:auto}
+main section>.wrap.historia{max-width:760px}
+main .sh{text-align:center;margin-inline:auto}
+main .sh h2::after{margin-inline:auto}
