@@ -1,7 +1,7 @@
 /* Team LMC · fondo vivo: cintas que siguen al cursor, hilo de avance y luz en las tarjetas */
 (function () {
   var css = document.createElement('link');
-  css.rel = 'stylesheet'; css.href = '/assets/css/fondo.css?v=11';
+  css.rel = 'stylesheet'; css.href = '/assets/css/fondo.css?v=12';
   document.head.appendChild(css);
   var quieto = matchMedia('(prefers-reduced-motion:reduce)').matches;
   var c = document.createElement('canvas'), x = c.getContext('2d');

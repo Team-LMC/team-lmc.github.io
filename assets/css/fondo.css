@@ -153,3 +153,12 @@ html body main .hero .cancha:not(#x)>.wrap{padding-top:32px!important;padding-bo
 
 /* v18: fondo visible en las orillas y muy tenue al centro, para leer bien */
 #lmc-fondo{-webkit-mask-image:linear-gradient(90deg,#000,#0003 28%,#0003 72%,#000);mask-image:linear-gradient(90deg,#000,#0003 28%,#0003 72%,#000)}
+/* v19: barra de desplazamiento propia */
+html::-webkit-scrollbar,body::-webkit-scrollbar,*::-webkit-scrollbar{width:10px;height:10px}
+*::-webkit-scrollbar-track{background:#050304}
+*::-webkit-scrollbar-thumb{background:linear-gradient(#ff4655,#6e0b13)!important;border:2px solid #050304!important;border-radius:10px!important}
+*::-webkit-scrollbar-thumb:hover{background:#ff4655!important}
+*::-webkit-scrollbar-button{display:none}
+html,body,*{scrollbar-width:auto!important;scrollbar-color:auto!important}
+@supports not selector(::-webkit-scrollbar){html,body,*{scrollbar-width:thin!important;scrollbar-color:#b50f1c #050304!important}}
+.vp-tabs::-webkit-scrollbar{height:6px}
