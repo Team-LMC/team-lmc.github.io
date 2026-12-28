@@ -26,5 +26,5 @@ else if(mode==="verifyEmail"||mode==="recoverEmail"){say("Confirma la acción",m
 $("go").onclick=async()=>{$("go").disabled=true;try{await A.applyActionCode(auth,code);$("go").hidden=true;say("Listo","El cambio quedó confirmado. Vuelve a la pestaña donde estabas.")}catch{bad()}}}
 else bad();
 }catch{bad()}
-</script><script src="/assets/js/fondo.js?v=6" defer></script>
+</script><script src="/assets/js/fondo.js?v=9" defer></script>
 </body></html>
