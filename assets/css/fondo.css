@@ -76,3 +76,36 @@ html body :has(>table.podio),html body :has(>table>#top){overflow-x:auto}
 .cara-lmc img{width:66%}.cara-lmc h3{margin:0;font:800 1.3rem 'Baloo 2',sans-serif}.cara-lmc p{margin:0;color:#ffffffb3;font-size:.8rem}
 @keyframes lmc-brillo{to{background-position:-300% 0}}
 @media(prefers-reduced-motion:reduce){.card.rlmc{animation:none}}
+
+/* ===== Logo de la barra: sin recorte circular ===== */
+html body .brand img,html body .fbrand img{border-radius:0;clip-path:none;object-fit:contain;width:auto;background:none;overflow:visible}
+
+/* ===== Secciones grandes: directo sobre el fondo, sin ventana ===== */
+html body main :is(.hm,.vp,.eq-side,.pf-story,.why),html body .centro.panel,html body .lado.panel,html body .mesa .panel{background:none!important;border:0!important;box-shadow:none!important}
+
+/* ===== Piezas pequeñas: vidrio líquido ===== */
+html body :is(.pil,.ct,.mc,.sp,.req,.org,.pf-card,.motm-card,.alb-box,.hero-c,details),html body main section.band>.wrap,html body main .alb-fan .carta{
+background:linear-gradient(135deg,#ffffff12,#ffffff03 45%,#ffffff0a)!important;
+-webkit-backdrop-filter:blur(7px) saturate(170%);backdrop-filter:blur(7px) saturate(170%);
+border:1px solid #ffffff24!important;border-radius:20px!important;
+box-shadow:inset 0 1px 0 #ffffff3d,inset 0 -1px 0 #ffffff12,0 18px 40px -26px #000!important}
+html body main .hm-list>.cas,html body main .hm-list>.cas.negra,html body main .hm-list>.cas.blanca,html body main .hm-list>.cas.vacio,html body main .hm-list>.cas.luz{
+background-image:radial-gradient(200px circle at var(--mx,50%) var(--my,0%),#b50f1c33,transparent 70%),linear-gradient(135deg,#ffffff14,#ffffff03 50%,#ffffff0a)!important;background-color:transparent!important;
+-webkit-backdrop-filter:blur(7px) saturate(170%);backdrop-filter:blur(7px) saturate(170%);border:1px solid #ffffff24!important;border-radius:20px;box-shadow:inset 0 1px 0 #ffffff3d}
+main .hm{padding-top:28px;padding-bottom:12px}
+
+/* ===== Videos: reproductor a la izquierda, lista a la derecha ===== */
+@media(min-width:900px){
+html body main .videos-team .vp{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);grid-template-rows:auto auto auto 1fr;column-gap:32px;max-width:1080px;align-items:start}
+html body main .videos-team .vp:has(.vp-stage.wide){grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+html body main .videos-team .vp-h{grid-column:1/-1}
+html body main .videos-team .vp-stage{grid-column:1;grid-row:2/5}
+html body main .videos-team .vp-stage:not(.wide){height:auto;aspect-ratio:9/16}
+html body main .videos-team .vp-info{grid-column:2;grid-row:2;margin-top:0}
+html body main .videos-team .vp-bar{grid-column:2;grid-row:3}
+html body main .videos-team .vp-arrows{display:none}
+html body main .videos-team .vp-tabs{grid-column:2;grid-row:4;display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px;max-height:470px;overflow-y:auto;align-content:start;padding:2px}
+html body main .videos-team .vp-tabs .vp-tab{width:100%;height:auto;aspect-ratio:9/16}
+html body main .videos-team .vp-tabs .vp-tab.wide{grid-column:span 2;aspect-ratio:16/9}
+}
+html body main .videos-team .vp-tab{border-radius:12px}
