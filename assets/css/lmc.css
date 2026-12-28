@@ -40,3 +40,6 @@ form:has(input[type=color]){width:100%;max-width:640px;margin-inline:auto}form:h
 section.band{background:var(--r);color:var(--b);text-align:center}
 @media(max-width:700px){main section{padding-block:40px}.cancha picture img{max-height:48vh}.cta a{flex:1 1 100%;text-align:center}.hm-list{grid-template-columns:repeat(2,minmax(0,1fr))}.lg{margin-inline:auto}}
 @media(prefers-reduced-motion:reduce){.lg-hero,.lg-band{animation:none}}
+/* logos con transparencia real */
+.lg-hero,.lg-band,.in-anim.lg{mix-blend-mode:normal!important;background:none!important;object-fit:contain;border:0;box-shadow:none;border-radius:0}
+.in-logo .in-anim.lg{display:block;opacity:1;visibility:visible;width:min(60vw,260px);height:auto;margin:auto}

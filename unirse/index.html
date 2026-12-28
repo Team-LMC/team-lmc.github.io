@@ -42,10 +42,9 @@
 <link rel="stylesheet" href="assets/css/perfil.css?v=40">
 </head>
 <body id="top">
-<div id="intro" role="dialog" aria-label="Bienvenida a Team LMC"><div class="in-bg" id="inBg" aria-hidden="true"></div><div class="in-box"><div class="in-logo" id="inLogo"><video class="in-anim" autoplay muted loop playsinline preload="auto" aria-label="Logo animado de Team LMC"><source src="assets/animacion.webm" type="video/webm"><source src="assets/animacion.mp4" type="video/mp4"></video><img class="in-still" src="assets/avatars/teamlmc.png" alt="Logo de Team LMC"></div><h1 class="vh">Team LMC</h1><p class="in-tag">Creado por creadores para creadores de contenido</p><p class="in-chips"><span>Semi esports</span><span>Creación de contenido</span><span>Comunidad</span></p><button type="button" class="in-btn" id="inGo">Click para conocernos<i class="fa-solid fa-arrow-right"></i></button></div></div>
+<div id="intro" role="dialog" aria-label="Bienvenida a Team LMC"><div class="in-bg" id="inBg" aria-hidden="true"></div><div class="in-box"><div class="in-logo ready" id="inLogo"><img class="lg in-anim" src="/assets/logo/rojo.webp" width="360" height="360" alt="Logo de Team LMC"></div><h1 class="vh">Team LMC</h1><p class="in-tag">Creado por creadores para creadores de contenido</p><p class="in-chips"><span>Semi esports</span><span>Creación de contenido</span><span>Comunidad</span></p><button type="button" class="in-btn" id="inGo">Click para conocernos<i class="fa-solid fa-arrow-right"></i></button></div></div>
 <script>(function(){var h=document.documentElement,i=document.getElementById('intro'),seen=null;try{seen=sessionStorage.getItem('lmc-intro')}catch(e){}if(seen){i.remove()}else{h.classList.add('lock')}
 if(!seen)i.addEventListener('click',function(){try{sessionStorage.setItem('lmc-intro','1')}catch(e){}i.classList.add('go');h.classList.remove('lock');dispatchEvent(new Event('introclick'));setTimeout(function(){i.remove();dispatchEvent(new Event('introdone'))},800)})})()</script>
-<script>(function(){var w=document.getElementById('inLogo');if(!w)return;var v=w.querySelector('video'),d=0;function ok(){if(!d){d=1;w.classList.add('ready')}}function fb(){if(!d){d=1;w.classList.add('fb','ready')}}v.addEventListener('playing',ok);v.addEventListener('error',fb);var p=v.play&&v.play();if(p&&p.catch)p.catch(function(){});setTimeout(fb,3500)})()</script>
 <script>(function(){var el=document.getElementById('inBg');if(!el)return;var IDS=["jEBvrShQpSI", "nMFB6raGp88", "9hJJOw5A2Jc", "P48WBJ_NKto", "SjP2DJrgfmg", "daWVRtmsmTc", "kEF9swp9Dqw", "k6MtEjmN5zo", "gy-RBsES9Aw", "RDp1EV1QDeQ", "LMukwfKnHo4", "MR9g-jdjFlo", "x5poaSgVxro", "rJLSwOzymhM", "Qmz0Szrih2w", "RV_5ZqF2KYo", "pT9YYfUp8SQ", "_JusN39_3Ys", "FCIssvwC7Kk", "FQqg_FZPP4Q", "ehaIvwu6S5o", "5RAgk4ogXac", "dLiJ-WuzYCE", "_pyVtVpSe_I", "fnF8nFIpHXc", "IYc0dABhKEM"],N=(window.matchMedia&&matchMedia('(max-width:700px)').matches?3:7),used={},tiles=[];
 function pick(){var t=0,id;do{id=IDS[Math.floor(Math.random()*IDS.length)]}while(used[id]&&++t<40);return id}
 function place(d){d.style.cssText='--x:'+(Math.random()*100-18)+'%;--y:'+(Math.random()*100-18)+'%;--s:'+(30+Math.random()*16)+'vmax;--r:'+(Math.random()*12-6)+'deg;--dl:'+(Math.random()*-12)+'s'}
@@ -370,8 +369,8 @@ var k=0,iv=setInterval(function(){if(!document.getElementById('intro')){clearInt
 <script src="../assets/js/anim.js?v=30"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,800&family=Figtree:wght@400;600;700&display=swap">
 <script src="/assets/js/buscar.js?v=2"></script>
-<link rel="stylesheet" href="assets/css/lmc.css?v=3">
+<link rel="stylesheet" href="assets/css/lmc.css?v=4">
 <script src="assets/js/vestuario.js?v=3" defer></script>
-<link rel="stylesheet" href="../assets/css/botones.css">
+<link rel="stylesheet" href="../assets/css/botones.css?v=2">
 </body>
 </html>

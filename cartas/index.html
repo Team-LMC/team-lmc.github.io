@@ -300,7 +300,7 @@ dialog .card.flip{animation:giro .35s ease-out!important}
 @keyframes giro{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 dialog .reverso:not(:has(img))::before{content:"";width:60%;aspect-ratio:1;background:url(../assets/teams/lmc-logo.png) center/contain no-repeat}
 </style>
-<link rel="stylesheet" href="../assets/css/botones.css">
+<link rel="stylesheet" href="../assets/css/botones.css?v=2">
 <script>new MutationObserver(l=>{for(const m of l){const c=m.target;if(c.matches?.("dialog .card")&&[...m.addedNodes].some(n=>n.matches?.(".face,.reverso")))c.animate([{scale:"0 1"},{scale:"1 1"}],{duration:260,easing:"ease-out"})}}).observe(document.getElementById("dlg"),{childList:true,subtree:true})</script>
 <style>/* escudo pequeño y sin borde */
 .face img.clan{width:12%!important;height:auto!important;aspect-ratio:auto!important;flex:none!important;object-fit:contain!important;border:0!important;outline:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;padding:0!important;filter:none!important}

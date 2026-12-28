@@ -10,3 +10,8 @@
 .tabs button[aria-selected="true"]{background:#b50f1c!important}
 /* volteo: solo un giro, sin repetir la entrada de la carta */
 dialog .card,dialog .card.flip{animation:none!important;transition:none!important}
+/* ventana de perfil: una sola columna y cerrar pequeño arriba a la derecha */
+dialog:is(.pfm,.fbd)[open]{display:block!important;position:fixed;inset:0;margin:auto;width:min(94vw,500px)!important;height:fit-content;max-height:90dvh;overflow:auto;padding:56px 16px 16px!important;box-sizing:border-box}
+dialog :is(.fbd-x,[aria-label="Cerrar"],button:has(>.fa-xmark,>.fa-times,>.fa-x)){position:absolute!important;top:10px!important;right:10px!important;left:auto!important;bottom:auto!important;width:36px!important;height:36px!important;min-width:0!important;margin:0!important;padding:0!important;display:grid!important;place-items:center;border-radius:50%!important;border:1px solid #ffffff40!important;background:#000!important;color:#fff!important;z-index:5}
+dialog .fbd-x:hover{background:#b50f1c!important}
+dialog:is(.pfm,.fbd) :is(.pfc,.pfp){width:100%!important;max-width:100%;margin:0 auto!important;box-sizing:border-box}
