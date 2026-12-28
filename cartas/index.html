@@ -143,10 +143,11 @@ dialog input{width:100%;padding:10px 12px;margin-bottom:12px;background:#12040a;
 <meta name="twitter:description" content="Abre sobres gratis, colecciona a los creadores y sube en la tabla.">
 <meta name="twitter:image" content="https://team-lmc.github.io/assets/og/v2/cartas-x.png">
 <meta name="twitter:image:alt" content="Álbum de cartas | Team LMC ™">
+<style>html{scrollbar-gutter:stable}</style>
 </head>
 <body>
 <div class="wrap">
-<header><a href="../"><img src="../assets/cartas-logo.webp" alt="Team LMC Creator Team"></a><div style="display:flex;gap:10px;align-items:center"><button id="snd">Sonido: sí</button><div class="nav-end"></div></div></header><nav class="site-nav" aria-label="Principal"><a href="/">Inicio</a><a href="/equipo/">Equipo</a><a href="/contenido/">Contenido</a><a href="/cartas/" aria-current="page">Cartas</a><a href="/juegos/">Juegos</a><a href="/patrocinadores/">Patrocinadores</a><a href="/aplicacion/">Aplicación</a></nav>
+<header><a href="../"><img src="../assets/cartas-logo.webp" alt="Team LMC Creator Team"></a><div style="display:flex;gap:10px;align-items:center"><div class="nav-end"></div></div></header><nav class="site-nav" aria-label="Principal"><a href="/">Inicio</a><a href="/equipo/">Equipo</a><a href="/contenido/">Contenido</a><a href="/cartas/" aria-current="page">Cartas</a><a href="/juegos/">Juegos</a><a href="/patrocinadores/">Patrocinadores</a><a href="/aplicacion/">Aplicación</a></nav>
 <p style="margin-top:16px"><a class="btn" href="../">Volver a la página principal</a></p>
 <div class="hero-c"><div><h1>Álbum de creadores</h1><p><a class="mini-link" href="../juegos/">Minijuegos: gana sobres extra →</a></p>
 <p class="sub">Abre sobres, descubre a los integrantes de Team LMC y completa la colección.</p>
@@ -162,7 +163,7 @@ dialog input{width:100%;padding:10px 12px;margin-bottom:12px;background:#12040a;
 <p id="msg" role="status"></p>
 <p id="left" class="sub"></p>
 <div id="guest"><input id="gname" maxlength="30" placeholder="Tu nombre" aria-label="Tu nombre"><button id="gplay">Jugar sin cuenta</button><p style="flex-basis:100%;margin:4px 0 0;font-size:.85rem;color:#ffc233">⚠️ Si pierdes tu nombre o se borran los datos de tu navegador, pierdes tu progreso. Es más seguro iniciar sesión con Google.</p></div>
-<div class="acc"><button class="main" id="open">Abrir sobre</button><button id="prof" hidden>Editar perfil</button></div>
+<div class="acc"><button class="main" id="open">Abrir sobre</button><button id="prof" hidden>Editar perfil</button><button id="snd">Sonido: sí</button></div>
 </section>
 <section id="p-col" hidden>
 <h2>Tu colección</h2>
@@ -231,13 +232,14 @@ function score(col=own){let h=0,l=0,d=0,p=0,mu=0,dm=0;Object.entries(col).filter
 /* TEMPORADAS: el top empieza de cero cada día DIA_CIERRE a las 00:00 (hora del centro de México). El álbum NO se borra.
    Si cambias DIA_CIERRE (1 a 28), cambia también el 20 en firestore.rules */
 const DIA_CIERRE=20;
+const PRIMERA=2026*12+12+1; // primera temporada (hasta el 20 de enero de 2027): conserva el top anterior
 const temporada=()=>{const x=new Date(Date.now()-216e5);return x.getUTCFullYear()*12+x.getUTCMonth()+1+(x.getUTCDate()>=DIA_CIERRE?1:0)};
 const finTemporada=()=>{const t=temporada()-1;return Date.UTC(Math.floor(t/12),t%12,DIA_CIERRE,6)};
 function publish(nuevas=[]){const u=db.auth.currentUser,f=db.fs,ref=f.doc(db.db,"lmc_top",uid),s=temporada();
 return f.runTransaction(db.db,async tx=>{const a=(await tx.get(ref)).data()||{},sc=a.s===s?JSON.parse(JSON.stringify(a.sc||{})):{};
 nuevas.forEach(([m,r])=>{if(m[0]==="lmc")return;(sc[m[0]]=sc[m[0]]||{})[r]=(sc[m[0]][r]||0)+1});
-const foto=photo||a.f;tx.set(ref,{uid,n:(u.displayName||"Jugador").slice(0,30),...score(sc),...(foto?{f:foto}:{}),s,sc,t:f.serverTimestamp()})}).then(()=>top10(db))}
-function top10(o){const f=o.fs,s=temporada();return f.getDocs(f.query(f.collection(o.db,"lmc_top"),f.where?f.where("s","==",s):f.orderBy("s","desc"),f.limit(300))).then(q=>{$("top").textContent="";q.docs.map(x=>x.data()).filter(d=>d.s===s&&d.d>0).sort((a,b)=>b.h-a.h||b.l-a.l||b.p-a.p).forEach((d,i)=>{const tr=$("top").insertRow();[i+1,d.n,d.mu??"–",d.dm??"–",d.h,d.l,d.d,d.p].forEach(v=>tr.insertCell().textContent=v);if(d.f?.startsWith("data:image/jpeg;base64,")){const im=new Image();im.src=d.f;im.alt="";im.className="av";tr.cells[1].prepend(im)}});$("tmsg").textContent=!$("top").rows.length?"Nueva temporada: abre un sobre y sé el primero.":""})}
+const foto=photo||a.f;tx.set(ref,{uid,n:(u.displayName||"Jugador").slice(0,30),...score(s===PRIMERA?own:sc),...(foto?{f:foto}:{}),s,sc,t:f.serverTimestamp()})}).then(()=>top10(db))}
+function top10(o){const f=o.fs,s=temporada();return f.getDocs(f.query(f.collection(o.db,"lmc_top"),s===PRIMERA?f.orderBy("h","desc"):f.where?f.where("s","==",s):f.orderBy("s","desc"),f.limit(300))).then(q=>{$("top").textContent="";q.docs.map(x=>x.data()).filter(d=>(d.s===s||s===PRIMERA&&d.s===undefined)&&d.d>0).sort((a,b)=>b.h-a.h||b.l-a.l||b.p-a.p).forEach((d,i)=>{const tr=$("top").insertRow();[i+1,d.n,d.mu??"–",d.dm??"–",d.h,d.l,d.d,d.p].forEach(v=>tr.insertCell().textContent=v);if(d.f?.startsWith("data:image/jpeg;base64,")){const im=new Image();im.src=d.f;im.alt="";im.className="av";tr.cells[1].prepend(im)}});$("tmsg").textContent=!$("top").rows.length?"Nueva temporada: abre un sobre y sé el primero.":""})}
 function sync(o){const u=o.auth.currentUser;if(u.uid===uid)return Promise.resolve();return loading=loading||o.fs.getDoc(o.fs.doc(o.db,"lmc_album",u.uid)).then(s=>{const d=s.exists()?s.data():{};o.fs.getDoc(o.fs.doc(o.db,"lmc_juego",u.uid)).then(g=>{const x=g.data();extra=x&&x.exd===today()?x.ex:0;status()}).catch(()=>{});own=d.c||{};day=d.day||0;used=d.n||0;uid=u.uid;db=o;photo="";draw();status();o.fs.getDoc(o.fs.doc(o.db,"lmc_top",uid)).then(t=>{photo=t.exists()&&t.data().f||""}).catch(()=>{}).then(()=>{if(Object.keys(own).length)publish().catch(fail)})}).finally(()=>loading=null)}
 let tActual=temporada();
 function reloj(){const fin=finTemporada(),q=Math.max(0,Math.floor((fin-Date.now())/1000)),dos=n=>String(n).padStart(2,"0");
@@ -255,10 +257,15 @@ try{if(uid)await db.fs.setDoc(db.fs.doc(db.db,"lmc_album",uid),{uid,c:next,day:d
 own=next;day=d;used=n;if(uid)publish(cards).catch(fail);
 if(!$("stage").querySelector(".pack"))pack();abreSobre($("stage").firstChild,()=>{beep(180);
 setTimeout(()=>{let hidden=3;$("stage").innerHTML="";cards.forEach(([m,r],i)=>{const b=document.createElement("button");b.className="card back";b.setAttribute("aria-label","Voltear carta");b.innerHTML=`<img src="../assets/mascota-lmc.webp?v=2" alt="">`;
-b.onclick=()=>{b.className=`card flip r${r}`;b.setAttribute("aria-label",r==="lmc"?"Carta LMC":`${m[1]}, ${R[r]}`);b.innerHTML=r==="lmc"?caraLMC:face(m,r,`<b>${R[r]}${fresh[i]?" · Nueva":""}</b>`);beep();cine(m,r);setTimeout(()=>b.onclick=r==="lmc"?null:()=>show(m,r),350);if(r==="lmc")say("¡Te salió la CARTA LMC!");if(!--hidden){busy=false;draw();status()}};$("stage").append(b);if(!matchMedia("(prefers-reduced-motion:reduce)").matches){const s=$("stage").getBoundingClientRect(),c=b.getBoundingClientRect(),dx=s.x+s.width/2-c.x-c.width/2,dy=s.y+s.height/2-c.y-c.height/2;b.animate([{transform:`translate(${dx}px,${dy+70}px) scale(.55)`,opacity:0},{transform:`translate(${dx*.5}px,${dy-80}px) rotate(${(i-1)*16}deg) scale(1.18)`,opacity:1,offset:.45},{transform:"translateY(8px) scale(1.04,.95)",offset:.8},{transform:"none"}],{duration:700,delay:i*160,fill:"backwards",easing:"cubic-bezier(.3,.6,.3,1)"})}})},500)})}
+b.onclick=()=>{b.onclick=null;girar(b,()=>{b.className=`card flip r${r}`;b.setAttribute("aria-label",r==="lmc"?"Carta LMC":`${m[1]}, ${R[r]}`);b.innerHTML=r==="lmc"?caraLMC:face(m,r,`<b>${R[r]}${fresh[i]?" · Nueva":""}</b>`);beep()},()=>{if(r==="lmc")say("¡Te salió la CARTA LMC!");else b.onclick=()=>show(m,r);setTimeout(()=>cine(m,r),450);if(!--hidden){busy=false;draw();status()}})};$("stage").append(b);if(!matchMedia("(prefers-reduced-motion:reduce)").matches){const s=$("stage").getBoundingClientRect(),c=b.getBoundingClientRect(),dx=s.x+s.width/2-c.x-c.width/2,dy=s.y+s.height/2-c.y-c.height/2;b.animate([{transform:`translate(${dx}px,${dy+70}px) scale(.55)`,opacity:0},{transform:`translate(${dx*.5}px,${dy-80}px) rotate(${(i-1)*16}deg) scale(1.18)`,opacity:1,offset:.45},{transform:"translateY(8px) scale(1.04,.95)",offset:.8},{transform:"none"}],{duration:700,delay:i*160,fill:"backwards",easing:"cubic-bezier(.3,.6,.3,1)"})}})},500)})}
 const quieto=()=>matchMedia("(prefers-reduced-motion:reduce)").matches;
 function abreSobre(p,sigue){const abre=()=>{p.classList.add("tear");sigue()};if(quieto())return abre();const k=[];for(let i=0;i<12;i++)k.push({translate:`${(i%2?1:-1)*i*.7}px 0`,rotate:`${(i%2?1:-1)*i*.35}deg`,scale:`${1+i*.012}`,filter:`brightness(${1+i*.07}) drop-shadow(0 0 ${i*4}px #ff4a56)`});
 const a=p.animate(k,{duration:850,easing:"ease-in"});a.onfinish=()=>{const l=document.createElement("div");l.className="destello";document.body.append(l);setTimeout(()=>l.remove(),600);abre()}}
+/* la carta gira: se ve el dorso, queda de canto y aparece el frente */
+function girar(el,cambiar,despues){if(quieto()){cambiar();despues&&despues();return}
+const t=(y,a,z)=>`perspective(900px) translateY(${a}px) scale(${z}) rotateY(${y}deg)`;
+const ida=el.animate([{transform:t(0,0,1),filter:"brightness(1)"},{transform:t(90,-28,1.14),filter:"brightness(.45)"}],{duration:300,easing:"cubic-bezier(.5,0,.9,.5)",fill:"forwards"});
+ida.onfinish=()=>{cambiar();const vuelta=el.animate([{transform:t(-90,-28,1.14),filter:"brightness(1.9)"},{transform:t(12,-14,1.1),filter:"brightness(1.2)",offset:.65},{transform:t(0,0,1),filter:"brightness(1)"}],{duration:520,easing:"ease-out"});ida.cancel();vuelta.onfinish=()=>despues&&despues()}}
 function cine(m,r){const lmc=r==="lmc";if(quieto()||(!lmc&&r<2))return;const d=document.createElement("dialog");d.className="cine";d.style.setProperty("--c",lmc?"#ff4a56":COL[r]);
 let chispas="";for(let i=0;i<36;i++)chispas+=`<i style="--a:${i*10}deg;--d:${25+Math.random()*30}vmax;--t:${1.2+Math.random()*.6}s"></i>`;
 d.innerHTML=`<span class="rayos"></span>${chispas}<div class="card ${lmc?"":"r"+r}">${lmc?caraLMC:face(m,r)}</div><b>${lmc?"CARTA LMC":R[r]}</b><small>Toca para continuar</small>`;
@@ -303,9 +310,9 @@ LMCFB.load().then(o=>top10(o)).catch(fail);
 </script>
 
 <script src="../assets/js/coleccion.js?v=6"></script>
-<script src="../assets/js/invitados.js?v=44"></script>
+<script src="../assets/js/invitados.js?v=45"></script>
 <script>document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>document.querySelectorAll(".tabs button").forEach(x=>{x.setAttribute("aria-selected",x===b);document.getElementById(x.dataset.t).hidden=x!==b}));</script>
-<script src="../assets/js/cierre.js?v=8"></script>
+<script src="../assets/js/cierre.js?v=9"></script>
 <script src="../assets/js/efectos.js?v=3"></script>
 <script src="../assets/js/anim.js?v=34"></script>
 <script src="../assets/js/mesa.js?v=1"></script>
@@ -363,5 +370,6 @@ dialog.cine[open]{display:flex;flex-direction:column;align-items:center;justify-
 </style>
 <script src="/assets/js/fondo.js?v=19" defer></script>
 <script src="/assets/js/enlaces.js?v=50" defer></script>
+<link rel="stylesheet" href="../assets/css/seccion.css?v=1">
 </body>
 </html>

@@ -145,8 +145,8 @@ dialog input{width:100%;padding:10px 12px;margin-bottom:12px;background:#12040a;
 <meta name="twitter:image" content="https://team-lmc.github.io/assets/og/v2/juegos-x.png">
 <meta name="twitter:image:alt" content="Minijuegos | Team LMC ™">
 </head>
-<body><div class="wrap"><header><a href="../"><img src="../assets/cartas-logo.webp" alt="Team LMC Creator Team"></a><div style="display:flex;gap:10px;align-items:center"><div class="nav-end"></div></div></header><nav class="site-nav" aria-label="Principal"><a href="/">Inicio</a><a href="/equipo/">Equipo</a><a href="/contenido/">Contenido</a><a href="/cartas/">Cartas</a><a href="/juegos/" aria-current="page">Juegos</a><a href="/patrocinadores/">Patrocinadores</a><a href="/aplicacion/">Aplicación</a></nav><p style="margin-top:16px"><a class="btn" href="../cartas/">Volver a las cartas</a></p>
-<div class="hero-c"><div><h1>Minijuegos</h1><p>Juega, junta puntos y cámbialos por sobres extra del día.</p></div><img class="hero-zorro" src="../assets/mascota-lmc.webp?v=2" alt=""><button id="login" class="main">Entrar</button></div>
+<body><div class="wrap"><header><a href="../"><img src="../assets/cartas-logo.webp" alt="Team LMC Creator Team"></a><div style="display:flex;gap:10px;align-items:center"><div class="nav-end"></div></div></header><nav class="site-nav" aria-label="Principal"><a href="/">Inicio</a><a href="/equipo/">Equipo</a><a href="/contenido/">Contenido</a><a href="/cartas/">Cartas</a><a href="/juegos/" aria-current="page">Juegos</a><a href="/patrocinadores/">Patrocinadores</a><a href="/aplicacion/">Aplicación</a></nav><p style="margin-top:16px"><a class="btn" href="../">Volver a la página principal</a></p>
+<div class="hero-c"><div><h1>Minijuegos</h1><p>Juega, junta puntos y cámbialos por sobres extra del día.</p><p><a class="btn" href="../cartas/">Cartas: abre tus sobres →</a></p></div><img class="hero-zorro" src="../assets/mascota-lmc.webp?v=2" alt=""><button id="login" class="main">Entrar</button></div>
 <div class="juegos"><div class="panel centro"><nav class="tabs" role="tablist"><button role="tab" aria-selected="true" data-t="p-snake">Snake</button><button role="tab" aria-selected="false" data-t="p-trivia">Trivia</button><button role="tab" aria-selected="false" data-t="p-stick">Stick Hero</button><button role="tab" aria-selected="false" data-t="p-memo">Memorama</button><button role="tab" aria-selected="false" data-t="p-simon">Secuencia</button></nav>
 <section id="p-snake"><div class="consola"><div class="marcador"><span>Puntos <b id="sc">0</b></span><span>Récord <b id="hi">0</b></span></div><canvas id="c" width="600" height="600" aria-label="Tablero de Snake"></canvas></div><div class="pad"><button data-d="0,-1" aria-label="Arriba">▲</button><button data-d="-1,0" aria-label="Izquierda">◀</button><button data-d="0,1" aria-label="Abajo">▼</button><button data-d="1,0" aria-label="Derecha">▶</button></div><button id="snake" class="main">Jugar Snake</button></section>
 <section id="p-trivia" hidden><div id="q"><img class="tv-zorro" src="../assets/mascota-lmc.webp?v=2" alt=""><h3>10 preguntas, 1 punto por acierto</h3></div><button id="trivia" class="main">Jugar trivia</button></section>
@@ -278,4 +278,10 @@ html{scrollbar-gutter:stable}.juegos{display:grid;grid-template-columns:minmax(0
 </style>
 <script src="/assets/js/fondo.js?v=19" defer></script>
 <script src="/assets/js/enlaces.js?v=50" defer></script>
+<style>/* mismas columnas que Cartas, para que las pestañas queden en el mismo sitio */
+.juegos{grid-template-columns:minmax(0,1fr);grid-template-areas:"c" "l";gap:18px}
+.juegos>.centro{grid-area:c}.juegos>#saldo{grid-area:l}
+@media(min-width:1000px){.juegos{grid-template-columns:270px minmax(0,1fr);grid-template-areas:"l c"}#saldo{position:sticky;top:16px}.hero-c{box-sizing:border-box;min-height:300px}}
+</style>
+<link rel="stylesheet" href="../assets/css/seccion.css?v=1">
 </body></html>

@@ -1,0 +1,34 @@
+/* Diseño común de Cartas y Juegos */
+:root{--s-red:#e01e2b;--s-surf:#12070b;--s-line:#ffffff1a;--s-cream:#f4f1e8;--s-gold:#ffc233}
+body .wrap>p:has(>a.btn[href="../"]){display:none}
+body .wrap .hero-c{margin:20px 0 24px;padding:32px;border-radius:20px;border:1px solid var(--s-line);border-bottom:4px solid var(--s-red);background:linear-gradient(120deg,#3a0a12,var(--s-surf) 60%);text-align:left}
+body .hero-c h1{font-size:clamp(2rem,5vw,3.2rem);margin-bottom:6px;text-shadow:none}
+body .wrap .tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;width:fit-content;max-width:100%;margin:0 auto 20px;padding:5px;border-radius:14px;background:var(--s-surf);border:1px solid var(--s-line)}
+body .wrap .tabs button{flex:1 0 auto;border:0;border-radius:10px;background:none;padding:10px 18px}
+body .wrap .tabs button[aria-selected=true]{background:var(--s-red)}
+body .wrap .lado,body .wrap #saldo,body .wrap .podio,body .juegos .centro{padding:20px;border-radius:18px;background:var(--s-surf);border:1px solid var(--s-line);box-shadow:none}
+body .lado h2,body #saldo h2,body .podio h2{font-size:1.25rem;margin-bottom:8px}
+body .lado .odds{display:grid;gap:0}
+body .lado .odds>*{display:flex;align-items:center;padding:7px 0;border:0;border-bottom:1px solid var(--s-line);border-radius:0;background:none}
+body .podio th{text-align:center;border-bottom:2px solid var(--s-red)}
+body .podio tbody tr:nth-child(odd){background:#ffffff08}
+body .centro>section{min-height:620px}
+body #shop button{border:1px solid var(--s-line);border-left:4px solid var(--s-gold);border-radius:10px;background:#1f0b11;text-align:left}
+
+/* Cartas: la imagen va en un cuadro y se ve completa */
+body .card,body .card .face,body .card.back::before{-webkit-mask:none!important;mask:none!important;clip-path:none}
+body .card{border-radius:14px;padding:6px;background:var(--c);container-type:inline-size;box-shadow:0 10px 22px #0009}
+body .card.r4{background:conic-gradient(#ff4a56,#ffc233,#5cffb0,#3b9cff,#b45cff,#ff4a56)}
+body .card .face{border:0;border-radius:9px;background:#0d0408}
+body .card .face>img:not(.clan){flex:0 0 auto!important;width:100%!important;height:auto;aspect-ratio:1;object-fit:contain!important;background:radial-gradient(circle,#3a1520,#0d0408 75%)}
+body .card .face .info{flex:1;min-height:0;overflow:hidden;padding:4cqi 6cqi;border-top:3px solid var(--c)}
+body .card .info h3{font-size:9cqi;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body .card .info p{font-size:5.5cqi;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body .card .info b,body .card .info small{font-size:5.5cqi;line-height:1.3}
+body .card .info:has(small) p{display:none}
+body .card .face .clan[src]{width:15%!important;top:3%;right:3%}
+body .card.vip .face,body .card .face.vip{border:0}
+body .card.empty{filter:grayscale(1) brightness(.45)}
+body .card.back{padding:0;background:var(--s-red);border:6px solid var(--s-cream)}
+body .abanico img{aspect-ratio:auto;object-fit:contain;border:0;box-shadow:none;filter:drop-shadow(0 10px 14px #000a)}
+@media(max-width:600px){body .wrap .hero-c{padding:20px;text-align:center}body .wrap .lado,body .wrap #saldo,body .wrap .podio,body .juegos .centro{padding:14px}body .wrap .tabs button{padding:9px 12px}}
