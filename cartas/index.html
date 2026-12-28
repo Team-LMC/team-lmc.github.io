@@ -323,7 +323,7 @@ LMCFB.load().then(o=>top10(o)).catch(fail);
 (()=>{const dl=$("dlg");new MutationObserver(()=>{const n=dl.querySelector(".fi-n")?.textContent,h=dl.querySelector(".reverso h3"),m=G.find(x=>x[1]===n);if(h&&m?.[9]&&h.textContent!==m[9])h.textContent=m[9]}).observe(dl,{childList:true,subtree:true})})();</script>
 <script>
 /* Colección por teams: sin otro team arriba, cada colaboración abajo */
-(()=>{const d0=draw;draw=()=>{d0();const al=$("album"),all=M.concat(G),grupos=new Map([["",[]]]);[...al.children].forEach((el,i)=>{const t=all[i][0]==="osha"?"":all[i][7]||"";if(!grupos.has(t))grupos.set(t,[]);grupos.get(t).push(el)});
+(()=>{const d0=draw;draw=()=>{d0();const al=$("album"),all=M.concat(G),grupos=new Map([["",[]]]);[...al.children].forEach((el,i)=>{const t=["osha","shiro"].includes(all[i][0])?"":all[i][7]||"";if(!grupos.has(t))grupos.set(t,[]);grupos.get(t).push(el)});
 grupos.forEach((els,t)=>{if(t){const h=document.createElement("h3");h.className="gr";h.textContent=t==="P.A.C.T.O a Muerte"?`Team LMC x ${t}`:t;al.append(h)}al.append(...els)})};draw()})();
 </script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,800&family=Figtree:wght@400;600;700&display=swap">
