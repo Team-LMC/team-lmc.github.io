@@ -125,7 +125,6 @@ dialog input{width:100%;padding:10px 12px;margin-bottom:12px;background:#12040a;
 .wow{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;padding:0;display:grid;place-items:center;overflow:hidden;background:#000d;cursor:pointer}
 .wow::before{content:"";position:absolute;width:200vmax;height:200vmax;background:repeating-conic-gradient(var(--c) 0 6deg,transparent 6deg 18deg);opacity:.3;animation:giro 8s linear infinite}
 .wow b{position:relative;font:800 clamp(2.4rem,11vw,6rem) 'Baloo 2',sans-serif;color:var(--c);text-shadow:0 0 30px var(--c),0 4px 0 #000;text-align:center;animation:boom .6s cubic-bezier(.2,1.8,.4,1)}
-@keyframes giro{to{rotate:360deg}}@keyframes boom{from{scale:0}}
 .reverso{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;text-align:center;background:#1c0710;clip-path:inherit}
 .reverso img{width:60%}.reverso h3{font-size:1.5rem}
 .back{background:var(--red);border:0}.back::before{content:"";position:absolute;inset:4px;clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);background:repeating-conic-gradient(from 0deg,#2a0710 0 10deg,#12040a 10deg 20deg)}
@@ -237,7 +236,7 @@ function draw(){let n=0;$("album").innerHTML="";const all=M.concat(G);all.forEac
 const d=document.createElement("div");d.innerHTML=`<button class="card ${best<0?"empty":"r"+best}">${face(m,best,best<0?"<b>Te falta</b>":`<b>${R[best]} · ×${total}</b>`)}</button><div class="dots">${R.map((x,i)=>`<span class="${o[i]?"on":""}" title="${x}" style="--c:${COL[i]}"></span>`).join("")}</div>`;
 d.firstChild.onclick=()=>show(m,best);$("album").append(d)});
 const t=M.length*R.length;$("count").textContent=`${n} de ${t} cartas del equipo descubiertas`;$("fill").style.width=n/t*100+"%"}
-function show(m,r){const dl=$("dlg");if(r<0){dl.innerHTML='<h2>Carta bloqueada</h2><p>Abre más sobres para descubrirla.</p><button data-x>Cerrar</button>'}else{const o=own[m[0]]||{};
+function show(m,r){const dl=$("dlg");if(r<0){dl.innerHTML=`<div class="card empty plana" style="margin:0 auto 16px;width:240px">${face(m,0,"<b>Aún no la tienes</b>")}</div><h2>Aún no la tienes</h2><p>Abre más sobres para descubrirla.</p><button data-x>Cerrar</button>`}else{const o=own[m[0]]||{};
 dl.innerHTML=`<div class="card r${r}" style="margin:0 auto 16px;width:240px">${face(m,r)}</div>${G.includes(m)?"<p>Miembro no oficial · Gente cercana al team</p>":""}<p>${m[4]}</p><p>${R.map((x,i)=>o[i]?`${x} ×${o[i]}`:"").filter(Boolean).join(" · ")}</p><div><button class="main" data-open>Compartir</button>${m[5]?`<a class="btn" href="${m[5]}" target="_blank" rel="noopener">${m[6]}</a>`:""}${m[8]?`<a class="btn" href="${m[8]}" target="_blank" rel="noopener">${m[7]}</a>`:""}<button data-x>Cerrar</button></div>`;
 dl.querySelector("[data-open]").onclick=()=>shareSheet(m,r)}
 dl.querySelector("[data-x]").onclick=()=>dl.close();if(!dl.open)dl.showModal()}
@@ -294,16 +293,24 @@ grupos.forEach((els,t)=>{if(t){const h=document.createElement("h3");h.className=
 <link rel="stylesheet" href="/assets/css/noir.css?v=1">
 <script src="/assets/js/buscar.js?v=2"></script>
 <style>/* carta grande: esquinas parejas y volteo sin cortes */
-dialog .card{clip-path:none!important;border-radius:16px!important;overflow:hidden;aspect-ratio:5/7;height:auto}
-dialog .card>.face,dialog .card>.reverso{clip-path:none!important;border-radius:13px!important;overflow:hidden;height:100%;box-sizing:border-box}
-dialog .card.flip{animation:giro .35s ease-out!important}
-@keyframes giro{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 dialog .reverso:not(:has(img))::before{content:"";width:60%;aspect-ratio:1;background:url(../assets/teams/lmc-logo.png) center/contain no-repeat}
 </style>
 <link rel="stylesheet" href="../assets/css/botones.css?v=2">
-<script>new MutationObserver(l=>{for(const m of l){const c=m.target;if(c.matches?.("dialog .card")&&[...m.addedNodes].some(n=>n.matches?.(".face,.reverso")))c.animate([{scale:"0 1"},{scale:"1 1"}],{duration:260,easing:"ease-out"})}}).observe(document.getElementById("dlg"),{childList:true,subtree:true})</script>
 <style>/* escudo pequeño y sin borde */
 .face img.clan{width:12%!important;height:auto!important;aspect-ratio:auto!important;flex:none!important;object-fit:contain!important;border:0!important;outline:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;padding:0!important;filter:none!important}
 </style>
+<style>
+/* carta volteada: forma pareja, sin recortes ni animación repetida */
+.card:has(>.reverso),.card.plana{clip-path:none!important;-webkit-mask:none!important;mask:none!important;border-radius:16px!important;overflow:hidden!important;aspect-ratio:5/7;height:auto!important;transform:none!important;rotate:none!important;translate:none!important}
+.card:has(>.reverso)::before,.card:has(>.reverso)::after,.card.plana::before,.card.plana::after{display:none!important}
+.card:has(>.reverso)>.reverso,.card.plana>*{clip-path:none!important;-webkit-mask:none!important;mask:none!important;border-radius:13px!important;width:100%;height:100%!important;box-sizing:border-box;margin:0}
+.card.flip,.card:has(>.reverso),.card.plana,.card.plana>*,.reverso,.reverso *{animation:none!important;transition:none!important}
+/* cartas que faltan: en gris */
+.card.empty{filter:grayscale(1) brightness(.5)!important;opacity:1!important}
+.card.empty .info b{display:block!important;color:#fff}
+</style>
+<script>/* al voltear: la carta queda plana y no se vuelve a animar la vista */
+addEventListener("click",()=>requestAnimationFrame(()=>{const r=document.querySelector(".card>.reverso");if(!r)return;const c=r.parentElement;c.classList.add("plana");const v=c.closest("dialog")||c.parentElement;v.getAnimations({subtree:true}).forEach(a=>{try{a.finish()}catch(e){}})}),true);
+</script>
 </body>
 </html>
