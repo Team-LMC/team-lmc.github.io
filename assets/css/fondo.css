@@ -162,3 +162,31 @@ html::-webkit-scrollbar,body::-webkit-scrollbar,*::-webkit-scrollbar{width:10px;
 html,body,*{scrollbar-width:auto!important;scrollbar-color:auto!important}
 @supports not selector(::-webkit-scrollbar){html,body,*{scrollbar-width:thin!important;scrollbar-color:#b50f1c #050304!important}}
 .vp-tabs::-webkit-scrollbar{height:6px}
+/* v20: opiniones a todo el ancho y ventana para opinar */
+html body main #opiniones .op-home{display:block}
+html body main #opiniones .op-list{width:100%;max-width:900px;margin:32px auto 0;max-height:none;overflow:visible}
+html body main #opiniones .op-open{display:block;margin:32px auto 0;cursor:pointer}
+.op-dlg{width:min(94vw,520px);max-height:88vh;overflow:auto;box-sizing:border-box;padding:40px 20px 20px;background:#0c0608;color:#fff;border:1px solid var(--r);border-radius:14px}
+.op-dlg::backdrop{background:#000c}
+.op-x{position:absolute;top:8px;right:12px;background:none;border:0;color:#fff;font-size:28px;cursor:pointer}
+html body main .op-dlg .op-box{background:transparent!important;border:0!important;padding:0!important;margin:0}
+.op-dlg .op-aviso{text-align:center;font-weight:700;margin:0 0 16px}
+.op-dlg.dentro .op-aviso{display:none}
+.op-dlg.dentro .op-box{margin-top:16px!important}
+/* v21: cartas y minijuegos dentro del inicio */
+.integrado{display:block;width:100%;height:80vh;border:0;background:transparent;color-scheme:dark}
+
+/* v27: aviso de Google y acceso de invitado */
+.op-dlg .op-tip,.op-dlg .op-inv{text-align:center}
+.op-dlg .op-inv{margin-top:16px}
+.op-dlg.dentro :is(.op-tip,.op-inv){display:none}
+/* v28: Miembros compacto y minimalista */
+html body main .hero section.hm.hm:not(#x){max-width:760px;margin-inline:auto;padding:20px 16px 0!important}
+html body main section.hm h2{font-size:1.2rem!important;margin:0!important;text-align:left}
+html body main .hm .hm-head{justify-content:space-between;margin-bottom:12px}
+html body main .hm .hm-head small{display:none}
+html body main .hm .hm-list{display:flex!important;flex-wrap:wrap;justify-content:center;gap:16px!important}
+html body main .hm .hm-list>.cas.cas.cas:not(#x){flex:0 0 76px;width:76px!important;min-width:0!important;min-height:0!important;height:auto!important;aspect-ratio:auto!important;padding:0!important;gap:4px;background:none!important;border:0!important}
+html body main .hm .hm-list>.cas.cas>.hm-av:not(#x){width:52px!important;height:52px!important;margin:0 auto!important;padding:2px!important}
+html body main .hm .hm-list>.cas.cas *:not(.hm-av):not(.hm-av *){font-size:.72rem!important;line-height:1.2!important;margin-inline:0!important;text-align:center}
+html body main .hm .hm-list>.cas.cas:not(#x) :is(small,em){display:none!important}

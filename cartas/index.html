@@ -10,18 +10,6 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/lmc-ios-180.png">
 
 <meta name="description" content="Abre sobres, colecciona a los integrantes de Team LMC y sube en el top.">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Team LMC">
-<meta property="og:title" content="Álbum de creadores | Team LMC">
-<meta property="og:description" content="Abre sobres, colecciona a los integrantes de Team LMC y sube en el top.">
-<meta property="og:url" content="https://team-lmc.github.io/cartas/">
-<meta property="og:image" content="https://team-lmc.github.io/assets/og/cartas.jpg?v=1">
-<meta property="og:image:width" content="1600">
-<meta property="og:image:height" content="900">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Álbum de creadores | Team LMC">
-<meta name="twitter:description" content="Abre sobres, colecciona a los integrantes de Team LMC y sube en el top.">
-<meta name="twitter:image" content="https://team-lmc.github.io/assets/og/cartas.jpg?v=1">
 <meta name="theme-color" content="#e01e2b">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700&display=swap">
 <style>
@@ -139,6 +127,22 @@ dialog input{width:100%;padding:10px 12px;margin-bottom:12px;background:#12040a;
 <link rel="stylesheet" href="../assets/css/perfil.css?v=40">
 <link rel="stylesheet" href="../assets/css/brillo.css?v=9">
 <link rel="stylesheet" href="../assets/css/sobre.css?v=3">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Team LMC ™">
+<meta property="og:locale" content="es_MX">
+<meta property="og:title" content="Álbum de cartas | Team LMC ™">
+<meta property="og:description" content="Abre sobres gratis, colecciona a los creadores y sube en la tabla.">
+<meta property="og:url" content="https://team-lmc.github.io/cartas/">
+<meta property="og:image" content="https://team-lmc.github.io/assets/og/v2/cartas.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Álbum de cartas | Team LMC ™">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@team__lmc">
+<meta name="twitter:title" content="Álbum de cartas | Team LMC ™">
+<meta name="twitter:description" content="Abre sobres gratis, colecciona a los creadores y sube en la tabla.">
+<meta name="twitter:image" content="https://team-lmc.github.io/assets/og/v2/cartas-x.png">
+<meta name="twitter:image:alt" content="Álbum de cartas | Team LMC ™">
 </head>
 <body>
 <div class="wrap">
@@ -315,6 +319,6 @@ dialog .reverso:not(:has(img))::before{content:"";width:60%;aspect-ratio:1;backg
 <script>/* al voltear: la carta queda plana y no se vuelve a animar la vista */
 addEventListener("click",()=>requestAnimationFrame(()=>{const r=document.querySelector(".card>.reverso");if(!r)return;const c=r.parentElement;c.classList.add("plana");const v=c.closest("dialog")||c.parentElement;v.getAnimations({subtree:true}).forEach(a=>{try{a.finish()}catch(e){}})}),true);
 </script>
-<script src="/assets/js/fondo.js?v=13" defer></script>
+<script src="/assets/js/fondo.js?v=18" defer></script>
 </body>
 </html>

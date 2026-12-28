@@ -1,7 +1,7 @@
 /* Team LMC · fondo vivo: cintas que siguen al cursor, hilo de avance y luz en las tarjetas */
 (function () {
   var css = document.createElement('link');
-  css.rel = 'stylesheet'; css.href = '/assets/css/fondo.css?v=12';
+  css.rel = 'stylesheet'; css.href = '/assets/css/fondo.css?v=16';
   document.head.appendChild(css);
   var quieto = matchMedia('(prefers-reduced-motion:reduce)').matches;
   var c = document.createElement('canvas'), x = c.getContext('2d');
@@ -80,4 +80,14 @@
   }, { passive: true });
   medir(); avance();
   if (!quieto) cuadro = requestAnimationFrame(ciclo);
+})();
+
+/* un solo botón de cuenta en la barra: el registro está dentro de «Iniciar sesión» */
+(function () {
+  function limpiar() {
+    document.querySelectorAll('.nav-end a, .nav-end button, header nav ~ * button').forEach(function (b) {
+      if (/^(registrarse|sign up|register)$/i.test(b.textContent.trim())) b.style.display = 'none';
+    });
+  }
+  limpiar(); new MutationObserver(limpiar).observe(document.body, { childList: true, subtree: true });
 })();
