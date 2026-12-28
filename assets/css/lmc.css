@@ -97,3 +97,30 @@ section.band{background:var(--r);color:var(--b);text-align:center}
 .hm-list>.cas>small{white-space:normal!important;line-height:1.25;font-size:.75rem!important;min-height:2.5em;display:grid;place-items:center}
 main .videos-team,main .videos-team .wrap{padding-block:24px}
 @media(max-width:500px){.alb-fan{gap:8px}.alb-fan .carta{padding:4px}.alb-fan .carta b{font-size:.65rem}}
+.hero .cancha .next{font-size:.75rem;opacity:.7;letter-spacing:.08em;margin:6px 0 0;color:var(--b)}
+.hero .cancha .soc{margin-top:16px}
+/* v10: aire en escritorio, ajuste en móvil */
+@media(min-width:801px){
+ section:not(.hero){padding-block:96px}
+ section .wrap{padding-inline:32px}
+ .grid{gap:32px}
+ .about{gap:64px}
+ .sh{margin-bottom:40px}
+ .stats .wrap{padding-block:40px}
+ .historia p{line-height:1.85;margin-bottom:22px}
+}
+@media(max-width:800px){
+ body{overflow-x:clip}
+ img,video,iframe{max-width:100%}
+ section:not(.hero){padding-block:48px}
+ .about,.grid{grid-template-columns:minmax(0,1fr)!important;gap:20px}
+ .stats .wrap{grid-template-columns:repeat(2,1fr);row-gap:20px}
+ .historia p{line-height:1.7}
+ .hero .cancha>.wrap{padding:28px 18px!important;row-gap:20px}
+ .hero .cancha .lg-hero{width:130px}
+ .hero .cancha .motto{font-size:2.2rem!important}
+ .cta{display:flex;flex-direction:column;gap:12px}
+ .cta .btn{text-align:center;justify-content:center}
+ .soc{display:flex;flex-wrap:wrap;gap:10px}
+ .soc a{min-width:44px;min-height:44px}
+}
