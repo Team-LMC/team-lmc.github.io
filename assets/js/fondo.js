@@ -1,7 +1,7 @@
 /* Team LMC · fondo vivo: cintas que siguen al cursor, hilo de avance y luz en las tarjetas */
 (function () {
   var css = document.createElement('link');
-  css.rel = 'stylesheet'; css.href = '/assets/css/fondo.css?v=1';
+  css.rel = 'stylesheet'; css.href = '/assets/css/fondo.css?v=4';
   document.head.appendChild(css);
   var quieto = matchMedia('(prefers-reduced-motion:reduce)').matches;
   var c = document.createElement('canvas'), x = c.getContext('2d');
@@ -46,7 +46,7 @@
   });
   addEventListener('pointermove', function (e) {
     mx = e.clientX; my = e.clientY;
-    var t = e.target.closest && e.target.closest('.pil,.ct,.motm-card,.alb-box,.hm-list>.cas,.carta,.mc,.sp,.vp,.pf-card,.req,.org');
+    var t = e.target.closest && e.target.closest('.pil,.ct,.motm-card,.alb-box,.hm-list>.cas,.mc,.sp,.vp,.pf-card,.req,.org');
     if (!t) return;
     var r = t.getBoundingClientRect();
     t.classList.add('luz');

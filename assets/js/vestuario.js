@@ -52,21 +52,16 @@
     estado();
   }
 
-  /* Abanico del álbum: una carta por integrante, hasta seis */
+  /* Álbum: cuatro cartas al azar, con el diseño real del álbum */
   var abanico = document.querySelector('.alb-fan');
-  if (abanico && tarjetas.length) {
-    abanico.querySelectorAll('img:not(.sobre)').forEach(function (i) { i.remove(); });
-    var seis = tarjetas.slice(0, 6);
-    seis.forEach(function (t, i) {
-      var c = document.createElement('span');
-      c.className = 'carta';
-      c.style.setProperty('--i', (i - (seis.length - 1) / 2).toFixed(1));
-      var im = document.createElement('img'), n = document.createElement('b');
-      im.src = t.querySelector('img').getAttribute('src'); im.alt = ''; im.loading = 'lazy';
-      n.textContent = t.querySelector('h3').textContent;
-      c.appendChild(im); c.appendChild(n);
-      abanico.insertBefore(c, abanico.firstChild);
-    });
+  if (abanico) {
+    var ids = ["andreus", "bandejita", "elmarco", "emcant", "gregory", "isperry", "julio", "juniors", "kirevil", "m4x", "makipow", "minicuper", "npcfome", "osha", "raul", "relam", "ringo", "rjanei", "senario", "snayerjr", "spritii", "taf", "tonyjeje", "tronx", "zansumi", "zfrixz"];
+    abanico.innerHTML = '';
+    abanico.removeAttribute('aria-hidden');
+    for (var j = 0; j < 4 && ids.length; j++) {
+      var clave = ids.splice(Math.random() * ids.length | 0, 1)[0] + '-' + (Math.random() * 7 | 0);
+      abanico.insertAdjacentHTML('beforeend', '<a class="mini" href="/cartas/?carta=' + clave + '"><img src="/assets/cartas/' + clave + '.webp" alt="Ver carta de ' + clave.split('-')[0] + '" loading="lazy"></a>');
+    }
   }
 
   /* El número de integrantes se cuenta solo */

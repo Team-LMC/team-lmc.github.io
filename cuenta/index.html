@@ -1,7 +1,7 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>Tu cuenta LMC</title>
-<link rel="icon" type="image/png" sizes="32x32" href="/assets/lmc-icon-32.png">
-<link rel="icon" type="image/png" sizes="192x192" href="/assets/lmc-icon-192.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/assets/lmc-apple-180.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/lmc-tab-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/lmc-tab-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/lmc-ios-180.png">
 
 <style>:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;background:#100a12;color:#f6f1f7;font:16px/1.5 system-ui,sans-serif}
 main{width:min(400px,100%);border-top:6px solid #e0343c;background:#1c1420;padding:28px;border-radius:4px 4px 14px 14px}img{width:150px}h1{font-size:1.5rem;margin:16px 0 8px}[hidden]{display:none!important}
@@ -26,5 +26,5 @@ else if(mode==="verifyEmail"||mode==="recoverEmail"){say("Confirma la acción",m
 $("go").onclick=async()=>{$("go").disabled=true;try{await A.applyActionCode(auth,code);$("go").hidden=true;say("Listo","El cambio quedó confirmado. Vuelve a la pestaña donde estabas.")}catch{bad()}}}
 else bad();
 }catch{bad()}
-</script><script src="/assets/js/fondo.js?v=1" defer></script>
+</script><script src="/assets/js/fondo.js?v=4" defer></script>
 </body></html>

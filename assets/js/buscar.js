@@ -7,8 +7,7 @@
 ["¿Quién es el más nuevo?","Tronx_346, que llegó en octubre de 2026.","/equipo/tronx346/","reciente tronx"],
 ["¿Cómo consigo cartas?","Tienes de 4 a 7 sobres gratis cada día en el álbum.","/cartas/","album sobres coleccion"],
 ["¿Cómo gano sobres extra?","Junta puntos en los minijuegos: 1 sobre por 60, 2 por 110 o 3 por 150. Máximo 6 al día.","/juegos/","puntos snake trivia stick hero minijuegos canje"],
-["¿Con quién colabora el team?","Con P.A.C.T.O a Muerte en las cartas y con HERXE en el diseño web.","/cartas/","pacto herxe colaboracion"],
-["¿Quién diseñó la web?","Es una colaboración Team LMC x HERXE.","https://herxe-co.github.io","herxe creditos diseño"],
+["¿Con quién colabora el team?","Con P.A.C.T.O a Muerte en las cartas.","/cartas/","pacto colaboracion"],
 ["¿Quieres patrocinar al team?","Aquí está la información para marcas.","/patrocinadores/","patrocinio marca sponsor"],
 ["¿Qué hacen con mis datos?","Está explicado en el aviso de privacidad.","/privacidad/","privacidad cookies datos"],
 ["¿Cómo los contacto?","Escribe a teamlmc.business.grup@gmail.com.","mailto:teamlmc.business.grup@gmail.com","correo contacto email"]];

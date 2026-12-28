@@ -20,3 +20,59 @@ main .hm-list>.cas.negra.luz{background-image:url(../vestuario/camiseta-negra.we
 main .hm-list>.cas.blanca.luz{background-image:url(../vestuario/camiseta-blanca.webp)!important}
 main .hm-list>.cas.vacio.luz{background-image:url(../vestuario/vacio.webp)!important}
 @media(prefers-reduced-motion:reduce){main :is(.pil,.ct,.mc,.sp,.carta,.hm-list>.cas){transition:none}}
+
+/* ===== Miembros: tarjetas propias del diseño (sin foto de casillero) ===== */
+html body main .hm-list>.cas,html body main .hm-list>.cas.negra,html body main .hm-list>.cas.blanca,html body main .hm-list>.cas.vacio,html body main .hm-list>.cas.luz{background-image:radial-gradient(220px circle at var(--mx,50%) var(--my,0%),#b50f1c40,transparent 70%),linear-gradient(165deg,#24090d,#080405)!important;aspect-ratio:3/4!important;justify-content:center;gap:6px;border:1px solid var(--l)!important;border-top:3px solid var(--r)!important;border-radius:14px}
+html body main .hm-list>.cas::after,html body main .hm-list>.cas::before{display:none!important}
+html body main .hm-list>.cas>.hm-av{display:block!important;width:58%;aspect-ratio:1;height:auto;margin:0 auto 8px!important;padding:3px!important;border-radius:50%;background:var(--r)!important}
+html body main .hm-list>.cas>.hm-av img{display:block!important;width:100%;height:100%;border-radius:50%;object-fit:cover;background:#050304}
+html body main .hm-list>.cas>b,html body main .hm-list>.cas>small,html body main .hm-list>.cas>strong,html body main .hm-list>.cas>em{background:none!important;border:0!important;padding:0 8px!important}
+html body main .hm-list>.cas.vacio{border-style:dashed!important}
+html body main .hm-list>.cas.vacio::before{content:"+";display:block!important;font:600 3rem/1 'Baloo 2',sans-serif;color:var(--r)}
+@media(max-width:1100px){html body main .hm-list>.cas.vacio{aspect-ratio:auto!important}}
+
+/* ===== Videos: shorts centrados en vertical, sin barras ni recortes ===== */
+main .videos-team .vp-stage{border:1px solid var(--l);border-radius:12px;overflow:hidden;background:#050304}
+main .videos-team .vp-stage:not(.wide){aspect-ratio:auto;height:min(72vh,560px)}
+main .videos-team .vp-stage:not(.wide) .vp-box{left:50%;transform:translateX(-50%);width:auto;height:100%;aspect-ratio:9/16;max-width:100%}
+main .videos-team .vp-stage:not(.wide) .vp-box iframe{transform:none}
+main .videos-team .vp-tabs{scrollbar-width:none}
+main .videos-team .vp-tabs::-webkit-scrollbar{display:none}
+
+/* ===== Cierre: una sola tarjeta en lugar del bloque rojo ===== */
+main section.band{background:transparent!important;padding:32px 20px!important;text-align:left}
+main section.band>.wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"tx logo" "cta logo";gap:20px 48px;align-items:center;max-width:1160px;margin:auto;padding:clamp(24px,4vw,48px);border:1px solid var(--l);border-top:3px solid var(--r);border-radius:14px;background:radial-gradient(360px circle at 88% 50%,#b50f1c40,transparent 70%),linear-gradient(160deg,#1a0b0ecc,#0a0506e6)}
+main section.band .wrap>div:first-child{grid-area:tx}
+main section.band .cta{grid-area:cta;justify-content:flex-start;margin:0}
+main section.band .band-logo{grid-area:logo;width:clamp(100px,16vw,200px);height:auto}
+@media(max-width:700px){main section.band>.wrap{grid-template-columns:1fr;grid-template-areas:"logo" "tx" "cta";justify-items:start}}
+html body main .hm-list>.cas>.hm-av{width:clamp(72px,62%,104px)!important;height:auto!important;aspect-ratio:1;flex:none;align-self:center;overflow:hidden}
+html body main .hm-list>.cas>.hm-av img{aspect-ratio:1;min-height:0}
+html body main .hm-list>.cas>.hm-av,html body main .hm-list>.cas:hover>.hm-av{position:relative!important;left:auto;top:auto;transform:none!important;width:96px!important;height:96px!important;min-width:0;min-height:0;max-width:70%}
+html body main .hm-list>.cas>.hm-av img{position:static;width:100%;height:100%;border:0;border-radius:50%}
+html body main .hm-list .nom{font-size:inherit!important}
+
+/* Álbum en la portada: las cartas reales */
+html body main .alb-fan{grid-template-columns:repeat(4,minmax(0,1fr))!important;align-items:center}
+html body main .alb-fan .mini{display:block;transition:transform .25s}
+html body main .alb-fan .mini img{width:100%!important;height:auto;margin:0;border-radius:0;object-fit:contain}
+html body main .alb-fan .mini:hover,html body main .alb-fan .mini:focus-visible{transform:translateY(-8px) rotate(-2deg)}
+@media(max-width:700px){html body main .alb-fan{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+html body main .alb-fan .mini img{border:0!important;transform:none!important;rotate:none!important;box-shadow:none!important;background:none!important;animation:none!important;outline:0}
+
+/* ===== Encabezado del álbum y minijuegos ===== */
+html body .hero-c{background:radial-gradient(420px circle at 82% 50%,#b50f1c38,transparent 70%),linear-gradient(160deg,#1a0b0ecc,#0a0506e6);border:1px solid var(--l);border-top:3px solid var(--r);border-radius:14px}
+html body .hero-c .mini-link{border:1px solid var(--r);border-radius:6px;background:#000;box-shadow:none;translate:none}
+html body .hero-c .mini-link:hover{background:var(--r)}
+html body .hero-c .abanico img{border:0;box-shadow:none;border-radius:0;aspect-ratio:auto;object-fit:contain;width:clamp(72px,8vw,128px);margin-left:-18px;filter:drop-shadow(0 12px 14px #000c)}
+/* ===== Tabla a todo lo ancho ===== */
+@media(min-width:900px){html body .mesa{grid-template-columns:270px minmax(0,1fr);grid-template-areas:"l c" "r r"}}
+html body .mesa>*{min-width:0}
+html body .podio th:nth-child(n),html body .podio td:nth-child(n){display:table-cell}
+html body :has(>table.podio),html body :has(>table>#top){overflow-x:auto}
+/* ===== Carta LMC ===== */
+.card.rlmc{background:linear-gradient(120deg,#b50f1c,#fff 30%,#b50f1c 50%,#2a060a 70%,#ff4655);background-size:300% 100%;animation:lmc-brillo 3s linear infinite;padding:4px;box-shadow:0 0 40px #ff465599}
+.cara-lmc{position:absolute;inset:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:radial-gradient(circle at 50% 38%,#b50f1c,#12040a 70%);border-radius:10px;color:#fff;text-align:center}
+.cara-lmc img{width:66%}.cara-lmc h3{margin:0;font:800 1.3rem 'Baloo 2',sans-serif}.cara-lmc p{margin:0;color:#ffffffb3;font-size:.8rem}
+@keyframes lmc-brillo{to{background-position:-300% 0}}
+@media(prefers-reduced-motion:reduce){.card.rlmc{animation:none}}
